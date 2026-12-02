@@ -58,6 +58,8 @@ Agent skills by SmileFX in the open SKILL.md format. Works with Claude, Codex, G
 
 - **[launch-check](web/launch-check/SKILL.md)**
   Checks before go-live, on launch day and after launch, with a findings list and raw data.
+- **[website-audit](web/website-audit/SKILL.md)**
+  Audit of a live website from crawl to verified findings and a white-label client report, e.g. as the starting point for a relaunch offer.
 
 ## External skills we use
 
