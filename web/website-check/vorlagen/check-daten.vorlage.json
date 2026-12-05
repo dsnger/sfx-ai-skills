@@ -1,0 +1,676 @@
+{
+ "_anleitung": "Nicht von Hand kopieren: python3 scripts/datenblatt.py neu … legt das Datenblatt aus dieser Vorlage, dem Branchenprofil und dem Absender an. stufe: gut | ausbaufaehig | dringend | nicht_pruefbar | entfaellt. punkte (0 bis 2 in halben Schritten) überschreibt die Stufe. Jedes ergebnis beginnt mit einem Einordnungswort („Zu lang: …“). Regeln: references/belegregeln.md.",
+ "absender_profil": "",
+ "branchenprofil": "",
+ "meta": {
+  "name": "",
+  "website": "",
+  "ort": "",
+  "angebote": [],
+  "ziel_aktion": "",
+  "datum_check": "",
+  "datum_bericht": "",
+  "pruefer": ""
+ },
+ "gesamtbild": "",
+ "aufgaben": [
+  {
+   "top": true,
+   "titel": "",
+   "warum": "",
+   "wer": "selbst",
+   "bereich": ""
+  },
+  {
+   "top": true,
+   "titel": "",
+   "warum": "",
+   "wer": "selbst",
+   "bereich": ""
+  },
+  {
+   "top": true,
+   "titel": "",
+   "warum": "",
+   "wer": "selbst",
+   "bereich": ""
+  }
+ ],
+ "staerken": [
+  "",
+  "",
+  ""
+ ],
+ "chancen": [
+  {
+   "titel": "",
+   "text": ""
+  },
+  {
+   "titel": "",
+   "text": ""
+  }
+ ],
+ "umfeld": "",
+ "bereiche": [
+  {
+   "id": "eindruck",
+   "name": "Erster Eindruck der Website",
+   "phase": "einstieg",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Darstellung auf allen Bildschirmen",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Lesbarkeit des Fließtexts",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Bildschärfe",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Absender sofort erkennbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Angebot im ersten Bildschirm",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Nächster Schritt im ersten Bildschirm",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Gliederung langer Texte",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ],
+   "vorschlag": {
+    "vorher": "",
+    "nachher": ""
+   }
+  },
+  {
+   "id": "google",
+   "name": "Google-Suche",
+   "phase": "finden",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Marken-Suche",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Sichtbarkeit bei {suchen}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "onpage",
+   "name": "Ihre Seiten für Google",
+   "phase": "finden",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Seitentitel Startseite",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Titel der {seiten}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "{seite_je}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Kurzbeschreibung für Google",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Hauptüberschrift",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Reihenfolge der Überschriften",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Preise als Text",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Indexierung",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Strukturierte Daten",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Leere Seiten",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ],
+   "vorschlag": {
+    "vorher": "",
+    "nachher": ""
+   }
+  },
+  {
+   "id": "profil",
+   "name": "Google-Profil und Karte",
+   "phase": "finden",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Profil vorhanden und eindeutig",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Sichtbarkeit in der Karte",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Name und Kategorie",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Öffnungszeiten",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Kontaktdaten und Website-Link",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Fotos",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Leistungen im Profil",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Beiträge",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "eintraege",
+   "name": "Einträge im Netz",
+   "phase": "finden",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Branchenverzeichnisse",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Google-Profil",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Allgemeine Verzeichnisse",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    }
+   ]
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistenten",
+   "phase": "finden",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Genannt bei der {ki_suchfrage}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Genannt bei der Empfehlungsfrage",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Kontaktdaten korrekt",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "{angebote} korrekt",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Preise korrekt",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Zugang für KI-Suchdienste",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "bewertungen",
+   "name": "Bewertungen und Vertrauen",
+   "phase": "ueberzeugen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Anzahl",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Durchschnitt",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Aktualität",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Antworten",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Umgang mit Kritik",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Andere Plattformen",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Menschen sichtbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Mitgliedschaften",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Bewertungen auf der Website",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social Media",
+   "phase": "ueberzeugen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Profile auffindbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Verlinkung von der Website",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Letzter Beitrag",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Kontaktdaten im Profil",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "inhalt",
+   "name": "Inhalt und Preise",
+   "phase": "ueberzeugen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Was Sie besonders macht",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Preise vollständig",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Antworten auf Kernfragen",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Aktualität",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ],
+   "vorschlag": {
+    "vorher": "",
+    "nachher": ""
+   }
+  },
+  {
+   "id": "abschluss",
+   "name": "Weg zur {ziel}",
+   "phase": "buchen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Klicks bis zum Preis",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Klicks bis zur {ziel}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "{ziel} auf dem Handy",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "ko": true
+    },
+    {
+     "name": "Haupt-Button auf der {seite}",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Telefon und E-Mail antippbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "barriere",
+   "name": "Barrierefreiheit",
+   "phase": "buchen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Kontrast",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Bildbeschreibungen",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Benannte Bedienelemente",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Vergrößern erlaubt",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Tippziele",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Bedienung mit Tastatur",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Bewegte Inhalte",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    }
+   ]
+  },
+  {
+   "id": "technik",
+   "name": "Technik und Sicherheit",
+   "phase": "buchen",
+   "kurz": "",
+   "bedeutung": "",
+   "empfehlung": "",
+   "pruefpunkte": [
+    {
+     "name": "Ladezeit auf dem Handy",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Verrutschen beim Laden",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Sauberer Code",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "System aktuell",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Benutzernamen öffentlich",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Sicherheits-Header",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Dienste vor der Einwilligung",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Verschlüsselung (HTTPS)",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "h": true
+    },
+    {
+     "name": "Impressum und Datenschutz",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "h": true
+    },
+    {
+     "name": "Kaputte Links",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": "",
+     "h": true
+    }
+   ]
+  }
+ ],
+ "eindruck": {
+  "text": "",
+  "punkte": [],
+  "forschung": []
+ },
+ "ki": {
+  "datum": "",
+  "laeufe": 3,
+  "dienste": [],
+  "fragen": [],
+  "zitate": [],
+  "mitbewerber": [],
+  "fazit": "",
+  "hinweis": ""
+ },
+ "eintraege": [],
+ "protokoll": [],
+ "nicht_geprueft": [],
+ "quellen_eindruck": [],
+ "neue_website_gruende": []
+}

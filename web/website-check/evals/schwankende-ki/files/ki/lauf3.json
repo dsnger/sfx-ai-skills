@@ -1,0 +1,19 @@
+{
+ "runId": "run-3",
+ "answers": [
+  {
+   "observationId": "obs-3-cg",
+   "engine": "chatgpt",
+   "prompt": "K1",
+   "text": "Die Radwerkstatt Speiche in Kassel bietet Reparaturen und Inspektionen an.",
+   "collectedAt": "2026-12-04T10:00:00Z"
+  },
+  {
+   "observationId": "obs-3-px",
+   "engine": "perplexity",
+   "prompt": "K1",
+   "text": "Zweirad Aue in Kassel ist eine gute Wahl.",
+   "collectedAt": "2026-12-04T10:00:00Z"
+  }
+ ]
+}

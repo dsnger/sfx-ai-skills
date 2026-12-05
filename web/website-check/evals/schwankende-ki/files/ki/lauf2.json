@@ -1,0 +1,19 @@
+{
+ "runId": "run-2",
+ "answers": [
+  {
+   "observationId": "obs-2-cg",
+   "engine": "chatgpt",
+   "prompt": "K1",
+   "text": "Gute Adressen in Kassel: Radwerkstatt Speiche, Zweirad Aue.",
+   "collectedAt": "2026-12-03T10:00:00Z"
+  },
+  {
+   "observationId": "obs-2-px",
+   "engine": "perplexity",
+   "prompt": "K1",
+   "text": "Zum Beispiel die Radwerkstatt Speiche oder Zweirad Aue.",
+   "collectedAt": "2026-12-03T10:00:00Z"
+  }
+ ]
+}

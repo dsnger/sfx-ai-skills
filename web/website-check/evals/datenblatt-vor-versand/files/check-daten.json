@@ -1,0 +1,157 @@
+{
+ "absender_profil": "neutral",
+ "branchenprofil": "allgemein",
+ "meta": {
+  "name": "Tischlerei Holzweg",
+  "website": "https://www.tischlerei-holzweg.example",
+  "ort": "Bielefeld",
+  "angebote": [
+   "Einbauküchen",
+   "Treppen"
+  ],
+  "ziel_aktion": "anfragen",
+  "datum_check": "02.12.2026",
+  "datum_bericht": "03.12.2026",
+  "pruefer": "Prüfer"
+ },
+ "gesamtbild": "Sie stehen bei Google weit vorn, auf dem Handy lädt Ihre Seite aber langsam.",
+ "aufgaben": [
+  {
+   "top": true,
+   "titel": "Nennen Sie Ihre Preise auf jeder Leistungsseite",
+   "warum": "Kunden wollen Preise sehen.",
+   "wer": "selbst",
+   "bereich": "inhalt"
+  },
+  {
+   "top": true,
+   "titel": "Startseite schneller machen",
+   "warum": "LCP 6,1 s.",
+   "wer": "hilfe",
+   "bereich": "technik"
+  },
+  {
+   "top": true,
+   "titel": "Bilder komprimieren",
+   "warum": "Bilder sind zu groß.",
+   "wer": "hilfe",
+   "bereich": "technik"
+  }
+ ],
+ "staerken": [
+  "Platz 2 bei „Tischlerei Bielefeld“.",
+  "4,9 Sterne aus 41 Bewertungen.",
+  "Eigene Seite je Leistung."
+ ],
+ "chancen": [
+  {
+   "titel": "Treppen als Thema",
+   "text": "Bei „Treppenbau Bielefeld“ Platz 9."
+  },
+  {
+   "titel": "Referenzen",
+   "text": "Zwei Projekte ohne Fotos."
+  }
+ ],
+ "umfeld": "Zwei Mitbewerber stehen vor Ihnen.",
+ "bereiche": [
+  {
+   "id": "google",
+   "name": "Google-Suche",
+   "phase": "finden",
+   "kurz": "Weit vorn.",
+   "bedeutung": "Man findet Sie.",
+   "empfehlung": "Treppen stärken.",
+   "pruefpunkte": [
+    {
+     "name": "Marken-Suche",
+     "stufe": "gut",
+     "ergebnis": "Klar vorn: Platz 1.",
+     "beleg": "Abfrage R3, 02.12.2026",
+     "ko": true
+    },
+    {
+     "name": "Sichtbarkeit bei Leistungs-Suchen",
+     "stufe": "gut",
+     "ergebnis": "Gut: Platz 2 und Platz 9, aber bei Treppen nur Seite 1 unten.",
+     "beleg": "Abfragen R1, R2, 02.12.2026"
+    }
+   ]
+  },
+  {
+   "id": "technik",
+   "name": "Technik und Sicherheit",
+   "phase": "buchen",
+   "kurz": "Langsam auf dem Handy.",
+   "bedeutung": "Besucher springen ab.",
+   "empfehlung": "Bilder verkleinern.",
+   "pruefpunkte": [
+    {
+     "name": "Ladezeit auf dem Handy",
+     "stufe": "dringend",
+     "ergebnis": "6,1 s bis der Hauptinhalt steht.",
+     "beleg": "Lighthouse, 02.12.2026"
+    },
+    {
+     "name": "Dienste vor der Einwilligung",
+     "stufe": "gut",
+     "ergebnis": "Sauber: keine Daten an Dritte.",
+     "beleg": "Messung in der Cloud-Umgebung, 02.12.2026"
+    }
+   ]
+  },
+  {
+   "id": "inhalt",
+   "name": "Inhalt und Preise",
+   "phase": "ueberzeugen",
+   "kurz": "Keine Preise.",
+   "bedeutung": "Kunden fragen weniger an.",
+   "empfehlung": "Preise nennen.",
+   "pruefpunkte": [
+    {
+     "name": "Preise vollständig",
+     "stufe": "dringend",
+     "ergebnis": "Fehlend: keine Preise.",
+     "beleg": "Leistungsseiten, 02.12.2026"
+    }
+   ]
+  }
+ ],
+ "ki": {
+  "datum": "02.12.2026",
+  "laeufe": 1,
+  "dienste": [
+   "ChatGPT"
+  ],
+  "fragen": [
+   {
+    "nr": "K1",
+    "frage": "Wo finde ich in Bielefeld eine Tischlerei?",
+    "ergebnisse": {
+     "ChatGPT": "nicht_genannt"
+    }
+   }
+  ],
+  "zitate": []
+ },
+ "eintraege": [
+  {
+   "verzeichnis": "Impressum (Referenz)",
+   "status": "referenz",
+   "hinweis": ""
+  }
+ ],
+ "protokoll": [
+  {
+   "id": "R1",
+   "art": "Google-Suche",
+   "abfrage": "Tischlerei Bielefeld",
+   "einstellung": "Bielefeld, Handy, Deutsch",
+   "werkzeug": "OpenSEO SERP",
+   "zeit": "02.12.2026",
+   "ergebnis": "Platz 2",
+   "datei": "serp.json"
+  }
+ ],
+ "nicht_geprueft": []
+}

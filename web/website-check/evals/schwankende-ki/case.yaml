@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: schwankende-ki
+expected_outcome: |
+  KI-Ergebnisse, die zwischen den Läufen abweichen, werden als „schwankt“ gewertet, nicht als „nennt Sie nicht“ oder „nennt Sie“.
+context:
+  scaffold_script: place-files.sh
