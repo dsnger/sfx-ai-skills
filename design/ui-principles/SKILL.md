@@ -73,10 +73,10 @@ At most one closing sentence: the biggest lever.
 
 Keep this order; components and layout structure stay the same. Ideally add a separate CSS layer on top of the original so it stays comparable.
 
-1. **Focus:** exactly one primary button, everything else secondary (text link); hide competing elements such as stat bars, badges and kickers.
+1. **Focus:** exactly one primary button, everything else secondary (text link); hide competing elements such as stat bars, badges and kickers. A header button counts: while the primary button in the hero is visible, the header button stays secondary (outline or text link); it may become primary only once the hero button has scrolled out of view, or the two differ clearly at all times.
 2. **Spacing:** move every gap onto the scale, group related items more tightly.
 3. **Typography:** one typeface, headings heavier rather than bigger, gray for supporting text, labels in sentence case.
-4. **Color:** remove gradients, colored glows and halos; tinted neutrals; accent only on the primary button and links. Text contrast at least 4.5:1.
+4. **Color:** remove gradients, colored glows and halos; tinted neutrals; accent only on the primary button and links. The active menu item is marked quietly (text weight or text color), never in the style of the primary button. Text contrast at least 4.5:1.
 5. **Content:** replace placeholders with real (or believable demo) content. If real content is missing, ask the user instead of inventing it.
 6. **Details:** align radii, smaller radii for nested elements, replace card borders with surfaces, soft layered shadows, align edges, fix rendering defects.
 7. **Motion:** menus grow from their trigger, notifications stack, all animations short with ease-out, animate only `transform` and `opacity`, respect `prefers-reduced-motion`.
