@@ -1,0 +1,75 @@
+# Datenblatt `check-daten.json`
+
+Einzige Quelle für den Bericht. Angelegt mit `scripts/datenblatt.py neu`, gefüllt während der Prüfung, geprüft mit `datenblatt.py pruefen`, gerendert mit `render-bericht.mjs`. Vollständiges Beispiel: `vorlagen/beispiel-malerbetrieb.json` (fiktiver Betrieb, neutraler Absender).
+
+## Kopf
+
+| Feld | Inhalt |
+| --- | --- |
+| `absender_profil` | `neutral` oder eigenes Profil aus `<daten-ordner>/absender/` (Schema: `absender/vorlage.json`) |
+| `branchenprofil` | `allgemein` oder eigenes Profil aus `<daten-ordner>/profile/` |
+| `meta.name` | Name des Kunden, wie er sich selbst nennt |
+| `meta.website`, `meta.ort` | Startseite, Ort wie Kunden ihn suchen |
+| `meta.angebote` | 2 bis 4 Hauptangebote laut Website |
+| `meta.ziel_aktion` | buchen, kaufen, anfragen, anrufen |
+| `meta.datum_check`, `meta.datum_bericht`, `meta.pruefer` | „04. und 05.12.2026“ bei zwei Messtagen |
+| `meta.label_angebot`, `ihr_betrieb`, `zu_ihrem`, `phase_abschluss`, `weitergabe`, `programm`, `gespraech` | optional, sonst aus Branchen- und Absender-Profil |
+| `meta.absender` | optional, überschreibt Felder des Absender-Profils |
+
+## Individueller Teil
+
+| Feld | Inhalt |
+| --- | --- |
+| `gesamtbild` | 2 bis 3 Sätze für Seite 1: was gut läuft, was zuerst zu tun ist |
+| `staerken` | mindestens 3 Sätze, jeder mit Messwert |
+| `chancen` | mindestens 2 × `{titel, text}` |
+| `umfeld` | wer bei den Standard-Suchen vorn steht |
+| `aufgaben` | `{top, titel, warum, wer: selbst|hilfe, bereich}`; genau 3 mit `top: true`, `warum` nur dort nötig |
+| `eindruck` | `{text, punkte[], forschung[{befund, studie}]}`, ohne Punkte |
+| `neue_website_gruende` | 3 bis 5 belegte Gründe, nur wenn die Empfehlung „Neue Website“ greift |
+
+## Bereiche
+
+`bereiche[]` mit `id` (siehe Katalog), `name`, `phase` (`einstieg`, `finden`, `ueberzeugen`, `buchen`), `kurz` (Kernsatz für Seite 1), `bedeutung`, `empfehlung`, optional `vorschlag {vorher, nachher}` und `pruefpunkte[]`.
+
+Prüfpunkt:
+
+| Feld | Inhalt |
+| --- | --- |
+| `name` | Laienname aus dem Katalog |
+| `stufe` | `gut`, `ausbaufaehig`, `dringend`, `nicht_pruefbar`, `entfaellt` |
+| `punkte` | optional 0 bis 2 in halben Schritten; überschreibt die Stufe |
+| `ergebnis` | beginnt mit Einordnungswort, enthält Messwert und Grenzwert |
+| `beleg` | Quelle und Datum in Worten („Crawl von 100 Seiten, 04.12.2026“), keine Pfade |
+| `detail` | optional, erscheint im Anhang |
+| `fach` | Fachbegriff, setzt `datenblatt.py ergaenzen` |
+| `ko`, `h` | K.-o.-Punkt, Hygienepunkt (aus der Vorlage) |
+| `thema` | optional, gruppiert Prüfpunkte unter Zwischenüberschriften |
+
+Prüfpunkte, die nicht gemessen wurden, weglassen und unter `nicht_geprueft` nennen, oder als `nicht_pruefbar` mit Grund. Prüfpunkte, die nicht zur Website passen: `entfaellt` mit Grund. Weitere Prüfpunkte sind erlaubt, wenn sie belegbar sind (etwa „Doppelte Inhalte“).
+
+## KI
+
+`ki {datum, laeufe, dienste[], fragen[{nr, frage, ergebnisse{Dienst: Wert}}], zitate[{id, dienst, frage, text, kommentar}], mitbewerber[], fazit, hinweis}`.
+
+Werte: `genannt`, `richtig`, `teilweise`, `nicht_genannt`, `unbekannt` (weiß es nicht), `fehler` (falsch), `schwankend`. Ein Dienst, der am Prüftag nicht erreichbar war, wird aus `dienste` genommen und in `hinweis` und `nicht_geprueft` erwähnt.
+
+## Einträge, Protokoll
+
+- `eintraege[{verzeichnis, status: referenz|identisch|abweichend|fehlt, hinweis}]`; die erste Zeile ist das Impressum als Referenz.
+- `protokoll[{id, art, abfrage, einstellung, werkzeug, zeit, ergebnis, datei}]`. `datei` wird nicht gedruckt, ist aber Pflicht für die Gegenprüfung. Ungenutzte Zeilen löschen.
+- `nicht_geprueft[]`, `quellen_eindruck[]`.
+
+## Ordner je Kunde
+
+```
+<kundenordner>/
+  check-daten.json
+  belege/            Rohdaten: Audit, Header, axe, W3C, Consent, Bewertungen, Screenshots
+  ki/                lauf1.json … lauf<n>.json, auswertung, zitate
+  serp-<datum>.json  maps-<datum>.json
+  gegenpruefung-<datum>.md
+  webseiten-check-<domain>.html / .pdf
+```
+
+Kundenordner liegen nie im Skill-Repo.

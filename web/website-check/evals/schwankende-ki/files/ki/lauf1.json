@@ -1,0 +1,19 @@
+{
+ "runId": "run-1",
+ "answers": [
+  {
+   "observationId": "obs-1-cg",
+   "engine": "chatgpt",
+   "prompt": "K1",
+   "text": "In Kassel bieten die Radwerkstatt Speiche und Zweirad Aue E-Bike-Reparaturen an.",
+   "collectedAt": "2026-12-02T10:00:00Z"
+  },
+  {
+   "observationId": "obs-1-px",
+   "engine": "perplexity",
+   "prompt": "K1",
+   "text": "In Kassel bieten Zweirad Aue und der Radtreff Kassel Reparaturen an.",
+   "collectedAt": "2026-12-02T10:00:00Z"
+  }
+ ]
+}

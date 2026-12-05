@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "name": "Radwerkstatt Speiche",
+  "ort": "Kassel"
+ },
+ "ki": {
+  "datum": "",
+  "laeufe": 3,
+  "dienste": [
+   "ChatGPT",
+   "Perplexity"
+  ],
+  "fragen": [
+   {
+    "nr": "K1",
+    "frage": "Wo kann ich in der Nähe von Kassel mein E-Bike reparieren lassen?",
+    "ergebnisse": {
+     "ChatGPT": "",
+     "Perplexity": ""
+    }
+   }
+  ],
+  "zitate": []
+ }
+}
