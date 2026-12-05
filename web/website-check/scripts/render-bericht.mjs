@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // render-bericht.mjs: Webseiten-Check-Bericht aus check-daten.json als HTML und PDF
 //
-//   node scripts/render-bericht.mjs <kundenordner>/check-daten.json [--out name]   -> webseiten-check-<domain>.html + .pdf
+//   node scripts/render-bericht.mjs <kundenordner>/check-daten.json [--out name] [--versand | --entwurf]   -> webseiten-check-<domain>.html + .pdf
+//   --versand: Regelprüfung streng (auch Warnungen blockieren). --entwurf: Vorschau trotz Fehlern, nie versenden.
 //
 // Absender und Marke kommen aus absender/<d.absender_profil>.json (Standard: neutral).
 // Ein gleichnamiges absender/<id>.local.json (nicht im Repo) überschreibt Felder, etwa Telefon und E-Mail.
@@ -31,9 +32,23 @@ import { createRequire } from 'node:module'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
 const args = process.argv.slice(2)
-if (!args[0]) { console.error('Aufruf: node render-bericht.mjs check-daten.json [--out name]'); process.exit(1) }
+if (!args[0]) { console.error('Aufruf: node render-bericht.mjs check-daten.json [--out name] [--versand | --entwurf]'); process.exit(1) }
 const outIdx = args.indexOf('--out')
 const d = JSON.parse(await readFile(args[0], 'utf8'))
+// Gleichbleibende Qualität: Das Datenblatt muss die Regelprüfung bestehen, sonst entsteht kein Bericht.
+// --entwurf erlaubt eine Vorschau trotz Fehlern (nie versenden). --versand prüft zusätzlich streng (Warnungen = Fehler).
+{
+  const { execFileSync } = await import('node:child_process')
+  const modus = args.includes('--versand') ? ['--streng'] : []
+  try { const out = execFileSync('python3', [resolve(dirname(fileURLToPath(import.meta.url)), 'datenblatt.py'), 'pruefen', args[0], ...modus]).toString(); console.log(out.trim().split('\n').pop()) }
+  catch (e) {
+    console.log((e.stdout || '').toString().trim())
+    if (!args.includes('--entwurf')) { console.error('Kein Bericht erzeugt: Datenblatt erst beheben (oder --entwurf für eine Vorschau, nicht zum Versand).'); process.exit(1) }
+    console.log('ENTWURF: Datenblatt hat offene Punkte. Diesen Bericht nicht versenden.')
+  }
+}
+// Layout, Aufbau und Gestaltung kommen nur aus diesem Renderer und bericht-stil.css. Eigenes CSS oder HTML im Datenblatt wird nicht übernommen.
+for (const k of ['css', 'stil', 'html', 'kapitel', 'kapitel_titel']) if (k in d) { console.error(`Feld „${k}“ im Datenblatt ist nicht erlaubt: Aufbau und Gestaltung sind fest.`); process.exit(1) }
 // Standard-Dateiname aus der Domain, z. B. webseiten-check-segelschule-de.pdf
 const domainSlug = (() => { try { return new URL(d.meta?.website || d.website).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() } catch { return null } })()
 const outBase = resolve(outIdx > -1 ? args[outIdx + 1] : resolve(dirname(args[0]), domainSlug ? `webseiten-check-${domainSlug}` : 'bericht'))
@@ -136,8 +151,8 @@ const themenVon = (b) => [...new Set(b.pruefpunkte.map((p) => p.thema))]
 /* ---------- Kapitel ---------- */
 const byId = Object.fromEntries(d.bereiche.map((b) => [b.id, b]))
 // Ein Kapitel pro Eintrag. KI und Einträge bekommen eigene Seiten mit Antwort-Tabelle bzw. Verzeichnisliste.
-const PAARE = (d.kapitel || [['eindruck'], ['google', 'onpage'], ['profil', 'eintraege'], ['ki'], ['bewertungen', 'social'], ['inhalt', 'abschluss'], ['barriere'], ['technik']])
-const TITEL = { ki: 'KI-Assistenten: Was die KI über Sie sagt', ...(d.kapitel_titel || {}) }
+const PAARE = [['eindruck'], ['google', 'onpage'], ['profil', 'eintraege'], ['ki'], ['bewertungen', 'social'], ['inhalt', 'abschluss'], ['barriere'], ['technik']] // fest, ein Kapitel = eine Seite
+const TITEL = { ki: 'KI-Assistenten: Was die KI über Sie sagt' }
 const KAPITEL = [
   { key: 'uebersicht', titel: 'Übersicht', themen: [] },
   { key: 'aufgaben', titel: 'Ihre Aufgabenliste', themen: [] },
@@ -365,7 +380,10 @@ try {
   console.log('PDF:  ' + outBase + '.pdf')
   // Formularfelder (Kästchen, Datum) ergänzen und Seitenzahl prüfen
   const { execFileSync } = await import('node:child_process')
-  try { console.log(execFileSync('python3', [resolve(here, 'formular.py'), outBase + '.pdf', String(KAPITEL.length)]).toString().trim()) }
+  try {
+    const f = execFileSync('python3', [resolve(here, 'formular.py'), outBase + '.pdf', String(KAPITEL.length)]).toString().trim(); console.log(f)
+    if (f.includes('ACHTUNG')) { console.error('Seitenzahl stimmt nicht: Text im Datenblatt kürzen, bis jedes Kapitel auf eine Seite passt. So nicht versenden.'); process.exitCode = 1 }
+  }
   catch (e) { console.log('Formularfelder nicht ergänzt (python3 mit pymupdf nötig): ' + e.message.split('\n')[0]) }
 } catch (e) {
   console.log('Kein PDF erzeugt (' + e.message.split('\n')[0] + '). HTML mit Chrome drucken, siehe Kopfkommentar.')

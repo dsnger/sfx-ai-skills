@@ -80,14 +80,15 @@ R1 bis R4 und M1 wiederholen. Abweichungen mit beiden Werten und Datum ins Proto
 ```bash
 python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
 python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json            # verweigert bei Fehlern
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand  # vor dem Versand, auch Warnungen blockieren
 ```
 
 Die Ausgabe nennt Gesamtwert, Website-Wert, Deckel, Empfehlung „Neue Website“ und die Werte je Bereich. Seitenzahl prüfen; bei „ACHTUNG“ Text kürzen. PDF und HTML selbst ansehen.
 
 ### 7. Gegenprüfung und Versand
 
-Belegregeln, Abschnitt 7. Erst nach `pruefen --streng` ohne offene Punkte versenden.
+Belegregeln, Abschnitt 7. Nur ein Bericht aus `render-bericht.mjs … --versand` geht raus.
 
 ## Was der Check bewusst nicht prüft
 

@@ -1,6 +1,6 @@
 # Bericht: Aufbau, Gestaltung, Inhalt
 
-Der Bericht entsteht vollständig aus dem Datenblatt (`check-daten.json`) mit `scripts/render-bericht.mjs`. Nichts wird im HTML nachbearbeitet: Was falsch aussieht, wird im Datenblatt, im Renderer oder in `bericht-stil.css` behoben.
+Der Bericht entsteht vollständig aus dem Datenblatt (`check-daten.json`) mit `scripts/render-bericht.mjs`. Nichts wird im HTML nachbearbeitet und kein Bericht frei geschrieben. Je Bericht ändern sich nur Inhalte im Datenblatt, das Absender-Profil (Marke) und das Branchenprofil (Begriffe). Aufbau, Layout und Gestaltung ändern sich nur über eine Änderung am Skill, dann für alle künftigen Berichte.
 
 ## Lesen in drei Ebenen
 

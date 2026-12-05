@@ -9,6 +9,24 @@ A standardized check of how a business is found and judged online, measured only
 
 **Top rule: every statement in the report is backed by a stored measurement with date and source.** Rankings and AI answers only from OpenSEO, never from your own browser, your own knowledge or an estimate. A single sentence the customer can refute destroys trust in the whole report. What could not be measured is `nicht_pruefbar` and listed under "Was wir nicht geprüft haben" — never guessed, never "gut".
 
+## Every report looks and reads the same — only these vary
+
+The report's quality, structure, layout and depth are fixed by this skill, not decided per customer. Per report only these change:
+
+- **Content from the data sheet:** measurements, results, texts, tasks — always in the fixed fields of `check-daten.json`.
+- **Sender/brand:** `absender_profil` (logo, colors, sender line, offer page). Nothing else is branded.
+- **Branch terms:** `branchenprofil` (search terms, AI questions, directories, wording like "Kurse" vs. "Leistungen").
+
+Everything else has exactly one source and is never edited per report: chapter order and one-page-per-topic layout (`scripts/render-bericht.mjs`, chapters are hard-coded), styles (`scripts/bericht-stil.css`), the 12 areas and their checks (`vorlagen/check-daten.vorlage.json`, `references/kriterienkatalog.md`), scoring (renderer). Never hand-edit the generated HTML/PDF, never write a report from scratch, never add CSS/HTML to the data sheet (the renderer refuses `css`, `html`, `kapitel`). A layout or rule change is a change to this skill (PR), so it applies to every future report.
+
+Enforced, not just written down:
+
+- The renderer runs `datenblatt.py pruefen` first and produces **no report** if the data sheet breaks a rule (`--entwurf` = preview only, never send).
+- `--versand` also blocks on warnings; only a `--versand` render may be sent.
+- A chapter running over its page makes the render fail ("ACHTUNG"); shorten text, don't change the layout.
+
+**Definition of done (before sending):** `render-bericht.mjs … --versand` passes; every area has a stage and evidence; ≥ 3 strengths, ≥ 2 chances, ≥ 3 before/after, exactly 3 top tasks; every ranking and AI statement has a protocol number with raw data; every urgent finding re-queried the day before sending; counter-check sentence by sentence done and logged in `gegenpruefung-<datum>.md`; PDF opened and looked at (14 pages neutral, 15 with offer page).
+
 Read before working: `references/kriterienkatalog.md` (what is scored and how), `references/belegregeln.md` (evidence and measurement rules — learned from two audits of real reports), `references/ablauf.md` (steps, commands, OpenSEO calls, cost). When filling the data sheet: `references/datenblatt.md`. For the report: `references/bericht.md`.
 
 ## Step 0: Pre-flight — stop if anything is missing
@@ -53,12 +71,13 @@ Fill the data sheet per `references/datenblatt.md` and score strictly per `refer
 ```bash
 python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
 python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json      # errors block rendering
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json      # HTML + PDF, scores, page check
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json      # HTML + PDF, scores, page check (refuses on errors)
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand   # final: warnings block too
 ```
 
 `pruefen` enforces the rules that broke earlier reports (missing judging word or evidence, stage not matching points, flaws under green, values without thresholds, single-day rankings, AI cells without results, quotes without answer ID, consent without German IP, Lighthouse without "simulated", AAA criteria, quantities without base, blanket price advice, demo wording). The renderer prints total score, website score, cap, "new website" recommendation and per-area values; `formular.py` makes boxes clickable and warns when a chapter overflows a page — then shorten text.
 
-Before sending: counter-check sentence by sentence against the evidence (ideally an independent reviewer who re-measures live), re-query every urgent finding the day before sending, then `pruefen --streng` must pass. See `references/belegregeln.md`, section 7.
+Before sending: counter-check sentence by sentence against the evidence (ideally an independent reviewer who re-measures live), re-query every urgent finding the day before sending, then the `--versand` render must pass. See `references/belegregeln.md`, section 7.
 
 ## Step 5: Deliver
 
