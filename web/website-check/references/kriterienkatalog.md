@@ -88,7 +88,7 @@ Zeilenabstand ist schriftabhängig: Abzug erst unter 1,4 (empfohlen 1,5). Großt
 - Tuch u. a. 2012 (International Journal of Human-Computer Studies 70): Schlicht aufgebaute, typisch wirkende Seiten gefallen schon nach 50 ms besser.
 - Reber, Schwarz und Winkielman 2004 (Personality and Social Psychology Review 8(4)): Was leicht zu erfassen ist, empfinden Menschen als angenehmer.
 
-Lindgaard u. a. 2006 erst nach Lesen des Volltexts. Handwerksregeln ohne Studie (8-px-Raster, Radien, Fast-Berührungen, aus den Design-Skills `ui-principles`, `ui-refinement`, `layout-refinement`) nur als Eindruck. Das Wort „Normen“ nicht als Überschrift verwenden.
+Lindgaard u. a. 2006 erst nach Lesen des Volltexts. Handwerksregeln ohne Studie (8-px-Raster, Radien, Fast-Berührungen, aus den Design-Skills `ui-principles`, `ui-refinement`, `layout-refinement`) nur als Eindruck. Dazu gehören auch: zusammengehörige Elemente mit unterschiedlicher Breite (etwa Akkordeon schmaler als der Container, der Link „Alle Fragen“ hängt daneben in der Luft; besser eine gemeinsame Breite), große, fette Überschriften mit zu enger Laufweite, deren Buchstaben ineinanderlaufen, haarfeine Unterstreichungen unter fetter Schrift (Strichstärke passend zum Schriftgewicht) und ein aktiver Menüpunkt, der genauso aussieht wie der Haupt-Button (eine Akzentfarbe nur für Haupt-Buttons und Signale, der aktive Menüpunkt zurückhaltend). Das Wort „Normen“ nicht als Überschrift verwenden.
 
 ## Google-Suche
 
@@ -106,6 +106,7 @@ Schwanken die Plätze, nennen wir beide mit Datum und werten den schlechteren.
 | Seitentitel Startseite ⛔ | Title-Tag | Angebot und (bei lokalem Anbieter) Ort, höchstens 60 Zeichen | eins fehlt oder zu lang | nur Name oder „Startseite“/„Home“ |
 | Titel der Angebotsseiten | Title-Tag | Angebot und Ort bzw. Merkmal | Angebot ohne Ort | gleicher Titel überall |
 | Eigene Seite je Hauptangebot | Navigation, Sitemap | jedes Hauptangebot | teilweise | alles auf einer Seite |
+| Seiten über das Menü erreichbar | `navigation.mjs`: Sitemap gegen Menü und Links auf Start- und Menüseiten | jede Strukturseite im Menü, Unterseiten im Untermenü (Dropdown) der Elternseite | einzelne Seiten nur über Links im Text erreichbar, oder 1 bis 2 Seiten ohne Weg | 3 oder mehr Seiten ohne Weg von Start- oder Menüseiten, oder ein Hauptangebot ohne Weg |
 | Kurzbeschreibung für Google | Meta-Description der Kernseiten | überall | Anteilsregel | fehlt auf der Startseite |
 | Hauptüberschrift | H1 | genau eine, mit Angebot | doppelt oder ohne Angebot | keine |
 | Reihenfolge der Überschriften (P) | H1 bis H6 | lückenlos oder kleine Sprünge | viele Sprünge | keine echten Überschriften |
@@ -114,7 +115,7 @@ Schwanken die Plätze, nennen wir beide mit Datum und werten den schlechteren.
 | Strukturierte Daten | JSON-LD | passender Typ (LocalBusiness, Product, Course, Event …) mit Kerndaten | unvollständig | keine oder Syntaxfehler |
 | Leere Seiten | Crawl bis 100 Seiten | unter 10 % mit weniger als 50 Wörtern | 10 bis 30 % | über 30 % |
 
-„Titel“ heißt Title-Tag, nicht H1.
+„Titel“ heißt Title-Tag, nicht H1. Seiten ohne Weg (etwa „Team“ unter „Über uns“ oder Unterseiten eines Wissensbereichs) von Hand bestätigen; Empfehlung: Untermenü der Elternseite, dünne Unterseiten in die Elternseite aufnehmen. Rechtstexte, Archive und Sammlungen (einzelne Produkte, Termine, Beiträge) zählen nicht.
 
 ## Google-Profil und Karte
 
@@ -201,8 +202,11 @@ Inhalte hinter der Cookie-Zustimmung in beiden Zuständen messen. Ein Widget, da
 | Ziel-Aktion auf dem Handy ⛔ | bis vor dem Absenden ohne Zoomen bedienbar | kleine Hürden | nicht nutzbar |
 | Haupt-Button auf der Angebotsseite | im ersten Bildschirm (Handy) | erst nach Scrollen | keiner |
 | Telefon und E-Mail antippbar | beides (`tel:`, `mailto:`) | eins | keins |
+| Klickflächen eindeutig | Karten (Kacheln) sind entweder ganz der Link, mit Zeiger-Hand auf der ganzen Fläche, oder nur die Überschrift ist ein Link und es gibt keinen Button daneben; das Logo bleibt beim Darüberfahren unverändert | Karte ganz verlinkt, aber ohne Zeiger-Hand, oder Logo verändert sich beim Darüberfahren (Unterstreichung, Farbe, Deckkraft, Größe), auch wenn es aus Text besteht | Element, das wie ein Button aussieht („Details“, „Mehr“), tut beim Klick nichts, auf Start- oder Angebotsseiten |
 
 Nie absenden. Klickzahlen an echten Link-Zielen zählen. Interne Links auf Soft-404 prüfen (302 auf eine Fehlerseite mit Status 200).
+
+Klickflächen mit `scripts/karten.mjs` auf Startseite und Angebotsseiten messen (Karten, Schein-Buttons, Logo-Hover). Jeden Fund „tut nichts“ von Hand nachklicken und als Screenshot belegen; ein Button, den ein Skript erst später belebt, zählt nicht als tot. Im Ergebnis den Button-Text wörtlich nennen („„Details“ unter 3 von 6 Leistungskarten tut beim Klick nichts“).
 
 ## Barrierefreiheit (W)
 

@@ -37,7 +37,7 @@ FACH = {
     "Seitentitel Startseite": "Title-Tag", "Kurzbeschreibung für Google": "Meta-Description", "Hauptüberschrift": "H1",
     "Reihenfolge der Überschriften": "Überschriften-Hierarchie H1–H6", "Strukturierte Daten": "Schema.org, JSON-LD",
     "Indexierung": "robots.txt, Sitemap, Canonical", "Leere Seiten": "Thin Content", "Doppelte Inhalte": "Duplicate Content",
-    "Kontrast": "Farbkontrast, WCAG 1.4.3", "Bildbeschreibungen": "Alt-Text", "Benannte Bedienelemente": "Accessible Name",
+    "Kontrast": "Farbkontrast, WCAG 1.4.3", "Bildbeschreibungen": "Alt-Text", "Benannte Bedienelemente": "Accessible Name", "Seiten über das Menü erreichbar": "Navigation, verwaiste Seiten (Orphan Pages)", "Klickflächen eindeutig": "Card-Link, Pseudo-Button, Hover-Zustand des Logos",
     "Vergrößern erlaubt": "Viewport-Zoom", "Tippziele": "Target Size, WCAG 2.5.8", "Bedienung mit Tastatur": "Fokus-Indikator, WCAG 2.4.7",
     "Bewegte Inhalte": "Pause-Funktion, WCAG 2.2.2", "Ladezeit auf dem Handy": "Largest Contentful Paint (LCP)",
     "Verrutschen beim Laden": "Cumulative Layout Shift (CLS)", "Sauberer Code": "HTML-Validierung (W3C)", "System aktuell": "CMS-Version",
