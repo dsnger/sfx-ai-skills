@@ -1,0 +1,19 @@
+{
+  "_hinweis": "Neutraler Absender ohne Marke: Wortmarke statt Logo, neutrale Farben, keine Angebotsseite. Name und Kontakt der prüfenden Person im Datenblatt unter meta.absender oder in absender/neutral.local.json.",
+  "marke": false,
+  "logo": null,
+  "absender": {
+    "firma": "Website-Check",
+    "team": "",
+    "name": "",
+    "email": "",
+    "telefon": "",
+    "adresse": "",
+    "web": ""
+  },
+  "meta": {
+    "programm": "Website-Check",
+    "weitergabe": "Wir geben ihn an niemanden weiter."
+  },
+  "angebot": null
+}

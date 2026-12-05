@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""datenblatt.py: legt das Datenblatt eines Checks an, ergänzt Standardangaben und prüft es vor dem Rendern.
+
+    python3 scripts/datenblatt.py neu <kundenordner> --profil sportbootschulen --absender yachtoffice-vds \
+        --name "Segelschule Muster" --website https://www.segelschule-muster.de --ort Musterstadt \
+        --angebote "SBF See,SBF Binnen,SKS" [--kategorie Segelschule] [--pruefer "Name"]
+    python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
+    python3 scripts/datenblatt.py pruefen <kundenordner>/check-daten.json [--streng]
+
+neu        Kopiert die Vorlage, setzt Branchenbegriffe, Suchbegriffe, KI-Fragen, Verzeichnisse und Protokollzeilen ein.
+ergaenzen  Setzt Fachbegriffe, Reihenfolge der Bereiche, Stufe aus halben Punkten und die Studienliste. Wiederholbar.
+pruefen    Prüft das Datenblatt gegen die Regeln aus references/belegregeln.md. Fehler = Exit 1 (nicht rendern),
+           Warnungen = von Hand ansehen. --streng behandelt Warnungen als Fehler (vor dem Versand).
+
+Nur Standardbibliothek. Ersetzt die früheren Einzelskripte pro Kunde: Inhalte stehen im Datenblatt, Regeln hier.
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+REIHE = ["eindruck", "google", "onpage", "profil", "eintraege", "ki", "bewertungen", "social", "inhalt", "abschluss", "barriere", "technik"]
+WEBSITE = {"onpage", "eindruck", "inhalt", "abschluss", "barriere", "technik"}
+STUFEN = {"gut", "ausbaufaehig", "dringend", "nicht_pruefbar", "entfaellt"}
+KI_WERTE = {"genannt", "richtig", "teilweise", "nicht_genannt", "unbekannt", "fehler", "schwankend"}
+EINTRAG_WERTE = {"referenz", "identisch", "abweichend", "fehlt"}
+
+# Fachbegriff in zweiter Zeile unter dem Prüfpunkt (Daniel 04.12.2026): Laiensprache zuerst, Fachbegriff für Dienstleister.
+FACH = {
+    "Seitentitel Startseite": "Title-Tag", "Kurzbeschreibung für Google": "Meta-Description", "Hauptüberschrift": "H1",
+    "Reihenfolge der Überschriften": "Überschriften-Hierarchie H1–H6", "Strukturierte Daten": "Schema.org, JSON-LD",
+    "Indexierung": "robots.txt, Sitemap, Canonical", "Leere Seiten": "Thin Content", "Doppelte Inhalte": "Duplicate Content",
+    "Kontrast": "Farbkontrast, WCAG 1.4.3", "Bildbeschreibungen": "Alt-Text", "Benannte Bedienelemente": "Accessible Name",
+    "Vergrößern erlaubt": "Viewport-Zoom", "Tippziele": "Target Size, WCAG 2.5.8", "Bedienung mit Tastatur": "Fokus-Indikator, WCAG 2.4.7",
+    "Bewegte Inhalte": "Pause-Funktion, WCAG 2.2.2", "Ladezeit auf dem Handy": "Largest Contentful Paint (LCP)",
+    "Verrutschen beim Laden": "Cumulative Layout Shift (CLS)", "Sauberer Code": "HTML-Validierung (W3C)", "System aktuell": "CMS-Version",
+    "Benutzernamen öffentlich": "User Enumeration, WP-REST-API", "Sicherheits-Header": "HTTP Security Headers",
+    "Dienste vor der Einwilligung": "Consent Management", "Zugang für KI-Suchdienste": "robots.txt",
+    "Verschlüsselung (HTTPS)": "TLS-Zertifikat, Weiterleitung", "Lesbarkeit des Fließtexts": "Zeilenhöhe, Zeilenlänge, WCAG 1.4.8 (AAA)",
+}
+FACH_PREFIX = {"Titel der ": "Title-Tag"}
+
+# Nur im Original gelesene Studien (Stand 04.12.2026). Neue Quellen erst nach Lesen des Volltexts aufnehmen.
+QUELLEN_EINDRUCK = [
+    "Reinecke, K., Yeh, T., Miratrix, L. u. a. (2013): Predicting users' first impressions of website aesthetics with a quantification of perceived visual complexity and colorfulness. Proceedings CHI '13, ACM, S. 2049–2058.",
+    "Tuch, A. N., Presslaber, E. E., Stöcklin, M., Opwis, K., Bargas-Avila, J. A. (2012): The role of visual complexity and prototypicality regarding first impression of websites. International Journal of Human-Computer Studies 70.",
+    "Reber, R., Schwarz, N., Winkielman, P. (2004): Processing fluency and aesthetic pleasure. Personality and Social Psychology Review 8(4), S. 364–382.",
+    "W3C: Web Content Accessibility Guidelines 2.2, Erfolgskriterien 1.4.8 (Darstellung von Text) und 1.4.10 (Umbruch).",
+]
+
+DIENSTE = ["ChatGPT", "Google KI-Übersicht", "Google KI-Modus", "Gemini", "Perplexity"]
+
+
+def lade(pfad):
+    with open(pfad, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def speichere(pfad, d):
+    with open(pfad, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def stufe_aus_punkten(x):
+    return "gut" if x >= 2 else "ausbaufaehig" if x >= 1 else "dringend"
+
+
+def platzhalter(text, werte):
+    for k, v in werte.items():
+        text = text.replace("{" + k + "}", v)
+    return text
+
+
+# ---------------------------------------------------------------- neu
+def neu(a):
+    profil = lade(os.path.join(ROOT, "profile", a.profil + ".json"))
+    lade(os.path.join(ROOT, "absender", a.absender + ".json"))  # existiert?
+    d = lade(os.path.join(ROOT, "vorlagen", "check-daten.vorlage.json"))
+    d.pop("_anleitung", None)
+    angebote = [x.strip() for x in a.angebote.split(",") if x.strip()]
+    werte = dict(profil["begriffe"])
+    werte.update({"ort": a.ort, "name": a.name, "kategorie": a.kategorie or profil.get("karte_suchbegriff", ""),
+                  "angebot1": angebote[0] if angebote else "", "angebot2": angebote[1] if len(angebote) > 1 else ""})
+    werte["kategorie"] = platzhalter(werte["kategorie"], werte)
+    text = platzhalter(json.dumps(d, ensure_ascii=False), {k: v.replace('"', '\\"') for k, v in werte.items()})
+    d = json.loads(text)
+    heute = datetime.date.today().strftime("%d.%m.%Y")
+    d["absender_profil"], d["branchenprofil"] = a.absender, a.profil
+    d["meta"].update({"schule": a.name, "website": a.website, "ort": a.ort, "hauptkurse": angebote,
+                      "ziel_aktion": profil["ziel_aktion"], "datum_check": heute, "datum_bericht": heute})
+    if a.pruefer:
+        d["meta"]["pruefer"] = a.pruefer
+    d["meta"].update(profil.get("meta", {}))
+    for b in d["bereiche"]:
+        if b["id"] == "eintraege":
+            for p in b["pruefpunkte"]:
+                if p["name"] == "Branchenverzeichnisse" and not profil.get("branchenverzeichnisse"):
+                    p["stufe"], p["ergebnis"], p["beleg"] = "entfaellt", "Entfällt: Für diese Branche gibt es kein eigenes Verzeichnis.", "Branchenprofil"
+        if b["id"] == "profil" and profil.get("standort") == "online":
+            for p in b["pruefpunkte"]:
+                p["stufe"], p["ergebnis"], p["beleg"] = "entfaellt", "Entfällt: kein Standort für Kunden vor Ort.", "Festlegung vor dem Check"
+    suchen = [platzhalter(s, werte) for s in profil["suchen"]]
+    d["protokoll"] = (
+        [{"id": f"R{i}", "art": "Google-Suche", "abfrage": s, "einstellung": f"{a.ort}, Handy, Deutsch", "werkzeug": "OpenSEO SERP",
+          "zeit": "", "ergebnis": "", "datei": ""} for i, s in enumerate(suchen, 1)]
+        + [{"id": f"R{len(suchen) + 1}", "art": "Google-Suche", "abfrage": a.name, "einstellung": f"{a.ort}, Handy, Deutsch",
+            "werkzeug": "OpenSEO SERP", "zeit": "", "ergebnis": "", "datei": ""},
+           {"id": "M1", "art": "Karte", "abfrage": werte["kategorie"], "einstellung": f"Ortsmitte {a.ort}, Zoom 12, Handy",
+            "werkzeug": "OpenSEO Local SERP", "zeit": "", "ergebnis": "", "datei": ""}]
+        + [{"id": f"K{i}", "art": "KI-Frage", "abfrage": platzhalter(f, werte), "einstellung": "Deutschland, Deutsch, 3 Läufe",
+            "werkzeug": "OpenSEO AI Visibility", "zeit": "", "ergebnis": "", "datei": ""} for i, f in enumerate(profil["ki_fragen"], 1)]
+    )
+    d["ki"]["dienste"] = list(DIENSTE)
+    d["ki"]["fragen"] = [{"nr": f"K{i}", "frage": platzhalter(f, werte), "ergebnisse": {s: "" for s in DIENSTE}}
+                         for i, f in enumerate(profil["ki_fragen"], 1)]
+    d["eintraege"] = [{"verzeichnis": "Impressum (Referenz)", "status": "referenz", "hinweis": ""}, {"verzeichnis": "Google-Profil", "status": "", "hinweis": ""}] + \
+        [{"verzeichnis": v, "status": "", "hinweis": ""} for v in profil.get("branchenverzeichnisse", []) + profil.get("allgemeine_verzeichnisse", [])]
+    d["nicht_geprueft"] = list(profil.get("nicht_geprueft", []))
+    d["quellen_eindruck"] = list(QUELLEN_EINDRUCK)
+    os.makedirs(os.path.join(a.ordner, "belege"), exist_ok=True)
+    os.makedirs(os.path.join(a.ordner, "ki"), exist_ok=True)
+    ziel = os.path.join(a.ordner, "check-daten.json")
+    if os.path.exists(ziel) and not a.ueberschreiben:
+        sys.exit(f"{ziel} existiert schon. Mit --ueberschreiben ersetzen.")
+    speichere(ziel, d)
+    print(f"Angelegt: {ziel}\nSuchen: {', '.join(suchen)}\nKI-Fragen (wörtlich so an die Dienste, vorher auf Grammatik lesen):")
+    for f in d["ki"]["fragen"]:
+        print(f"  {f['nr']}: {f['frage']}")
+
+
+# ---------------------------------------------------------------- ergaenzen
+def ergaenzen(a):
+    d = lade(a.datei)
+    for b in d["bereiche"]:
+        for p in b["pruefpunkte"]:
+            if p["name"] == "Sicherheits-Kopfzeilen":
+                p["name"] = "Sicherheits-Header"
+            if "fach" not in p:
+                f = FACH.get(p["name"]) or next((v for k, v in FACH_PREFIX.items() if p["name"].startswith(k)), None)
+                if f:
+                    p["fach"] = f
+            if isinstance(p.get("punkte"), (int, float)):
+                p["stufe"] = stufe_aus_punkten(p["punkte"])
+    d["bereiche"].sort(key=lambda b: REIHE.index(b["id"]) if b["id"] in REIHE else 99)
+    if d.get("eindruck", {}).get("forschung") and not d.get("quellen_eindruck"):
+        d["quellen_eindruck"] = list(QUELLEN_EINDRUCK)
+    speichere(a.datei, d)
+    print("Ergänzt:", a.datei)
+
+
+# ---------------------------------------------------------------- pruefen
+EINORDNUNG = re.compile(r"^[A-ZÄÖÜ„][^:.!?]{0,45}:\s")
+MANGEL = re.compile(r"\b(fehlt|fehlen|fehlend|zu (lang|kurz|klein|langsam|eng|schwach|wenig)|abgeschnitten|kaputt|falsch|veraltet|aber|jedoch|teils|teilweise|lückenhaft|unvollständig)\b", re.I)
+ZAHL_MIT_EINHEIT = re.compile(r"\d[\d.,]*\s?(px|s|Sekunden|Zeichen|Wörter|Wörtern|%|ms)\b")
+GRENZE = re.compile(r"höchstens|mindestens|weniger als|mehr als|empfohlen|ab \d|bis \d|unter \d|über \d|Grenze|gut sind|gilt als|ausreichend|zulässig|erlaubt|scharf bis|Ziel", re.I)
+VERBOTEN = re.compile(r"\b(Demo|Dummy|erfunden(e|en)?|TODO|Lorem)\b|\[(NEED|ANNAHME|OFFEN)\]|Beispieldaten", re.I)
+MENGE_OHNE_BEZUG = re.compile(r"\b(\d+) (Titel|Seiten|Bilder|Links|Absätze)\b(?! von)")
+PREIS_EMPFEHLUNG = re.compile(r"Preise? (nennen|angeben|veröffentlichen|zeigen)|(nennen|zeigen|veröffentlichen) Sie (Ihre |die )?Preise|Startpreis", re.I)
+PLATZ = re.compile(r"\bPlatz \d+")
+
+
+class Bericht:
+    def __init__(self):
+        self.fehler, self.warn = [], []
+
+    def f(self, wo, text):
+        self.fehler.append(f"{wo}: {text}")
+
+    def w(self, wo, text):
+        self.warn.append(f"{wo}: {text}")
+
+
+def texte(d):
+    """Alle Texte, die im Bericht erscheinen, mit Fundstelle."""
+    yield "gesamtbild", d.get("gesamtbild", "")
+    yield "umfeld", d.get("umfeld", "")
+    for i, s in enumerate(d.get("staerken", [])):
+        yield f"staerken[{i}]", s
+    for c in d.get("chancen", []):
+        yield f"chance „{c.get('titel', '')}“", c.get("text", "")
+    for t in d.get("aufgaben", []):
+        yield f"aufgabe „{t.get('titel', '')[:40]}“", t.get("titel", "") + " " + t.get("warum", "")
+    for b in d.get("bereiche", []):
+        for k in ("kurz", "bedeutung", "empfehlung"):
+            yield f"{b['id']}.{k}", b.get(k, "")
+        for p in b.get("pruefpunkte", []):
+            yield f"{b['id']} / {p.get('name')}", " ".join(str(p.get(k, "")) for k in ("ergebnis", "detail", "beleg"))
+    e = d.get("eindruck") or {}
+    yield "eindruck", e.get("text", "") + " " + " ".join(e.get("punkte", []))
+    for z in (d.get("ki") or {}).get("zitate", []):
+        yield f"KI-Zitat {z.get('dienst')} {z.get('frage')}", z.get("kommentar", "")
+
+
+def pruefen(a):
+    d = lade(a.datei)
+    r = Bericht()
+    # Grundgerüst
+    for k in ("meta", "bereiche", "aufgaben", "protokoll"):
+        if k not in d:
+            r.f("Datenblatt", f"Feld „{k}“ fehlt")
+    if r.fehler:
+        return ausgabe(r, a)
+    prof = d.get("absender_profil")
+    if not prof:
+        r.w("absender_profil", "nicht gesetzt, der Renderer nimmt „neutral“")
+    elif not os.path.exists(os.path.join(ROOT, "absender", prof + ".json")):
+        r.f("absender_profil", f"absender/{prof}.json gibt es nicht")
+    for k in ("schule", "website", "ort", "datum_check"):
+        if not d["meta"].get(k):
+            r.f("meta", f"„{k}“ ist leer")
+    ids = [b["id"] for b in d["bereiche"]]
+    for i in ids:
+        if i not in REIHE:
+            r.f("bereiche", f"unbekannte id „{i}“ (erlaubt: {', '.join(REIHE)})")
+    for i in REIHE:
+        if i not in ids:
+            r.w("bereiche", f"Bereich „{i}“ fehlt. Nur weglassen, wenn er ganz entfällt, und das im Bericht begründen")
+
+    # Prüfpunkte
+    vorschlaege = 0
+    for b in d["bereiche"]:
+        if b.get("vorschlag", {}).get("vorher") and b["vorschlag"].get("nachher"):
+            vorschlaege += 1
+        for k in ("kurz", "bedeutung", "empfehlung"):
+            if not b.get(k):
+                r.f(b["id"], f"„{k}“ ist leer")
+        gezaehlt = 0
+        for p in b["pruefpunkte"]:
+            wo = f"{b['id']} / {p.get('name')}"
+            st = p.get("stufe", "")
+            if "{" in p.get("name", "") or "{" in b.get("name", ""):
+                r.f(wo, "Platzhalter im Namen nicht ersetzt")
+            if st not in STUFEN:
+                r.f(wo, f"Stufe „{st}“ ungültig oder leer")
+                continue
+            pk = p.get("punkte")
+            if pk is not None:
+                if not isinstance(pk, (int, float)) or pk * 2 != int(pk * 2) or not 0 <= pk <= 2:
+                    r.f(wo, f"punkte {pk}: nur 0 bis 2 in halben Schritten")
+                elif stufe_aus_punkten(pk) != st:
+                    r.f(wo, f"Stufe „{st}“ passt nicht zu {pk} Punkten (wäre „{stufe_aus_punkten(pk)}“). „ergaenzen“ setzt sie")
+            if st in ("entfaellt", "nicht_pruefbar"):
+                if not p.get("ergebnis"):
+                    r.w(wo, f"{st}: kurz begründen, warum")
+                continue
+            if not (p.get("h") and st == "gut"):
+                gezaehlt += 1
+            erg = p.get("ergebnis", "")
+            if not erg:
+                r.f(wo, "Ergebnis fehlt")
+                continue
+            if not p.get("beleg") or p.get("beleg") in ("–", "-"):
+                r.f(wo, "Beleg fehlt (Quelle und Datum, Datei im Protokoll)")
+            if not EINORDNUNG.match(erg):
+                r.f(wo, f"Ergebnis beginnt nicht mit einem Einordnungswort („Zu lang: …“, „Korrekt: …“): „{erg[:50]}“")
+            voll = pk if pk is not None else {"gut": 2, "ausbaufaehig": 1, "dringend": 0}[st]
+            rest = EINORDNUNG.sub("", erg)
+            treffer = [m for m in MANGEL.finditer(rest) if not re.search(r"(nichts|kein\w*|nicht|ohne)\s+(\w+\s+){0,2}$", rest[:m.start()], re.I)]
+            if voll == 2 and treffer and not p.get("h"):
+                r.w(wo, f"volle Punkte, aber der Text klingt nach einem Mangel („{treffer[0].group(0)}“). Jeder genannte Mangel kostet Punkte")
+            for m in ZAHL_MIT_EINHEIT.finditer(erg + " " + p.get("detail", "")):
+                if m.group(1) == "px" and float(re.sub(r"[^\d]", "", m.group(0)) or 0) >= 300:
+                    continue  # Bildschirmbreite, kein Messwert
+                if not GRENZE.search(erg + " " + p.get("detail", "")):
+                    r.w(wo, f"Messwert „{m.group(0)}“ ohne Grenzwert. Immer mit Einordnung: „58 Zeichen (höchstens 60)“")
+                break
+            if p.get("name") == "Ladezeit auf dem Handy" and "simul" not in (erg + p.get("detail", "") + p.get("beleg", "")).lower():
+                r.w(wo, "Lighthouse-Wert nur „mit simuliertem Mobilnetz“ nennen")
+            if p.get("name") == "Dienste vor der Einwilligung":
+                t = (erg + p.get("detail", "") + p.get("beleg", "")).lower()
+                if "deutsch" not in t:
+                    r.w(wo, "Consent nur aus einem Browser mit deutscher IP werten und das im Beleg nennen")
+                if st != "gut" and "rechtsberatung" not in t:
+                    r.w(wo, "Hinweis „Nur ein Hinweis, keine Rechtsberatung.“ fehlt")
+            if p.get("name") == "Tippziele" and "axe" not in p.get("beleg", "").lower() and "2.5.8" not in (erg + p.get("fach", "")):
+                r.w(wo, "Tippziele nur nach axe target-size (WCAG 2.5.8) zählen")
+            if re.search(r"1\.4\.8", erg + p.get("detail", "")) and "angelehnt" not in (erg + p.get("detail", "")).lower():
+                r.w(wo, "WCAG 1.4.8 ist Stufe AAA: „angelehnt an“ schreiben")
+            if p.get("name") == "System aktuell" and st == "gut" and "wordpress.org" not in p.get("beleg", "").lower() and "hersteller" not in p.get("beleg", "").lower():
+                r.w(wo, "„aktuell“ nur mit Abgleich beim Hersteller (z. B. api.wordpress.org) im Beleg")
+        if gezaehlt == 0:
+            r.w(b["id"], "kein zählender Prüfpunkt, der Bereich bekommt keinen Wert")
+
+    # Individueller Teil (Definition of Done)
+    st = [s for s in d.get("staerken", []) if s.strip()]
+    if len(st) < 3:
+        r.f("staerken", f"{len(st)} statt mindestens 3 belegter Stärken")
+    ch = [c for c in d.get("chancen", []) if c.get("text", "").strip()]
+    if len(ch) < 2:
+        r.f("chancen", f"{len(ch)} statt mindestens 2 Chancen")
+    if vorschlaege < 3:
+        r.w("vorschlag", f"{vorschlaege} Vorher/Nachher-Vorschläge, Ziel sind mindestens 3 mit echtem Text des Kunden")
+    if not d.get("gesamtbild"):
+        r.f("gesamtbild", "leer")
+    if not (d.get("eindruck") or {}).get("text"):
+        r.w("eindruck", "Kasten „Unser Eindruck“ ist leer")
+
+    # Aufgaben
+    top = [t for t in d["aufgaben"] if t.get("top")]
+    if len(top) != 3:
+        r.f("aufgaben", f"{len(top)} statt genau 3 wichtigsten Aufgaben")
+    if len({t.get("bereich") for t in top}) < len(top):
+        r.w("aufgaben", "zwei wichtigste Aufgaben aus demselben Bereich, höchstens eine pro Bereich")
+    for t in d["aufgaben"]:
+        if not t.get("titel"):
+            r.f("aufgaben", "Aufgabe ohne Titel")
+        if t.get("bereich") not in ids:
+            r.f(f"aufgabe „{t.get('titel', '')[:40]}“", f"Bereich „{t.get('bereich')}“ gibt es nicht")
+        if t.get("wer") not in ("selbst", "hilfe"):
+            r.f(f"aufgabe „{t.get('titel', '')[:40]}“", "wer muss „selbst“ oder „hilfe“ sein")
+        if t.get("top") and not t.get("warum"):
+            r.f(f"aufgabe „{t.get('titel', '')[:40]}“", "wichtigste Aufgabe ohne Begründung (warum)")
+
+    # KI
+    ki = d.get("ki") or {}
+    if any(b["id"] == "ki" for b in d["bereiche"]) or ki.get("fragen"):
+        if (ki.get("laeufe") or 0) < 3:
+            r.f("ki", f"{ki.get('laeufe')} Läufe, mindestens 3 (es zählt nur, was in allen Läufen gleich war)")
+        for f in ki.get("fragen", []):
+            for s in ki.get("dienste", []):
+                v = f.get("ergebnisse", {}).get(s, "")
+                if v not in KI_WERTE:
+                    r.f("ki", f"{f.get('nr')} / {s}: Wert „{v}“ ungültig oder leer. Lücke als „schwankend“ oder Dienst weglassen und in ki.hinweis begründen")
+        for z in ki.get("zitate", []):
+            if not (z.get("id") or z.get("antwort_id")):
+                r.w("ki", f"Zitat {z.get('dienst')} {z.get('frage')} ohne Antwort-ID (OpenSEO observationId)")
+        if not ki.get("datum"):
+            r.f("ki", "Datum der Abfrage fehlt")
+
+    # Einträge
+    for e in d.get("eintraege", []):
+        if e.get("status") not in EINTRAG_WERTE:
+            r.f("eintraege", f"{e.get('verzeichnis')}: Status „{e.get('status')}“ ungültig oder leer")
+
+    # Protokoll
+    nrn = set()
+    for z in d["protokoll"]:
+        nrn.add(z.get("id"))
+        if not z.get("ergebnis") or not z.get("zeit"):
+            r.f("protokoll", f"{z.get('id')}: Ergebnis oder Zeitpunkt fehlt. Ungenutzte Zeilen löschen")
+        if not z.get("datei"):
+            r.w("protokoll", f"{z.get('id')}: keine Rohdaten-Datei (Spalte datei)")
+        if z.get("art") == "Google-Suche" and not re.search(r"\bund\b|/|,|bis", z.get("zeit", "")):
+            r.w("protokoll", f"{z.get('id')}: nur ein Abfragetag. Platzierungen an zwei Tagen abfragen, bei Abweichung beide nennen und den schlechteren werten")
+
+    # Texte im ganzen Bericht
+    for wo, t in texte(d):
+        if not t:
+            continue
+        m = VERBOTEN.search(t)
+        if m:
+            r.f(wo, f"„{m.group(0)}“ hat im Bericht nichts zu suchen")
+        m = MENGE_OHNE_BEZUG.search(t)
+        if m and not re.search(r"von (\d+|allen)", t):
+            r.w(wo, f"„{m.group(0)}“ ohne Bezugsgröße. Besser „{m.group(1)} von N {m.group(2)}“")
+        if wo.startswith(("aufgabe", "chance")) or wo.endswith(".empfehlung"):
+            if PREIS_EMPFEHLUNG.search(t) and not re.search(r"übereinstimm|gleich lauten|einheitlich|widersprech", t):
+                r.w(wo, "Empfehlung, Preise zu nennen: nie pauschal (Preisregel 05.12.2026). Nur werten, ob genannte Preise übereinstimmen")
+        if False and PREIS_EMPFEHLUNG.search(t) and not re.search(r"übereinstimm|gleich lauten|einheitlich|widersprech", t):
+            r.w(wo, "Empfehlung, Preise zu nennen: nie pauschal (Preisregel 05.12.2026). Nur werten, ob genannte Preise übereinstimmen")
+        if PLATZ.search(t) and not re.search(r"\d{2}\.\d{2}\.|Abfrage|R\d|M\d|bis|beiden Tagen|an beiden", t) and not wo.startswith(("staerken", "gesamtbild", "aufgabe", "chance", "umfeld")) and not wo.endswith(".kurz"):
+            r.w(wo, "Platzierung ohne Datum oder Protokollnummer")
+        if "Webseiten-Check" in t or "Website-Check" in t:
+            pass
+    return ausgabe(r, a)
+
+
+def ausgabe(r, a):
+    for x in r.fehler:
+        print("FEHLER   " + x)
+    for x in r.warn:
+        print("WARNUNG  " + x)
+    print(f"\n{len(r.fehler)} Fehler, {len(r.warn)} Warnungen")
+    if r.fehler or (a.streng and r.warn):
+        print("Nicht rendern oder versenden, bevor das behoben ist." if r.fehler else "--streng: Warnungen vor dem Versand klären.")
+        return 1
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    n = sub.add_parser("neu")
+    n.add_argument("ordner")
+    n.add_argument("--profil", required=True)
+    n.add_argument("--absender", default="neutral")
+    n.add_argument("--name", required=True)
+    n.add_argument("--website", required=True)
+    n.add_argument("--ort", required=True)
+    n.add_argument("--angebote", required=True, help="Hauptangebote, durch Komma getrennt")
+    n.add_argument("--kategorie", help="Branchenwort für Karte und Empfehlungsfrage, falls nicht im Profil")
+    n.add_argument("--pruefer")
+    n.add_argument("--ueberschreiben", action="store_true")
+    e = sub.add_parser("ergaenzen")
+    e.add_argument("datei")
+    p = sub.add_parser("pruefen")
+    p.add_argument("datei")
+    p.add_argument("--streng", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "neu":
+        neu(a)
+    elif a.cmd == "ergaenzen":
+        ergaenzen(a)
+    else:
+        sys.exit(pruefen(a))
+
+
+if __name__ == "__main__":
+    main()

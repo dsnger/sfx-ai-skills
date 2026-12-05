@@ -1,0 +1,868 @@
+{
+ "absender_profil": "neutral",
+ "branchenprofil": "allgemein",
+ "meta": {
+  "schule": "Malerbetrieb Mustermann",
+  "programm": "Website-Check",
+  "website": "https://www.malerbetrieb-mustermann.de",
+  "ort": "Musterstadt",
+  "hauptkurse": [
+   "Innenanstrich",
+   "Fassade",
+   "Tapezieren",
+   "Bodenbeläge"
+  ],
+  "label_angebot": "Ort und Leistungen",
+  "ihr_betrieb": "Ihren Betrieb",
+  "zu_ihrem": "Ihrem Betrieb",
+  "weitergabe": "Wir geben ihn an niemanden weiter.",
+  "phase_abschluss": "Anfragen",
+  "datum_check": "04.12.2026",
+  "datum_bericht": "04.12.2026",
+  "pruefer": "Erika Musterfrau",
+  "absender": {
+   "firma": "Musteragentur",
+   "team": "Das Team der Musteragentur",
+   "name": "Erika Musterfrau",
+   "email": "kontakt@musteragentur.de",
+   "telefon": "0123 456 789",
+   "adresse": "Musterstraße 1, 12345 Musterstadt",
+   "web": "musteragentur.de"
+  },
+  "ziel_aktion": "anfragen"
+ },
+ "gesamtbild": "Bei Google und in der Karte finden Sie Kunden in Musterstadt auf der ersten Seite, mit 4,8 Sternen. Auf dem Handy ist Ihr Anfrageformular aber kaum zu bedienen.",
+ "aufgaben": [
+  {
+   "top": true,
+   "titel": "Anfrageformular auf dem Handy bedienbar machen",
+   "warum": "Auf dem Handy liegen Felder und Absende-Button teilweise außerhalb des Bildschirms. Wer anfragen will, muss zoomen.",
+   "wer": "hilfe",
+   "bereich": "abschluss"
+  },
+  {
+   "top": true,
+   "titel": "Für jede Hauptleistung eine eigene Seite anlegen",
+   "warum": "Innenanstrich, Fassade, Tapezieren und Bodenbeläge stehen gemeinsam auf einer Seite. Google kann Sie so schlechter einer Suche wie „Fassadenanstrich Musterstadt“ zuordnen.",
+   "wer": "hilfe",
+   "bereich": "onpage"
+  },
+  {
+   "top": true,
+   "titel": "Ladezeit auf dem Handy verbessern",
+   "warum": "In unserer Messung dauerte es 5,8 Sekunden, bis der Hauptinhalt stand. Gut sind höchstens 2,5 Sekunden.",
+   "wer": "hilfe",
+   "bereich": "technik"
+  },
+  {
+   "titel": "Öffnungszeiten im Google-Profil eintragen",
+   "wer": "selbst",
+   "bereich": "profil"
+  },
+  {
+   "titel": "Adresse bei Gelbe Seiten aktualisieren",
+   "wer": "selbst",
+   "bereich": "eintraege"
+  },
+  {
+   "titel": "Preisrahmen für typische Aufträge nennen, etwa „Zimmer streichen ab …“",
+   "wer": "selbst",
+   "bereich": "inhalt"
+  },
+  {
+   "titel": "Drei bis fünf Kundenstimmen auf der Startseite zeigen",
+   "wer": "selbst",
+   "bereich": "bewertungen"
+  },
+  {
+   "titel": "Kontraste der grauen Texte anheben",
+   "wer": "hilfe",
+   "bereich": "barriere"
+  },
+  {
+   "titel": "Instagram-Profil auf der Website verlinken",
+   "wer": "selbst",
+   "bereich": "social"
+  },
+  {
+   "titel": "Seitentitel der Startseite um den Ort ergänzen",
+   "wer": "selbst",
+   "bereich": "onpage"
+  }
+ ],
+ "staerken": [
+  "Bei „Maler Musterstadt“ stehen Sie bei Google auf Platz 3, in der Karte auf Platz 2.",
+  "62 Google-Bewertungen mit 4,8 Sternen, alle beantwortet.",
+  "Echte Fotos aus Ihren Projekten und von Ihrem Team.",
+  "Telefon und E-Mail sind auf jeder Seite mit einem Tipp erreichbar."
+ ],
+ "chancen": [
+  {
+   "titel": "Fassadenanstrich als eigenes Thema",
+   "text": "Bei „Fassadenanstrich Musterstadt“ stehen Sie auf Platz 14. Eine eigene Seite mit Beispielen, Ablauf und Preisrahmen gibt Google eine passende Seite für diese Suche."
+  },
+  {
+   "titel": "Vorher-nachher-Bilder",
+   "text": "In Ihren Bewertungen loben Kunden mehrfach die saubere Arbeit. Vorher-nachher-Bilder zeigen genau das auf einen Blick."
+  }
+ ],
+ "umfeld": "Vor Ihnen stehen bei Google zwei Vergleichsportale. Von den Betrieben vor Ort steht nur die Malerwerkstatt Beispiel vor Ihnen, bei zwei von drei Suchen.",
+ "bereiche": [
+  {
+   "id": "eindruck",
+   "name": "Erster Eindruck der Website",
+   "phase": "einstieg",
+   "kurz": "Klarer Einstieg mit echten Projektfotos.",
+   "pruefpunkte": [
+    {
+     "name": "Darstellung auf allen Bildschirmen",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Teils überlappend: Auf dem Handy (390 px) überlappt die Telefonleiste das Menü. Alles bleibt erreichbar.",
+     "beleg": "Screenshots bei 320, 390, 1280, 1440 und 1920 px, 04.12.2026"
+    },
+    {
+     "name": "Lesbarkeit des Fließtexts",
+     "stufe": "gut",
+     "ergebnis": "Gut lesbar: Zeilenabstand 1,6 (empfohlen: mindestens 1,5), höchstens 72 Zeichen je Zeile (empfohlen: höchstens 80), Text 16 px.",
+     "beleg": "Startseite und 6 Hauptseiten, Computer und Handy, 04.12.2026",
+     "detail": "Angelehnt an WCAG 2.2, Kriterium 1.4.8 (Stufe AAA)."
+    },
+    {
+     "name": "Bildschärfe",
+     "stufe": "gut",
+     "ergebnis": "Scharf: Kein Bild wird mehr als 1,25-fach vergrößert angezeigt (scharf bis 1,25-fach).",
+     "beleg": "Messung bei 320 bis 1920 px, 04.12.2026"
+    },
+    {
+     "name": "Absender sofort erkennbar",
+     "stufe": "gut",
+     "ergebnis": "Gut sichtbar: Logo und Name stehen in der Kopfzeile, am Computer und auf dem Handy.",
+     "beleg": "Screenshots erster Bildschirm, 390 und 1440 px"
+    },
+    {
+     "name": "Angebot im ersten Bildschirm",
+     "stufe": "gut",
+     "ergebnis": "Klar: Die Überschrift „Maler in Musterstadt: Innenanstrich, Fassade, Tapezieren“ nennt Angebot und Ort.",
+     "beleg": "Screenshots erster Bildschirm, 390 und 1440 px"
+    },
+    {
+     "name": "Nächster Schritt im ersten Bildschirm",
+     "stufe": "gut",
+     "ergebnis": "Gut gelöst: Der Button „Angebot anfragen“ ist auf dem Handy ohne Scrollen sichtbar.",
+     "beleg": "Screenshot erster Bildschirm, 390 px"
+    },
+    {
+     "name": "Gliederung langer Texte",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Zu langer Block: Die Leistungsseite hat einen Abschnitt mit 640 Wörtern ohne Zwischenüberschrift (gut: unter 500).",
+     "beleg": "Startseite und 6 Hauptseiten, 04.12.2026",
+     "punkte": 1.5
+    }
+   ],
+   "bedeutung": "Der erste Blick überzeugt. Danach wird es auf der Leistungsseite mühsam.",
+   "empfehlung": "Leistungsseite aufteilen (Aufgabe 2)."
+  },
+  {
+   "id": "google",
+   "name": "Google-Suche",
+   "phase": "finden",
+   "kurz": "Erste Seite bei allen Standard-Suchen.",
+   "pruefpunkte": [
+    {
+     "name": "Marken-Suche",
+     "stufe": "gut",
+     "ergebnis": "Klar vorn: Ihre Website steht auf Platz 1, Ihr Profil rechts daneben (Abfrage R4, 03. und 04.12.2026).",
+     "beleg": "Abfrage R4, 04.12.2026"
+    },
+    {
+     "name": "Sichtbarkeit bei Leistungs-Suchen",
+     "stufe": "gut",
+     "ergebnis": "Gut: Platz 3 bis 8 bei allen drei Standard-Suchen, an beiden Tagen auf der ersten Seite (Abfragen R1 bis R3).",
+     "beleg": "Abfragen R1 bis R3, 04.12.2026",
+     "detail": "Maler Musterstadt: Platz 3. Malerbetrieb Musterstadt: Platz 5. Fassadenanstrich Musterstadt: Platz 14, nicht gewertet."
+    }
+   ],
+   "bedeutung": "Wer in Musterstadt einen Maler sucht, findet Sie auf der ersten Seite.",
+   "empfehlung": "Eigene Seiten je Leistung anlegen (siehe nächste Seite)."
+  },
+  {
+   "id": "onpage",
+   "name": "Ihre Seiten für Google",
+   "phase": "finden",
+   "kurz": "Alle Leistungen auf einer Seite, Titel ohne Ort.",
+   "pruefpunkte": [
+    {
+     "name": "Seitentitel Startseite",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Unvollständig: „Malerbetrieb Mustermann – Startseite“, der Ort fehlt. 36 Zeichen (höchstens 60).",
+     "beleg": "Quelltext der Startseite"
+    },
+    {
+     "name": "Titel der Leistungsseiten",
+     "stufe": "dringend",
+     "ergebnis": "Zu allgemein: Alle Leistungen stehen auf einer Seite mit dem Titel „Leistungen“.",
+     "beleg": "Quelltext, Navigation"
+    },
+    {
+     "name": "Eigene Seite je Hauptleistung",
+     "stufe": "dringend",
+     "ergebnis": "Fehlt: Vier Hauptleistungen teilen sich eine Seite.",
+     "beleg": "Navigation und Sitemap",
+     "ko": false
+    },
+    {
+     "name": "Kurzbeschreibung für Google",
+     "stufe": "gut",
+     "ergebnis": "Vollständig: auf 24 von 24 geprüften Seiten vorhanden.",
+     "beleg": "Crawl von 24 Seiten"
+    },
+    {
+     "name": "Hauptüberschrift",
+     "stufe": "gut",
+     "ergebnis": "Passend: genau eine, mit Angebot und Ort.",
+     "beleg": "Quelltext der Startseite"
+    },
+    {
+     "name": "Reihenfolge der Überschriften",
+     "stufe": "gut",
+     "ergebnis": "Lückenlos: auf 24 von 24 Seiten ohne übersprungene Ebene.",
+     "beleg": "Quelltext"
+    },
+    {
+     "name": "Preise als Text",
+     "stufe": "entfaellt",
+     "ergebnis": "Entfällt: Sie kalkulieren jeden Auftrag einzeln.",
+     "beleg": "Festlegung vor dem Check"
+    },
+    {
+     "name": "Indexierung",
+     "stufe": "gut",
+     "ergebnis": "Offen für Google: robots.txt sperrt nichts Wichtiges, die Sitemap ist vorhanden.",
+     "beleg": "robots.txt und Sitemap"
+    },
+    {
+     "name": "Strukturierte Daten",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Unvollständig: als Unternehmen hinterlegt, ohne Öffnungszeiten und Leistungen.",
+     "beleg": "Quelltext der Startseite"
+    },
+    {
+     "name": "Leere Seiten",
+     "stufe": "gut",
+     "ergebnis": "Ausreichend: Jede Seite hat mindestens 50 Wörter (Grenze für dünne Seiten).",
+     "beleg": "Crawl von 24 Seiten"
+    }
+   ],
+   "bedeutung": "Google findet Ihre Website, kann sie aber einzelnen Leistungen schlecht zuordnen.",
+   "empfehlung": "Je Hauptleistung eine Seite mit eigenem Titel, Bildern und Ablauf anlegen.",
+   "vorschlag": {
+    "vorher": "Malerbetrieb Mustermann – Startseite",
+    "nachher": "Malerbetrieb Mustermann in Musterstadt: Innenanstrich, Fassade, Tapezieren"
+   }
+  },
+  {
+   "id": "profil",
+   "name": "Google-Profil und Karte",
+   "phase": "finden",
+   "kurz": "Platz 2 in der Karte, Öffnungszeiten fehlen.",
+   "pruefpunkte": [
+    {
+     "name": "Profil vorhanden und eindeutig",
+     "stufe": "gut",
+     "ergebnis": "Eindeutig: ein bestätigtes Profil.",
+     "beleg": "Google-Profil, 04.12.2026"
+    },
+    {
+     "name": "Sichtbarkeit in der Karte",
+     "stufe": "gut",
+     "ergebnis": "Gut: Platz 2 bei „Maler“ (Abfrage M1, 04.12.2026).",
+     "beleg": "Abfrage M1, Ortsmitte Musterstadt"
+    },
+    {
+     "name": "Name und Kategorie",
+     "stufe": "gut",
+     "ergebnis": "Passend: echter Name, Kategorie „Maler“.",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Öffnungszeiten",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Fehlend: Es sind keine Zeiten eingetragen.",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Kontaktdaten und Website-Link",
+     "stufe": "gut",
+     "ergebnis": "Korrekt: stimmen mit Ihrem Impressum überein.",
+     "beleg": "Abgleich mit Impressum"
+    }
+   ],
+   "bedeutung": "In der Karte sieht man Sie früh. Ohne Zeiten weiß niemand, wann Sie erreichbar sind.",
+   "empfehlung": "Bürozeiten eintragen."
+  },
+  {
+   "id": "eintraege",
+   "name": "Einträge im Netz",
+   "phase": "finden",
+   "kurz": "Ein Branchenbuch nennt eine alte Adresse.",
+   "pruefpunkte": [
+    {
+     "name": "Google-Profil",
+     "stufe": "gut",
+     "ergebnis": "Korrekt: stimmt mit Ihrem Impressum überein.",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Handwerkskammer",
+     "stufe": "gut",
+     "ergebnis": "Korrekt: stimmt mit Ihrem Impressum überein.",
+     "beleg": "Betriebssuche der Kammer, 04.12.2026"
+    },
+    {
+     "name": "Branchenbücher",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Veraltet: Gelbe Seiten nennt noch die alte Adresse „Altweg 5“.",
+     "beleg": "Abfrage E1, 04.12.2026"
+    }
+   ],
+   "bedeutung": "Die wichtigsten Einträge stimmen.",
+   "empfehlung": "Eintrag bei Gelbe Seiten aktualisieren."
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistenten",
+   "phase": "finden",
+   "kurz": "Genannt, aber nicht überall mit richtigen Angaben.",
+   "pruefpunkte": [
+    {
+     "name": "Genannt bei der Empfehlungsfrage",
+     "stufe": "gut",
+     "ergebnis": "Gut: Bei K2 nennen Sie drei von vier Diensten in allen drei Läufen.",
+     "beleg": "Frage K2"
+    },
+    {
+     "name": "Genannt bei der Leistungsfrage",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Schwankend: Bei K1 nennen zwei von vier Diensten Sie nur in einem Teil der Läufe.",
+     "beleg": "Frage K1"
+    },
+    {
+     "name": "Kontaktdaten korrekt",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Teils falsch: Ein Dienst nennt die alte Adresse aus Gelbe Seiten.",
+     "beleg": "Frage K4"
+    },
+    {
+     "name": "Leistungen korrekt",
+     "stufe": "gut",
+     "ergebnis": "Korrekt: Alle Dienste nennen Ihre Hauptleistungen richtig.",
+     "beleg": "Frage K3"
+    },
+    {
+     "name": "Zugang für KI-Suchdienste",
+     "stufe": "gut",
+     "ergebnis": "Offen: Ihre robots.txt sperrt keinen KI-Suchdienst.",
+     "beleg": "robots.txt"
+    }
+   ],
+   "bedeutung": "Wer per KI nach einem Maler fragt, hört oft von Ihnen. Die alte Adresse aus dem Branchenbuch taucht dabei wieder auf.",
+   "empfehlung": "Branchenbuch-Eintrag korrigieren, dann in drei Monaten erneut prüfen."
+  },
+  {
+   "id": "bewertungen",
+   "name": "Bewertungen und Vertrauen",
+   "phase": "ueberzeugen",
+   "kurz": "Sehr gute Bewertungen, auf der Website nicht zu sehen.",
+   "pruefpunkte": [
+    {
+     "name": "Anzahl",
+     "stufe": "gut",
+     "ergebnis": "Viele: 62 Google-Bewertungen (gut: ab 20).",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Durchschnitt",
+     "stufe": "gut",
+     "ergebnis": "Sehr gut: 4,8 Sterne (gut: ab 4,5).",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Aktualität",
+     "stufe": "gut",
+     "ergebnis": "Aktuell: neueste Bewertung vom 28.11.2026 (gut: jünger als 3 Monate).",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Antworten",
+     "stufe": "gut",
+     "ergebnis": "Vorbildlich: 10 der letzten 10 beantwortet.",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Umgang mit Kritik",
+     "stufe": "gut",
+     "ergebnis": "Sachlich: Beide kritischen Bewertungen sind ruhig beantwortet.",
+     "beleg": "Google-Profil"
+    },
+    {
+     "name": "Menschen sichtbar",
+     "stufe": "gut",
+     "ergebnis": "Gut gelöst: Team-Seite mit Namen und Fotos.",
+     "beleg": "Seite „Über uns“"
+    },
+    {
+     "name": "Mitgliedschaften",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Versteckt: Die Innungsmitgliedschaft steht nur im Impressum.",
+     "beleg": "Impressum"
+    },
+    {
+     "name": "Bewertungen auf der Website",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Kaum sichtbar: nur ein Link zum Google-Profil in der Fußzeile.",
+     "beleg": "Startseite"
+    }
+   ],
+   "bedeutung": "Interessenten sehen zufriedene Kunden, aber erst bei Google.",
+   "empfehlung": "Einige Bewertungen auf der Startseite zeigen, Innungslogo sichtbar platzieren."
+  },
+  {
+   "id": "social",
+   "name": "Social Media",
+   "phase": "ueberzeugen",
+   "kurz": "Aktives Instagram-Profil, nicht verlinkt.",
+   "pruefpunkte": [
+    {
+     "name": "Profile auffindbar",
+     "stufe": "gut",
+     "ergebnis": "Vorhanden: Instagram mit Beiträgen aus diesem Monat.",
+     "beleg": "Instagram, 04.12.2026"
+    },
+    {
+     "name": "Verlinkung von der Website",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Fehlend: Ihr Instagram-Profil ist auf der Website nicht verlinkt.",
+     "beleg": "Crawl von 24 Seiten"
+    }
+   ],
+   "bedeutung": "Ihre Projektbilder auf Instagram sieht nur, wer Sie dort sucht.",
+   "empfehlung": "Profil in der Fußzeile verlinken."
+  },
+  {
+   "id": "inhalt",
+   "name": "Inhalt und Preise",
+   "phase": "ueberzeugen",
+   "kurz": "Gute Texte, aber kein Preisrahmen.",
+   "pruefpunkte": [
+    {
+     "name": "Was Sie besonders macht",
+     "stufe": "gut",
+     "ergebnis": "Klar: „Meisterbetrieb seit 1998, saubere Baustelle garantiert“ steht im ersten Bildschirm.",
+     "beleg": "Startseite"
+    },
+    {
+     "name": "Preise vollständig",
+     "stufe": "entfaellt",
+     "ergebnis": "Entfällt: Sie kalkulieren jeden Auftrag einzeln und nennen bewusst keine Preise.",
+     "beleg": "Startseite und Leistungsseite"
+    },
+    {
+     "name": "Antworten auf Kernfragen",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Lückenhaft: Ablauf und Dauer sind beschrieben, Gewährleistung und Anfahrt nicht.",
+     "beleg": "Leistungsseite"
+    },
+    {
+     "name": "Aktualität",
+     "stufe": "gut",
+     "ergebnis": "Aktuell: letztes Referenzprojekt vom Oktober 2026.",
+     "beleg": "Seite „Referenzen“"
+    }
+   ],
+   "bedeutung": "Interessenten wissen, was Sie tun, aber nicht, in welcher Größenordnung es kostet.",
+   "empfehlung": "Preisrahmen für typische Aufträge nennen.",
+   "vorschlag": {
+    "vorher": "Leistungsseite ohne Angaben zu Gewährleistung und Anfahrt",
+    "nachher": "Abschnitt „Gut zu wissen“: 5 Jahre Gewährleistung auf Fassadenarbeiten, Anfahrt im Umkreis von 30 km ohne Aufpreis"
+   }
+  },
+  {
+   "id": "abschluss",
+   "name": "Weg zur Anfrage",
+   "phase": "buchen",
+   "kurz": "Anfrage schnell erreichbar, auf dem Handy aber schwer.",
+   "pruefpunkte": [
+    {
+     "name": "Klicks bis zum Preis",
+     "stufe": "entfaellt",
+     "ergebnis": "Entfällt: Sie kalkulieren jeden Auftrag einzeln.",
+     "beleg": "Festlegung vor dem Check"
+    },
+    {
+     "name": "Klicks bis zur Anfrage",
+     "stufe": "gut",
+     "ergebnis": "Kurz: 1 Klick über „Angebot anfragen“ (gut: 1 bis 3).",
+     "beleg": "Startseite"
+    },
+    {
+     "name": "Anfrage auf dem Handy",
+     "stufe": "dringend",
+     "ergebnis": "Schwer bedienbar: Felder und Absende-Button liegen auf dem Handy teilweise außerhalb des Bildschirms.",
+     "beleg": "Durchgespielt bis vor dem Absenden, 390 px",
+     "ko": true
+    },
+    {
+     "name": "Haupt-Button auf der Leistungsseite",
+     "stufe": "gut",
+     "ergebnis": "Gut sichtbar: im ersten Bildschirm.",
+     "beleg": "Screenshot Leistungsseite, 390 px"
+    },
+    {
+     "name": "Telefon und E-Mail antippbar",
+     "stufe": "gut",
+     "ergebnis": "Gut gelöst: beides antippbar.",
+     "beleg": "Quelltext, Links tel: und mailto:"
+    }
+   ],
+   "bedeutung": "Wer auf dem Handy anfragen will, gibt womöglich auf.",
+   "empfehlung": "Formular für das Handy umbauen und erneut durchspielen."
+  },
+  {
+   "id": "barriere",
+   "name": "Barrierefreiheit",
+   "phase": "buchen",
+   "kurz": "Bedienbar, aber graue Texte schwer lesbar.",
+   "pruefpunkte": [
+    {
+     "name": "Kontrast",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Teils zu schwach: 8 Textstellen unter dem Mindestkontrast 4,5:1 (gut: 0, dringend ab 11).",
+     "beleg": "Automatische Prüfung nach WCAG 2.2 AA",
+     "punkte": 1
+    },
+    {
+     "name": "Bildbeschreibungen",
+     "stufe": "gut",
+     "ergebnis": "Vollständig: alle Bilder beschrieben.",
+     "beleg": "Wie oben"
+    },
+    {
+     "name": "Benannte Bedienelemente",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Lückenhaft: 2 von 31 Links ohne erkennbaren Namen.",
+     "beleg": "Wie oben"
+    },
+    {
+     "name": "Vergrößern erlaubt",
+     "stufe": "gut",
+     "ergebnis": "Möglich: Man kann auf dem Handy vergrößern.",
+     "beleg": "Meta-Angabe viewport"
+    },
+    {
+     "name": "Tippziele",
+     "stufe": "gut",
+     "ergebnis": "Groß genug: Die automatische Prüfung (axe target-size, mindestens 24 px) fand keine zu kleinen Tippziele.",
+     "beleg": "axe-core target-size (WCAG 2.5.8), Startseite und Leistungsseite, 04.12.2026"
+    },
+    {
+     "name": "Bedienung mit Tastatur",
+     "stufe": "gut",
+     "ergebnis": "Gut: alles erreichbar, Fokus sichtbar.",
+     "beleg": "Tab-Durchgang"
+    },
+    {
+     "name": "Bewegte Inhalte",
+     "stufe": "gut",
+     "ergebnis": "Ruhig: keine bewegten Inhalte.",
+     "beleg": "Zwei Screenshots im Abstand von 6 Sekunden"
+    }
+   ],
+   "bedeutung": "Die meisten Besucher kommen gut zurecht. Seit 28.06.2025 gilt das Barrierefreiheitsstärkungsgesetz für viele Online-Buchungen. Kleinstunternehmen sind ausgenommen. Ob es für Sie gilt, ist eine Rechtsfrage, die wir nicht beantworten.",
+   "empfehlung": "Kontraste anheben und Links benennen."
+  },
+  {
+   "id": "technik",
+   "name": "Technik und Sicherheit",
+   "phase": "buchen",
+   "kurz": "Aktuell, aber auf dem Handy langsam.",
+   "pruefpunkte": [
+    {
+     "name": "Ladezeit auf dem Handy",
+     "stufe": "dringend",
+     "ergebnis": "Zu langsam: 5,8 s, bis der Hauptinhalt steht, gemessen mit simuliertem Mobilnetz (gut: höchstens 2,5 s).",
+     "beleg": "Lighthouse über OpenSEO, mit simuliertem Mobilnetz, 04.12.2026"
+    },
+    {
+     "name": "Verrutschen beim Laden",
+     "stufe": "gut",
+     "ergebnis": "Stabil: Wert 0,04 (gut: bis 0,1).",
+     "beleg": "Wie oben"
+    },
+    {
+     "name": "Sauberer Code",
+     "stufe": "gut",
+     "ergebnis": "Fehlerarm: 3 Strukturfehler auf der Startseite (gut: bis 5).",
+     "beleg": "W3C-Prüfer, nur Strukturfehler"
+    },
+    {
+     "name": "System aktuell",
+     "stufe": "gut",
+     "ergebnis": "Aktuell: WordPress 6.9, Abgleich mit api.wordpress.org am 04.12.2026.",
+     "beleg": "Quelltext der Startseite, Abgleich api.wordpress.org (Hersteller), 04.12.2026"
+    },
+    {
+     "name": "Benutzernamen öffentlich",
+     "stufe": "gut",
+     "ergebnis": "Geschützt: Die Benutzerliste ist nicht abrufbar.",
+     "beleg": "Öffentliche Adresse geprüft"
+    },
+    {
+     "name": "Sicherheits-Header",
+     "stufe": "ausbaufaehig",
+     "ergebnis": "Lückenhaft: Strict-Transport-Security gesetzt, X-Content-Type-Options und X-Frame-Options fehlen.",
+     "beleg": "Antwort des Servers"
+    },
+    {
+     "name": "Dienste vor der Einwilligung",
+     "stufe": "gut",
+     "ergebnis": "Sauber: Vor der Wahl im Cookie-Hinweis lädt die Seite keine fremden Dienste.",
+     "beleg": "Browser mit deutscher IP, 8 s ohne Klick, Netzwerk und Cookies mitgeschnitten, 04.12.2026",
+     "detail": "Nur ein Hinweis, keine Rechtsberatung."
+    },
+    {
+     "name": "Verschlüsselung (HTTPS)",
+     "stufe": "gut",
+     "ergebnis": "Sicher: gültiges Zertifikat, http:// leitet auf https:// weiter.",
+     "beleg": "Aufruf mit http://",
+     "h": true
+    },
+    {
+     "name": "Impressum und Datenschutz",
+     "stufe": "gut",
+     "ergebnis": "Gut erreichbar: auf jeder Seite verlinkt.",
+     "beleg": "Fußzeile",
+     "h": true
+    },
+    {
+     "name": "Kaputte Links",
+     "stufe": "gut",
+     "ergebnis": "Fehlerfrei: keine kaputten Links im Crawl von 24 Seiten.",
+     "beleg": "Crawl von 24 Seiten",
+     "h": true
+    }
+   ],
+   "bedeutung": "Die Technik ist gepflegt. Auf dem Handy warten Besucher zu lange.",
+   "empfehlung": "Bilder verkleinern, dann neu messen.",
+   "vorschlag": {
+    "vorher": "Gesetzt: Strict-Transport-Security",
+    "nachher": "Zusätzlich: X-Content-Type-Options: nosniff und X-Frame-Options: SAMEORIGIN"
+   }
+  }
+ ],
+ "eindruck": {
+  "text": "Ihre Website wirkt handwerklich solide und sympathisch. Die Projektfotos machen Lust auf mehr.",
+  "punkte": [
+   "Die Leistungsseite wirkt wie ein langer Prospekt.",
+   "Die Telefonleiste auf dem Handy nimmt viel Platz."
+  ]
+ },
+ "neue_website_gruende": [],
+ "ki": {
+  "datum": "04.12.2026",
+  "dienste": [
+   "ChatGPT",
+   "Google KI-Übersicht",
+   "Google KI-Modus",
+   "Perplexity"
+  ],
+  "laeufe": 3,
+  "fragen": [
+   {
+    "nr": "K1",
+    "frage": "Welcher Maler in Musterstadt streicht auch Fassaden?",
+    "ergebnisse": {
+     "ChatGPT": "genannt",
+     "Google KI-Übersicht": "schwankend",
+     "Google KI-Modus": "genannt",
+     "Perplexity": "schwankend"
+    }
+   },
+   {
+    "nr": "K2",
+    "frage": "Welchen Malerbetrieb in Musterstadt kannst du empfehlen?",
+    "ergebnisse": {
+     "ChatGPT": "genannt",
+     "Google KI-Übersicht": "genannt",
+     "Google KI-Modus": "genannt",
+     "Perplexity": "nicht_genannt"
+    }
+   },
+   {
+    "nr": "K3",
+    "frage": "Welche Leistungen bietet der Malerbetrieb Mustermann an?",
+    "ergebnisse": {
+     "ChatGPT": "richtig",
+     "Google KI-Übersicht": "richtig",
+     "Google KI-Modus": "richtig",
+     "Perplexity": "richtig"
+    }
+   },
+   {
+    "nr": "K4",
+    "frage": "Wie erreiche ich den Malerbetrieb Mustermann und wo ist er?",
+    "ergebnisse": {
+     "ChatGPT": "richtig",
+     "Google KI-Übersicht": "fehler",
+     "Google KI-Modus": "richtig",
+     "Perplexity": "richtig"
+    }
+   },
+   {
+    "nr": "K5",
+    "frage": "Was sagen Kunden über den Malerbetrieb Mustermann?",
+    "ergebnisse": {
+     "ChatGPT": "genannt",
+     "Google KI-Übersicht": "genannt",
+     "Google KI-Modus": "genannt",
+     "Perplexity": "genannt"
+    }
+   }
+  ],
+  "zitate": [
+   {
+    "dienst": "Google KI-Übersicht",
+    "frage": "K4",
+    "text": "Den Malerbetrieb Mustermann findest du im Altweg 5 in Musterstadt …",
+    "kommentar": "Alte Adresse, so wie sie noch bei Gelbe Seiten steht.",
+    "id": "obs-beispiel-k4"
+   },
+   {
+    "dienst": "ChatGPT",
+    "frage": "K2",
+    "text": "Empfehlenswert ist der Malerbetrieb Mustermann, ein Meisterbetrieb mit sehr guten Bewertungen …",
+    "kommentar": "Richtig, mit Verweis auf Ihre Google-Bewertungen.",
+    "id": "obs-beispiel-k2"
+   }
+  ],
+  "mitbewerber": [
+   "Malerwerkstatt Beispiel"
+  ],
+  "fazit": "Die KI-Assistenten kennen Sie. Eine alte Adresse im Netz führt zu einer falschen Antwort."
+ },
+ "eintraege": [
+  {
+   "verzeichnis": "Impressum (Referenz)",
+   "status": "referenz",
+   "hinweis": "Musterstraße 12, 12345 Musterstadt"
+  },
+  {
+   "verzeichnis": "Google-Profil",
+   "status": "identisch",
+   "hinweis": ""
+  },
+  {
+   "verzeichnis": "Handwerkskammer",
+   "status": "identisch",
+   "hinweis": ""
+  },
+  {
+   "verzeichnis": "Gelbe Seiten",
+   "status": "abweichend",
+   "hinweis": "Altweg 5, 12345 Musterstadt"
+  },
+  {
+   "verzeichnis": "Das Örtliche",
+   "status": "identisch",
+   "hinweis": ""
+  }
+ ],
+ "nicht_geprueft": [
+  "Apple Karten und Bing Maps",
+  "Zahlen aus Ihrer Google Search Console oder Ihrem Statistik-Tool (dafür bräuchten wir Zugang)",
+  "Rankings über einen längeren Zeitraum",
+  "Backups und das Innere Ihres Systems (wir prüfen nur öffentlich erreichbare Adressen)",
+  "Rechtliche Prüfung von Impressum, Datenschutz und Cookie-Hinweis"
+ ],
+ "protokoll": [
+  {
+   "id": "R1",
+   "art": "Google-Suche",
+   "abfrage": "Maler Musterstadt",
+   "einstellung": "Musterstadt, Handy, Deutsch",
+   "werkzeug": "SERP-Abfrage",
+   "zeit": "03. und 04.12.2026",
+   "ergebnis": "Platz 3 (03.12.), Platz 4 (04.12.)",
+   "datei": "serp.json"
+  },
+  {
+   "id": "R2",
+   "art": "Google-Suche",
+   "abfrage": "Malerbetrieb Musterstadt",
+   "einstellung": "Musterstadt, Handy, Deutsch",
+   "werkzeug": "SERP-Abfrage",
+   "zeit": "03. und 04.12.2026",
+   "ergebnis": "Platz 5 / Platz 5",
+   "datei": "serp.json"
+  },
+  {
+   "id": "R3",
+   "art": "Google-Suche",
+   "abfrage": "Fassadenanstrich Musterstadt",
+   "einstellung": "Musterstadt, Handy, Deutsch",
+   "werkzeug": "SERP-Abfrage",
+   "zeit": "03. und 04.12.2026",
+   "ergebnis": "Platz 8 (03.12.), Platz 7 (04.12.)",
+   "datei": "serp.json"
+  },
+  {
+   "id": "R4",
+   "art": "Google-Suche",
+   "abfrage": "Malerbetrieb Mustermann",
+   "einstellung": "Musterstadt, Handy, Deutsch",
+   "werkzeug": "SERP-Abfrage",
+   "zeit": "03. und 04.12.2026",
+   "ergebnis": "Platz 1 / Platz 1",
+   "datei": "serp.json"
+  },
+  {
+   "id": "M1",
+   "art": "Google Maps",
+   "abfrage": "Maler",
+   "einstellung": "Ortsmitte, Handy",
+   "werkzeug": "Local-SERP-Abfrage",
+   "zeit": "04.12.2026",
+   "ergebnis": "Platz 2",
+   "datei": "maps.json"
+  },
+  {
+   "id": "K1–K5",
+   "art": "KI-Fragen",
+   "abfrage": "5 Standardfragen",
+   "einstellung": "Deutschland, Deutsch, neuer Nutzer",
+   "werkzeug": "KI-Sichtbarkeitsabfrage, 4 Dienste",
+   "zeit": "04.12.2026, 3 Läufe",
+   "ergebnis": "60 Antworten",
+   "datei": "ki/"
+  },
+  {
+   "id": "E1",
+   "art": "Verzeichnisse",
+   "abfrage": "Google, Kammer, Das Örtliche, Gelbe Seiten",
+   "einstellung": "Browser ohne Anmeldung",
+   "werkzeug": "Abruf der Seiten",
+   "zeit": "04.12.2026",
+   "ergebnis": "1 abweichend",
+   "datei": "eintraege/"
+  },
+  {
+   "id": "W1",
+   "art": "Website",
+   "abfrage": "Startseite, Leistungsseite, Anfrage",
+   "einstellung": "Handy 390 px und Computer 1440 px",
+   "werkzeug": "Browser-Messung, axe-core (WCAG 2.2 AA), Lighthouse",
+   "zeit": "04.12.2026",
+   "ergebnis": "Formular auf dem Handy nicht nutzbar",
+   "datei": "website/"
+  }
+ ]
+}

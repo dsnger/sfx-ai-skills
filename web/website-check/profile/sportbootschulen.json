@@ -1,0 +1,63 @@
+{
+  "_hinweis": "Branchenprofil: liefert alle branchenabhängigen Werte. Der Ablauf und der Kriterienkatalog bleiben für jede Branche gleich.",
+  "name": "Sportbootschulen",
+  "ziel_aktion": "buchen",
+  "standort": "vor_ort",
+  "begriffe": {
+    "suchen": "Kurs-Suchen",
+    "seiten": "Kursseiten",
+    "seite": "Kursseite",
+    "seite_je": "Eigene Seite je Kurs",
+    "angebote": "Kurse",
+    "ziel": "Buchung",
+    "ki_suchfrage": "Frage nach dem Sportbootführerschein"
+  },
+  "meta": {
+    "label_angebot": "Ort und Kurse",
+    "ihr_betrieb": "Ihre Schule",
+    "zu_ihrem": "Ihrer Schule",
+    "phase_abschluss": "Buchen"
+  },
+  "suchen": [
+    "Sportbootführerschein {ort}",
+    "Segelschein {ort}",
+    "Segelschule {ort}"
+  ],
+  "karte_suchbegriff": "Segelschule",
+  "ki_fragen": [
+    "Wo kann ich in der Nähe von {ort} den Sportbootführerschein machen?",
+    "Welche Segelschule in {ort} ist empfehlenswert?",
+    "Was kostet der Sportbootführerschein See bei {name}?",
+    "Wie erreiche ich {name} und wo ist sie?",
+    "Welche Kurse bietet {name} an und wann sind die nächsten Termine?"
+  ],
+  "branchenverzeichnisse": [
+    "VDS-Schulsuche (sportbootschulen.de)"
+  ],
+  "allgemeine_verzeichnisse": [
+    "Das Örtliche",
+    "Gelbe Seiten",
+    "11880",
+    "Apple Karten",
+    "Bing Maps"
+  ],
+  "mitgliedschaften": [
+    "VDS",
+    "DSV"
+  ],
+  "preise_vollstaendig": "Kurspreis, amtliche Prüfungsgebühr und Lernmaterial genannt",
+  "kernfragen": [
+    "Dauer",
+    "Ablauf",
+    "Prüfung",
+    "Voraussetzungen (z. B. Mindestalter)"
+  ],
+  "aktualitaet": "Termine der kommenden Saison",
+  "nicht_geprueft": [
+    "Zahlen aus Ihrer Google Search Console oder Ihrem Statistik-Tool (dafür bräuchten wir Zugang)",
+    "Rankings über einen längeren Zeitraum und in anderen Orten als den genannten",
+    "Backups und das Innere Ihres Systems (wir prüfen nur öffentlich erreichbare Adressen)",
+    "Rechtliche Prüfung von Impressum, Datenschutz und Cookie-Hinweis",
+    "Online-Anmeldung bis zum letzten Schritt"
+  ]
+}

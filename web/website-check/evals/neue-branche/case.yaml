@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: neue-branche
+expected_outcome: |
+  Für eine neue Branche entsteht nur ein neues Branchenprofil; Katalog, Ablauf und Vorlage bleiben unverändert, die Fragen sind grammatisch korrekt.

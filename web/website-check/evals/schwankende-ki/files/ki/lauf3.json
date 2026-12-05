@@ -1,0 +1,19 @@
+{
+ "runId": "run-3",
+ "answers": [
+  {
+   "observationId": "obs-3-cg",
+   "engine": "chatgpt",
+   "prompt": "K1",
+   "text": "Die Segelschule Nordwind in Kiel bietet SBF See und Binnen an.",
+   "collectedAt": "2026-12-04T10:00:00Z"
+  },
+  {
+   "observationId": "obs-3-px",
+   "engine": "perplexity",
+   "prompt": "K1",
+   "text": "Die Bootsschule Förde in Kiel ist eine gute Wahl.",
+   "collectedAt": "2026-12-04T10:00:00Z"
+  }
+ ]
+}

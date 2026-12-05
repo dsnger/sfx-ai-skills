@@ -1,0 +1,15 @@
+// ohne-banner.mjs <url> <ausgabe.png>: erster Bildschirm auf dem Handy (390 px) ohne Cookie-Dialog, listet sichtbare Links und Buttons
+import { createRequire } from 'node:module'
+const require = createRequire(import.meta.url)
+const { chromium } = require('playwright')
+const [url, out] = process.argv.slice(2)
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined })
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' })
+const p = await c.newPage()
+await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(3000)
+const weg = await p.evaluate(() => { let n = 0; for (const e of document.querySelectorAll('body *')) { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); if ((s.position === 'fixed' || s.position === 'absolute') && r.width >= innerWidth * 0.8 && r.height >= innerHeight * 0.5 && +s.zIndex > 100) { e.remove(); n++ } } document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto'; return n })
+await p.waitForTimeout(500)
+await p.screenshot({ path: out })
+const info = await p.evaluate(() => [...document.querySelectorAll('a,button')].filter((e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.top < innerHeight && r.bottom > 0 && r.width > 0 && s.visibility !== 'hidden' }).map((e) => (e.innerText || '').trim()).filter(Boolean).slice(0, 20))
+console.log(weg, JSON.stringify(info))
+await b.close()

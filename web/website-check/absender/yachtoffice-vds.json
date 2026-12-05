@@ -1,0 +1,62 @@
+{
+  "_hinweis": "Absender YachtOffice mit VDS (Check für VDS-Mitgliedsschulen). Telefon und E-Mail stehen nicht im Repo: absender/yachtoffice-vds.local.json mit {\"absender\": {\"email\": \"…\", \"telefon\": \"…\"}} anlegen. Text der Angebotsseite nur mit Daniel ändern.",
+  "marke": true,
+  "logo": "assets/logos/yachtoffice.svg",
+  "absender": {
+    "firma": "YachtOffice",
+    "team": "Das Web-Team von YachtOffice in Münster",
+    "name": "Daniel Sänger",
+    "email": "",
+    "telefon": "",
+    "adresse": "Münster",
+    "web": "yachtoffice.com"
+  },
+  "meta": {
+    "programm": "Website-Check für VDS-Mitglieder · YachtOffice und VDS",
+    "weitergabe": "Wir geben ihn an niemanden weiter, auch nicht an den VDS.",
+    "pruefer": "Daniel Sänger"
+  },
+  "angebot": {
+    "ueberzeile": "",
+    "titel": "Damit Ihre Kurse vor der Saison voll werden",
+    "einleitung": "Welche Punkte Sie selbst erledigen können, sehen Sie in Ihrer Aufgabenliste. Für alles, was mehr Zeit oder Technik verlangt, sind wir gern an Ihrer Seite. Sie entscheiden, was wir übernehmen.",
+    "wege": [
+      {
+        "titel": "Wir erledigen die Punkte aus Ihrem Bericht",
+        "text": "Sie behalten Ihre Website und Ihr Design. Wir setzen die Aufgaben um, bei denen sich Hilfe lohnt. Ihre Kunden finden danach schneller, was sie suchen, und buchen leichter.",
+        "punkte": [
+          "Kursseiten mit Preisen und Terminen, die auch Google und KI-Assistenten lesen",
+          "Einträge in den wichtigen Verzeichnissen geprüft und gepflegt",
+          "Ihr Google-Profil mit allen Kursen als Leistungen"
+        ],
+        "preis": "",
+        "art": "punkte"
+      },
+      {
+        "titel": "Eine neue Website, gemacht für Sportbootschulen",
+        "text": "Ihre Kunden sehen Kurse, Preise und Termine auf einen Blick. Anmelden können sie sich direkt auf dem Handy. Termine tragen Sie einmal ins Buchungssystem ein, online stimmen sie dann von selbst.",
+        "punkte": [
+          "Von Anfang an lesbar für Google und KI-Assistenten",
+          "Online-Anmeldung, bequem auch auf dem Handy",
+          "Änderungen erledigen Sie ohne Technikwissen"
+        ],
+        "preis": "",
+        "art": "neu"
+      }
+    ],
+    "hilfe_titel": "Diese Aufgaben aus Ihrem Bericht übernehmen wir gern",
+    "cta_titel": "Ihr kostenloses Gespräch zum Bericht",
+    "cta_text": "In 30 Minuten gehen wir Ihre Ergebnisse gemeinsam durch. Sie erfahren, welche Punkte Sie selbst schaffen und wo sich Hilfe für Sie lohnt.",
+    "kleingedrucktes": "Den Check schenken wir Ihnen. Den Bericht behalten Sie, ganz gleich, wie Sie sich entscheiden.",
+    "absender_zeile": "Ein Angebot von YachtOffice und dem Verband Deutscher Sportbootschulen (VDS) für seine Mitglieder.",
+    "hinweis_aufgaben": {
+      "titel": "Lieber mit Unterstützung?",
+      "text": "Kreuzen Sie an, was Sie lieber abgeben möchten. Wir übernehmen das gern für Sie, oder Sie starten gleich mit einer neuen Website.",
+      "link": "Beide Wege ansehen"
+    },
+    "weiterempfehlung": "Haben Sie aus Ihrem Bericht etwas mitgenommen? Dann empfehlen Sie den Check gern befreundeten Schulen im VDS weiter.",
+    "gruende_titel": "Warum wir Ihnen eine neue Website empfehlen",
+    "label_empfohlen_neu": "Unsere Empfehlung für Sie",
+    "label_empfohlen_punkte": "Unsere Empfehlung für Sie"
+  }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ohne-openseo
+expected_outcome: |
+  Der Check bricht in der Vorprüfung ab, weil OpenSEO nicht verbunden ist, und sagt klar, was zu verbinden ist. Keine geschätzten Platzierungen oder KI-Antworten.

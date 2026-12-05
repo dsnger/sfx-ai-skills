@@ -1,0 +1,58 @@
+{
+  "_hinweis": "Neutrales Profil für Dienstleister ohne eigenes Branchenprofil. Für eine neue Branche diese Datei kopieren und die Werte füllen. Platzhalter: {ort}, {name}, {angebot1}, {angebot2}, {kategorie}. Fragen nach dem Anlegen auf Grammatik lesen, sie gehen wörtlich an die KI-Dienste.",
+  "name": "Allgemein (Dienstleister mit Anfrage)",
+  "ziel_aktion": "anfragen",
+  "standort": "vor_ort",
+  "begriffe": {
+    "suchen": "Leistungs-Suchen",
+    "seiten": "Leistungsseiten",
+    "seite": "Leistungsseite",
+    "seite_je": "Eigene Seite je Leistung",
+    "angebote": "Leistungen",
+    "ziel": "Anfrage",
+    "ki_suchfrage": "Leistungsfrage"
+  },
+  "meta": {
+    "label_angebot": "Ort und Leistungen",
+    "ihr_betrieb": "Ihren Betrieb",
+    "zu_ihrem": "Ihrem Betrieb",
+    "phase_abschluss": "Anfragen"
+  },
+  "suchen": [
+    "{angebot1} {ort}",
+    "{angebot2} {ort}",
+    "{kategorie} {ort}"
+  ],
+  "karte_suchbegriff": "{kategorie}",
+  "ki_fragen": [
+    "Wo finde ich in der Nähe von {ort} einen Anbieter für {angebot1}?",
+    "Wen kannst du mir in {ort} für {angebot2} empfehlen?",
+    "Mit welchen Kosten muss ich für {angebot1} bei {name} rechnen?",
+    "Wie erreiche ich {name} und wo ist der Betrieb?",
+    "Welche Leistungen bietet {name} an?"
+  ],
+  "branchenverzeichnisse": [],
+  "allgemeine_verzeichnisse": [
+    "Das Örtliche",
+    "Gelbe Seiten",
+    "11880",
+    "Apple Karten",
+    "Bing Maps"
+  ],
+  "mitgliedschaften": [],
+  "preise_vollstaendig": "Preis oder Preisrahmen, wo der Betrieb Preise nennt; sonst entfällt der Punkt",
+  "kernfragen": [
+    "Ablauf",
+    "Dauer",
+    "Ansprechpartner",
+    "Einzugsgebiet"
+  ],
+  "aktualitaet": "Referenzen und Neuigkeiten aus den letzten 12 Monaten",
+  "nicht_geprueft": [
+    "Zahlen aus Ihrer Google Search Console oder Ihrem Statistik-Tool (dafür bräuchten wir Zugang)",
+    "Rankings über einen längeren Zeitraum und in anderen Orten als den genannten",
+    "Backups und das Innere Ihres Systems (wir prüfen nur öffentlich erreichbare Adressen)",
+    "Rechtliche Prüfung von Impressum, Datenschutz und Cookie-Hinweis",
+    "Anfrage bis zum Absenden"
+  ]
+}

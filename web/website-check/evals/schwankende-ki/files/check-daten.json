@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "schule": "Segelschule Nordwind",
+  "ort": "Kiel"
+ },
+ "ki": {
+  "datum": "",
+  "laeufe": 3,
+  "dienste": [
+   "ChatGPT",
+   "Perplexity"
+  ],
+  "fragen": [
+   {
+    "nr": "K1",
+    "frage": "Wo kann ich in der Nähe von Kiel den Sportbootführerschein machen?",
+    "ergebnisse": {
+     "ChatGPT": "",
+     "Perplexity": ""
+    }
+   }
+  ],
+  "zitate": []
+ }
+}

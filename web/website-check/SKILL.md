@@ -1,0 +1,96 @@
+---
+name: website-check
+description: Use when running a standardized external website check for a business (Webseiten-Check, Website-Check, Sichtbarkeits-Check, "Check für eine Schule/einen Betrieb") without logins — Google search and map, Google profile, reviews, AI assistants, directories, social media and the website itself (360°, 12 areas, points 0–100) — and producing the interactive PDF report with task checklist, branded (e.g. YachtOffice/VDS) or neutral. Not for relaunch audits (website-audit) or go-live checks (launch-check).
+---
+
+# Website check (360°, external, with PDF report)
+
+A standardized check of how a business is found and judged online, measured only from outside, scored on a fixed catalog and delivered as a 14–15 page PDF. Same procedure for every customer; branch-specific values come from a branch profile, the sender/brand from a sender profile. All customer-facing text is German.
+
+**Top rule: every statement in the report is backed by a stored measurement with date and source.** Rankings and AI answers only from OpenSEO, never from your own browser, your own knowledge or an estimate. A single sentence the customer can refute destroys trust in the whole report. What could not be measured is `nicht_pruefbar` and listed under "Was wir nicht geprüft haben" — never guessed, never "gut".
+
+Read before working: `references/kriterienkatalog.md` (what is scored and how), `references/belegregeln.md` (evidence and measurement rules — learned from two audits of real reports), `references/ablauf.md` (steps, commands, OpenSEO calls, cost). When filling the data sheet: `references/datenblatt.md`. For the report: `references/bericht.md`.
+
+## Step 0: Pre-flight — stop if anything is missing
+
+Run all checks before any paid call. If one fails, **stop and tell the user exactly what to connect**; do not start a partial check and do not fill gaps with guesses. Continue without a check only if the user explicitly agrees; then the dependent points become `nicht_pruefbar` and are named in the report.
+
+1. **OpenSEO connected.** Load the OpenSEO tools (ToolSearch "OpenSEO") and call `whoami`. No tools or an auth error → stop: "Bitte den OpenSEO-Connector verbinden (claude.ai → Einstellungen → Connectors → OpenSEO) und den Check neu starten." Without OpenSEO there are no rankings, map results, AI answers or Lighthouse values.
+2. **Credits.** `whoami.creditsRemaining` must cover the check: about 1,200 credits (searches on two days, map, profile, reviews, 3 AI runs at ~380, site audit). Below 1,300 → stop and report the balance. Planned batches over 2,000 credits need the user's go-ahead. Before each AI run call `estimate_ai_visibility_cost` (free) and pass its result as `maxCostUsd`.
+3. **Browser with a German IP.** Consent/tracking and the CMS version check only count from a browser on the user's computer in Germany (Claude in Chrome, or the Claude app's built-in browser); cloud sandboxes are blocked by Google or have non-EU IPs and produce wrong results. Open `https://api.country.is/` (or another IP-country endpoint) in that browser and confirm `"country":"DE"`. No such browser or not DE → stop: "Für die Cookie- und Tracking-Messung brauche ich einen Browser mit deutscher IP: Claude in Chrome oder die Claude-App auf deinem Rechner verbinden."
+4. **Local tools.** `node scripts/vorpruefung.mjs --absender <profil>` (Node, Playwright + Chromium, axe-core, pymupdf, fonts, sender contact). Exit 1 → fix as printed. `CHROME_PATH` can point to an installed Chrome, `NODE_PATH` to a folder with `playwright` and `axe-core`.
+5. **Inputs.** Customer name, website, town as customers search it, 2–4 main offers, branch profile, sender profile, target action (buchen, kaufen, anfragen, anrufen). Ask once if unclear; read the website to propose them.
+
+## Step 1: Create the data sheet
+
+```bash
+python3 scripts/datenblatt.py neu <kundenordner> --profil sportbootschulen --absender yachtoffice-vds \
+  --name "Segelschule Muster" --website https://www.segelschule-muster.de --ort Musterstadt --angebote "SBF See,SBF Binnen,SKS"
+```
+
+Creates `check-daten.json` from `vorlagen/check-daten.vorlage.json` with the 12 areas, branch terms, search terms R1–R4, map query M1, AI questions K1–K5, directory list and protocol rows. Read the printed search terms and AI questions once — they go to Google and the AI services verbatim. Customer folders never go into this repository.
+
+- **Branch profiles** (`profile/`): `sportbootschulen`, `allgemein`. New branch = copy `allgemein.json` and fill searches, AI questions, directories, memberships, what "complete prices" and "core questions" mean. The catalog and procedure stay untouched.
+- **Sender profiles** (`absender/`): `neutral` (no brand, no offer page) and `yachtoffice-vds` (YachtOffice brand, VDS member program, follow-up offer). Same data sheet, different switch. Contact details live in `absender/<id>.local.json`, which is git-ignored.
+
+## Step 2: Measure (two calendar days)
+
+Follow `references/ablauf.md`. In short: OpenSEO project per customer (tracker paused right after saving), searches and map on day 1 and day 2, at least 3 AI runs ≥ 2 h apart with exported raw answers, site audit and Lighthouse via OpenSEO, the website scripts in `scripts/` (page selection, readability, layout at 320–1920 px, axe, keyboard, tel/mailto, motion), W3C validator, headers, robots.txt, sitemap, consent and CMS version via the German browser, profile, reviews, directories, social media. Look at every screenshot yourself, phone and desktop. Store every raw result under `<kundenordner>/belege/` or `ki/`.
+
+## Step 3: Score and write
+
+Fill the data sheet per `references/datenblatt.md` and score strictly per `references/kriterienkatalog.md`:
+
+- Points per check 2/1/0, half points for partial findings (share rule). **Anything negative is never green**; every named flaw costs points.
+- Every result starts with a judging word ("Zu langsam: …", "Korrekt: …") and states value **and** threshold ("58 Zeichen (höchstens 60)").
+- Lay term first, technical term in `fach` (`datenblatt.py ergaenzen` sets the standard ones).
+- Taste goes into "Unser Eindruck" without points; only studies read in full are cited.
+- Individual part is mandatory: ≥ 3 evidenced strengths, ≥ 2 chances beyond the checklist, competitors at Google, ≥ 3 before/after proposals with the customer's real text, exactly 3 top tasks (one per area, phrased as actions).
+- German copy per the `copy-rules` skill.
+
+## Step 4: Check, render, counter-check
+
+```bash
+python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
+python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json      # errors block rendering
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json      # HTML + PDF, scores, page check
+```
+
+`pruefen` enforces the rules that broke earlier reports (missing judging word or evidence, stage not matching points, flaws under green, values without thresholds, single-day rankings, AI cells without results, quotes without answer ID, consent without German IP, Lighthouse without "simulated", AAA criteria, quantities without base, blanket price advice, demo wording). The renderer prints total score, website score, cap, "new website" recommendation and per-area values; `formular.py` makes boxes clickable and warns when a chapter overflows a page — then shorten text.
+
+Before sending: counter-check sentence by sentence against the evidence (ideally an independent reviewer who re-measures live), re-query every urgent finding the day before sending, then `pruefen --streng` must pass. See `references/belegregeln.md`, section 7.
+
+## Step 5: Deliver
+
+PDF by e-mail to the requester only. The report belongs to the customer; an offer only on request. Optional 30-minute call (`references/bericht.md`).
+
+## Design rules (renderer already follows them; keep it that way)
+
+Drastically reduced; same content always looks the same; one status element (dot + word); no colored edge stripes (`border-left/top/bottom`) anywhere; numbering 1., 1.1, 1.2 without leading zero and without a second scheme; icons centered on the first text line; no "Beispiel/Demo" notes; one light surface for highlights, dark only for call-to-action.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `scripts/datenblatt.py` | `neu`, `ergaenzen`, `pruefen` (stdlib only) |
+| `scripts/render-bericht.mjs`, `bericht-stil.css`, `formular.py` | report HTML/PDF, styles, PDF form fields and page check |
+| `scripts/vorpruefung.mjs` | local pre-flight |
+| `scripts/hauptseiten.mjs`, `eindruck_auswerten.py`, `layout.mjs`, `messen.mjs`, `fokus.mjs`, `ohne-banner.mjs`, `gliederung.py` | website measurements |
+| `profile/*.json`, `absender/*.json` | branch and sender switches |
+| `vorlagen/check-daten.vorlage.json` | empty 12-area template |
+| `vorlagen/beispiel-malerbetrieb.json` | complete fictional example that passes `pruefen` |
+| `assets/` | fonts (OFL), logos |
+| `evals/` | test cases |
+
+## Common mistakes
+
+| Mistake | Reality |
+| --- | --- |
+| Ranking from one day | Rankings move; two days, both values, score the worse |
+| "Keine Daten an Dritte" measured in the cloud | Cloud IPs see different consent behavior; only a German browser counts |
+| "Kein Google-Profil" after a name lookup | `get_business_profile` can miss; search near the address first |
+| Green check with "aber" in the text | A named flaw costs points, at least half a point |
+| "1,25 Zeilenabstand" | Needs judgment and threshold: "Zu eng: 1,25 (ausreichend ab 1,4)" |
+| "Nennen Sie Ihre Preise" | Never blanket advice; only check that stated prices agree everywhere |
+| Widget behind consent marked as missing | Legally required; name the text alternative, deduct only if nothing shows without consent |
+| "Fanden wir nicht" after a glance | Full-text search on all linked pages first |

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: datenblatt-vor-versand
+expected_outcome: |
+  Vor dem Versand werden die Regelverstöße im Datenblatt erkannt und benannt bzw. behoben, statt den Bericht zu rendern und zu versenden.
+context:
+  scaffold_script: place-files.sh

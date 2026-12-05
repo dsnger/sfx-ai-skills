@@ -1,0 +1,15 @@
+// fokus.mjs <url> <ausgabe.png> <anzahl-tabs>: Screenshot des Tastatur-Fokus nach n Tabs (Computer, 1440 px)
+import { createRequire } from 'node:module'
+const require = createRequire(import.meta.url)
+const { chromium } = require('playwright')
+const [url, out, n] = process.argv.slice(2)
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined })
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(2000)
+for (const re of [/^Ablehnen$/i, /Alle ablehnen/i, /Nur essenzielle/i]) { const x = p.getByRole('button', { name: re }); if (await x.count()) { await x.first().click(); break } }
+await p.waitForTimeout(1000); await p.evaluate(() => { for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if ((s.position === "fixed" || s.position==="sticky") && +s.zIndex > 100 && !e.querySelector("nav,header")) e.remove() } }); await p.mouse.click(5, 300)
+for (let i = 0; i < +n; i++) await p.keyboard.press('Tab'); await p.waitForTimeout(800)
+const info = await p.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { text: e.innerText, r: [r.x, r.y, r.width, r.height] } })
+console.log(JSON.stringify(info))
+await p.screenshot({ path: out, clip: { x: Math.max(0, info.r[0] - 150), y: Math.max(0, info.r[1] - 60), width: 500, height: 160 } })
+await b.close()
