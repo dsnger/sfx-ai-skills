@@ -95,7 +95,7 @@ Drastically reduced; same content always looks the same; one status element (dot
 | `scripts/datenblatt.py` | `neu`, `ergaenzen`, `pruefen` (stdlib only) |
 | `scripts/render-bericht.mjs`, `bericht-stil.css`, `formular.py` | report HTML/PDF, styles, PDF form fields and page check |
 | `scripts/vorpruefung.mjs` | local pre-flight |
-| `scripts/hauptseiten.mjs`, `eindruck_auswerten.py`, `layout.mjs`, `messen.mjs`, `fokus.mjs`, `ohne-banner.mjs`, `gliederung.py` | website measurements |
+| `scripts/hauptseiten.mjs`, `eindruck_auswerten.py`, `layout.mjs`, `messen.mjs`, `fokus.mjs`, `ohne-banner.mjs`, `karten.mjs`, `navigation.mjs`, `gliederung.py` | website measurements |
 | `profile/allgemein.json`, `absender/neutral.json` | neutral branch and sender profile |
 | `absender/vorlage.json` | empty schema for a branded sender (copy into the data folder) |
 | `vorlagen/check-daten.vorlage.json` | empty 12-area template |
@@ -113,4 +113,7 @@ Drastically reduced; same content always looks the same; one status element (dot
 | "1,25 Zeilenabstand" | Needs judgment and threshold: "Zu eng: 1,25 (ausreichend ab 1,4)" |
 | "Nennen Sie Ihre Preise" | Never blanket advice; only check that stated prices agree everywhere |
 | Widget behind consent marked as missing | Legally required; name the text alternative, deduct only if nothing shows without consent |
+| Card with linked headline and a "Details" button that does nothing | Either the whole card is the link (pointer everywhere) or only the headline, then no button; a dead button is urgent |
+| Sub-page (e.g. team, knowledge articles) only in the sitemap | Every structural page needs a way in from the menu, sub-pages via a dropdown of their parent |
+| Logo underlines or changes color on hover | The logo never changes on hover, even when it is text |
 | "Fanden wir nicht" after a glance | Full-text search on all linked pages first |

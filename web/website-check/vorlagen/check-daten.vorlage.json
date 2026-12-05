@@ -160,6 +160,12 @@
      "beleg": ""
     },
     {
+     "name": "Seiten über das Menü erreichbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
      "name": "Kurzbeschreibung für Google",
      "stufe": "",
      "ergebnis": "",
@@ -521,6 +527,12 @@
     },
     {
      "name": "Telefon und E-Mail antippbar",
+     "stufe": "",
+     "ergebnis": "",
+     "beleg": ""
+    },
+    {
+     "name": "Klickflächen eindeutig",
      "stufe": "",
      "ergebnis": "",
      "beleg": ""
