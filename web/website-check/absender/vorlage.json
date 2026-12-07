@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Leere Vorlage für einen Absender mit Marke. Kopie mit eigener id (z. B. agentur.json) in den Daten-Ordner des Auftraggebers legen (<ordner>/absender/), nicht in den Skill. Aufruf mit --daten <ordner> oder WEBSITE_CHECK_DATEN. Pfade (logo, schriften[].datei) relativ zu dieser Datei. Telefon und E-Mail können in <id>.local.json daneben stehen. Nur die Felder unten wirken: Aufbau, Kapitel und Texte des Berichts bleiben für jeden Absender gleich.",
+  "_hinweis": "Leere Vorlage für einen Absender mit Marke. Kopie mit eigener id (z. B. agentur.json) in den Daten-Ordner des Auftraggebers legen (<ordner>/absender/), nicht in den Skill. Aufruf mit --daten <ordner> oder WEBSITE_CHECK_DATEN. Pfade (logo, schriften[].datei) relativ zu dieser Datei. Telefon und E-Mail können in <id>.local.json daneben stehen. Nur die Felder unten wirken: Aufbau, Kapitel und Texte des Berichts bleiben für jeden Absender gleich. angebot.kurz: Kasten auf Seite 1 (titel, text mit {anzahl} = Zahl der Aufgaben, knopf, telefon_text, ohne_preis). Der Knopf öffnet eine vorbereitete E-Mail an absender.email_angebot oder absender.email. wege[].kurz und wege[].preis_ab (leer = ohne_preis).",
   "marke": true,
   "logo": "",
   "absender": {
@@ -9,7 +9,8 @@
     "email": "",
     "telefon": "",
     "adresse": "",
-    "web": ""
+    "web": "",
+    "email_angebot": ""
   },
   "stil": {
     "farben": {
@@ -20,7 +21,11 @@
       "border": ""
     },
     "schriften": [
-      { "familie": "", "gewicht": "700", "datei": "" }
+      {
+        "familie": "",
+        "gewicht": "700",
+        "datei": ""
+      }
     ],
     "schrift_titel": "",
     "schrift_text": ""
@@ -35,18 +40,45 @@
     "titel": "",
     "einleitung": "",
     "wege": [
-      { "titel": "", "text": "", "punkte": [], "preis": "", "art": "punkte" },
-      { "titel": "", "text": "", "punkte": [], "preis": "", "art": "neu" }
+      {
+        "titel": "",
+        "text": "",
+        "punkte": [],
+        "preis": "",
+        "art": "punkte",
+        "kurz": "",
+        "preis_ab": ""
+      },
+      {
+        "titel": "",
+        "text": "",
+        "punkte": [],
+        "preis": "",
+        "art": "neu",
+        "kurz": "",
+        "preis_ab": ""
+      }
     ],
     "hilfe_titel": "",
     "cta_titel": "",
     "cta_text": "",
     "kleingedrucktes": "",
     "absender_zeile": "",
-    "hinweis_aufgaben": { "titel": "", "text": "", "link": "" },
+    "hinweis_aufgaben": {
+      "titel": "",
+      "text": "",
+      "link": ""
+    },
     "weiterempfehlung": "",
     "gruende_titel": "",
     "label_empfohlen_neu": "",
-    "label_empfohlen_punkte": ""
+    "label_empfohlen_punkte": "",
+    "kurz": {
+      "titel": "",
+      "text": "",
+      "knopf": "",
+      "telefon_text": "",
+      "ohne_preis": ""
+    }
   }
 }

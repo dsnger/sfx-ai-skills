@@ -28,6 +28,13 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 
 Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern.
 
+## Kurzbericht und Weg zum Angebot
+
+- `--kurz` erzeugt aus demselben Datenblatt einen Kurzbericht (`…-kurz.pdf`): Übersicht, Aufgabenliste, KI-Seite, Angebotsseite (mit Angebot 4 Seiten, neutral 3). Verweise auf Belege und Protokoll lauten dort „im ausführlichen Bericht“. Der Langbericht bleibt vollständig.
+- Seite 1 erklärt beide Werte direkt am Kasten („Ihr Gesamtwert: Website, Google, Bewertungen, KI“, „Davon Ihre Website: Texte, Technik, Buchung“). Die Erklärung gehört nicht nur ins Methodenkapitel.
+- Hat der Absender ein Angebot, endet die Übersicht mit einem Angebotskasten (`angebot.kurz`): beide Wege mit „ab“-Preis (`wege[].preis_ab`, leer = `ohne_preis`) und ein Knopf, der eine vorbereitete E-Mail öffnet (an `absender.email_angebot`, sonst `absender.email`). Ziel: Preis anfragen ohne Termin. Ein Telefon-Hinweis ist Zusatz, kein Muss.
+- Über dem Inhaltsverzeichnis steht, dass das Wichtigste auf Seite 1 und 2 steht und der Rest zum Nachschlagen ist.
+
 ## Absender als Schalter
 
 Ein Datenblatt, mehrere Absender. `absender_profil` im Datenblatt wählt `absender/<id>.json`, gesucht zuerst im Daten-Ordner des Absenders (`--daten <ordner>` oder `WEBSITE_CHECK_DATEN`), dann im Skill. Der Skill enthält keine Marke:

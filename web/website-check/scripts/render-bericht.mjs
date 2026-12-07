@@ -57,7 +57,9 @@ const d = JSON.parse(await readFile(args[0], 'utf8'))
 for (const k of ['css', 'stil', 'html', 'kapitel', 'kapitel_titel']) if (k in d) { console.error(`Feld „${k}“ im Datenblatt ist nicht erlaubt: Aufbau und Gestaltung sind fest.`); process.exit(1) }
 // Standard-Dateiname aus der Domain, z. B. webseiten-check-beispiel-de.pdf
 const domainSlug = (() => { try { return new URL(d.meta?.website || d.website).hostname.replace(/^www\./, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() } catch { return null } })()
-const outBase = resolve(outIdx > -1 ? args[outIdx + 1] : resolve(dirname(args[0]), domainSlug ? `webseiten-check-${domainSlug}` : 'bericht'))
+// --kurz: Kurzbericht (Übersicht, Aufgaben, KI, Angebot) aus demselben Datenblatt, Datei mit Endung -kurz.
+const KURZ = args.includes('--kurz')
+const outBase = resolve(outIdx > -1 ? args[outIdx + 1] : resolve(dirname(args[0]), domainSlug ? `webseiten-check-${domainSlug}` : 'bericht')) + (KURZ && outIdx < 0 ? '-kurz' : '')
 const css = await readFile(resolve(here, 'bericht-stil.css'), 'utf8')
 const exists = (p) => access(p).then(() => true, () => false)
 // Absender-Profil (Marke, Logo, Farben, Schriften, Kontakt, Anschlussangebot). Gleiches Datenblatt, anderer Schalter = andere Marke.
@@ -207,19 +209,20 @@ const KAPITEL = [
   { key: 'anhang', titel: 'Anhang: Belege je Prüfpunkt', themen: [] },
   { key: 'protokoll', titel: 'Anhang: Abfrageprotokoll', themen: [] },
   { key: 'angebot', titel: 'Wenn Sie Unterstützung möchten', themen: [] },
-].filter((k) => !(k.key === 'angebot' && d.angebot_zeigen === false))
+].filter((k) => !(k.key === 'angebot' && d.angebot_zeigen === false)).filter((k) => !KURZ || ['uebersicht', 'aufgaben', 'b-ki', 'angebot'].includes(k.key))
 KAPITEL.forEach((k, i) => (k.nr = i + 1))
 const K = Object.fromEntries(KAPITEL.map((k) => [k.key, k]))
 // Gliederung: Kapitel 04, Bereiche darin 04.1, 04.2. Kapitel mit nur einem Bereich nummerieren ihre Unterabschnitte.
 const pad = (n) => String(n)
 const GL = {}, KNR = {}
 for (const k of KAPITEL) if (k.bs) k.bs.forEach((b, i) => { KNR[b.id] = pad(k.nr); GL[b.id] = `${pad(k.nr)}.${i + 1}` })
+const kapNr = (key) => (K[key] ? `Kapitel ${K[key].nr}` : 'im ausführlichen Bericht')
 const glNr = (nr) => `<span class="gl-nr">${nr}</span>`
 const kapitelVon = (id) => { const k = KAPITEL.find((k) => k.bs && k.bs.some((b) => b.id === id)); return k ? '#k-' + k.key : null }
 
 let seitenZaehler = 0
 const seite = (key, inhalt, { band = true } = {}) => {
-  const k = K[key]; seitenZaehler++
+  const k = K[key]; if (!k) return ''; seitenZaehler++
   // Jede Abschnittsüberschrift (h3) eines Kapitels bekommt ihre Nummer: 04.1, 04.2 …
   if (band) { let n = 0; inhalt = inhalt.replace(/<h3(?![^>]*ohne-nr)([^>]*)>/g, (_, attr) => `<h3${attr}>${glNr(`${pad(k.nr)}.${++n}`)}`) }
   return `<section class="seite" id="k-${key}">
@@ -239,6 +242,25 @@ const datumFeld = (n) => `<span class="datum"><b class="marker">QQDT${String(n).
 const blockerListe = d.bereiche.flatMap((b) => b.pruefpunkte.filter((p) => p.blocker && p.stufe === 'dringend').map((p) => ({ b, p })))
 const offenListe = d.bereiche.flatMap((b) => b.pruefpunkte.filter((p) => p.kern && p.stufe === 'nicht_pruefbar').map((p) => ({ b, p })))
 const hinweiseUebersicht = () => (blockerListe.length || offenListe.length) ? `<p class="hinweise-uebersicht">${[...blockerListe.map(({ b, p }) => `<span><b>Unterbrochen:</b> ${esc(p.aufgabe || p.name)} (${esc(b.name)})</span>`), ...offenListe.map(({ b, p }) => `<span><b>Noch offen:</b> ${esc(p.name)} nicht bis zum Ende geprüft, ${esc(b.name)} daher vorläufig</span>`)].join('')}</p>` : ''
+// Kurzer Weg zum Angebot direkt auf Seite 1: Preis per E-Mail statt Termin. Adresse = Absender des Berichts.
+const angebotMail = () => {
+  const an = a.email_angebot || a.email
+  if (!an) return ''
+  const betreff = `Festpreis-Angebot zum Website-Check ${m.name}`
+  const text = [`Guten Tag${a.name ? ' ' + a.name : ''},`, '', `bitte schicken Sie mir ein Festpreis-Angebot zu meinem Website-Check (${m.website.replace(/^https?:\/\//, '')}, geprüft am ${m.datum_check}).`, '', 'Mich interessiert:', '[ ] Die Aufgaben aus dem Bericht erledigen lassen', '[ ] Eine neue Website', '', 'Viele Grüße', ''].join('\n')
+  return `mailto:${an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`
+}
+function angebotKurz() {
+  if (d.angebot_zeigen === false || !angebot?.kurz) return ''
+  const k = angebot.kurz, href = angebotMail()
+  if (!href) { console.warn('WARNUNG: Angebotskasten ohne E-Mail-Adresse im Absender (absender.email oder absender.email_angebot).'); return '' }
+  const wege = [...angebot.wege].sort((x, y) => ((x.art === 'neu') === neueWebsite ? -1 : 1) - ((y.art === 'neu') === neueWebsite ? -1 : 1))
+  return `<div class="angebot-kurz box">
+    <div class="ak-text"><h3 class="ohne-nr">${esc(k.titel)}</h3><p>${esc(k.text.replace('{anzahl}', String(d.aufgaben.length)))}</p></div>
+    <ul class="ak-wege">${wege.map((w) => `<li><span>${esc(w.kurz || w.titel)}</span><b>${esc(w.preis_ab ? 'ab ' + w.preis_ab : (k.ohne_preis || 'Festpreis auf Anfrage'))}</b></li>`).join('')}</ul>
+    <div class="ak-aktion"><a class="ak-knopf" href="${esc(href)}">${esc(k.knopf || 'Festpreis-Angebot anfordern')} →</a>${a.telefon ? `<span>${esc(k.telefon_text || 'Lieber kurz sprechen?')} ${esc(a.telefon)}</span>` : ''}</div>
+  </div>`
+}
 const s1 = seite('uebersicht', `
   <div class="titelzeile">
     <div>
@@ -251,7 +273,7 @@ const s1 = seite('uebersicht', `
       </dl>
       <p class="lead">${esc(d.gesamtbild)}</p>
     </div>
-    <div class="gesamt box"><span class="label">Ihr Gesamtwert</span><span class="zahl">${gesamt}</span><span class="von">von 100 Punkten</span>${badge(gesamtStufe)}${websiteWert != null ? `<div class="website-wert"><span class="label">Ihre Website allein</span><span class="ww-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
+    <div class="gesamt box"><span class="label">Ihr Gesamtwert</span><span class="erkl">Website, Google, Bewertungen, KI</span><span class="zahl">${gesamt}</span><span class="von">von 100 Punkten</span>${badge(gesamtStufe)}${websiteWert != null ? `<div class="website-wert"><span class="label">Davon Ihre Website</span><span class="erkl">Texte, Technik, Buchung</span><span class="ww-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
   </div>
   <table class="uebersicht">
     <thead><tr><th>Bereich</th><th class="rechts">Wert</th><th>Stufe</th><th>Kurz gesagt</th></tr></thead>
@@ -261,9 +283,10 @@ const s1 = seite('uebersicht', `
     }).join('')}</tbody>
   </table>
   ${hinweiseUebersicht()}
+  ${angebotKurz()}
   <div class="legende">${[['gut', '75 bis 100 Punkte: passt, nur pflegen'], ['ausbaufaehig', '45 bis 74 Punkte: kostet Anfragen oder Vertrauen'], ['dringend', 'unter 45 Punkte: Kunden finden Sie nicht oder bekommen falsche Angaben']].map(([st, tx]) => `<div class="leg-eintrag">${badge(st)}<span>${tx}</span></div>`).join('')}</div>
   <div class="inhalt">
-    <h3>Inhalt</h3>
+    <h3>Inhalt <span class="inhalt-hinweis">${esc(KURZ ? (m.hinweis_kurz || 'Kurzfassung. Den ausführlichen Bericht mit allen Prüfpunkten und Belegen senden wir Ihnen gern zu.') : (m.hinweis_inhalt || 'Das Wichtigste steht auf dieser Seite, Ihre Aufgaben auf Seite 2. Alles danach zum Nachschlagen.'))}</span></h3>
     <ol>${KAPITEL.slice(1).map((k) => `<li><a href="#k-${k.key}"><span class="i-nr">${k.nr}.</span><span>${esc(k.titel)}</span><span class="i-seite">${k.nr}</span></a></li>`).join('')}</ol>
   </div>
 `, { band: false })
@@ -315,7 +338,7 @@ const kiAntworten = () => `
     <tbody>${d.ki.fragen.map((f) => `<tr><td><span class="nr">${esc(f.nr)}</span>${esc(f.frage)}</td>${d.ki.dienste.map((s) => { return `<td>${statusWort(KI[f.ergebnisse[s]] || ['–', 'grau'])}</td>` }).join('')}</tr>`).join('')}</tbody>
   </table>
   ${d.ki.zitate.slice(0, 2).map((z) => `<figure class="zitat box"><blockquote>${esc(z.text)}</blockquote><figcaption><b>${esc(z.dienst)}</b> auf Frage ${esc(z.frage)}. ${esc(z.kommentar)}</figcaption></figure>`).join('')}
-  <p class="klein">${kiSumme()}${d.ki.mitbewerber?.length ? `Statt Ihnen genannt: ${d.ki.mitbewerber.map(esc).join(', ')}. ` : ''}Abgefragt am ${esc(d.ki.datum)} über OpenSEO, jede Frage ${d.ki.laeufe || 1}-mal je Dienst, ohne Verlauf, aus Deutschland. Wich ein Lauf ab, steht dort „schwankt“. ${d.ki.hinweis ? esc(d.ki.hinweis)+' ' : ''}Protokoll in Kapitel ${K['protokoll'].nr}.</p>`
+  <p class="klein">${kiSumme()}${d.ki.mitbewerber?.length ? `Statt Ihnen genannt: ${d.ki.mitbewerber.map(esc).join(', ')}. ` : ''}Abgefragt am ${esc(d.ki.datum)} über OpenSEO, jede Frage ${d.ki.laeufe || 1}-mal je Dienst, ohne Verlauf, aus Deutschland. Wich ein Lauf ab, steht dort „schwankt“. ${d.ki.hinweis ? esc(d.ki.hinweis)+' ' : ''}Protokoll ${K['protokoll'] ? 'in ' : ''}${kapNr('protokoll')}.</p>`
 const eintragListe = () => `
   <h3>Ihre Einträge im Überblick</h3>
   <table class="daten eintraege-liste"><thead><tr><th>Verzeichnis</th><th>Stand</th><th>Hinweis</th></tr></thead>
@@ -343,7 +366,7 @@ const bereichKarte = (b) => `
     </section>
     <span class="label tabelle-label">So sind wir zu der Bewertung gekommen</span>
     ${punkteTabelle(b)}
-    <div class="tiefe">Belege und Details: <a href="#beleg-${b.id}">Kapitel ${pad(K[anhangVon(b)].nr)}, ${esc(b.name)}</a></div>
+    ${K[anhangVon(b)] ? `<div class="tiefe">Belege und Details: <a href="#beleg-${b.id}">Kapitel ${pad(K[anhangVon(b)].nr)}, ${esc(b.name)}</a></div>` : ''}
   </article>`
 const eindruckKasten = () => d.eindruck ? `<aside class="eindruck box"><div class="eindruck-kopf"><h3>Unser Eindruck</h3><span class="hinweis">Einschätzung eines geübten Nutzers, ohne Punkte</span></div><p>${esc(d.eindruck.text)}</p>${d.eindruck.punkte?.length ? `<ul class="liste">${d.eindruck.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${d.eindruck.forschung?.length ? `<h4 class="forschung-kopf">Gemessen und eingeordnet</h4><ul class="liste forschung">${d.eindruck.forschung.map((x) => `<li><span>${esc(x.befund)}</span> <span class="studie">${esc(x.studie)}</span></li>`).join('')}</ul>` : ''}</aside>` : ''
 const extra = { ki: kiAntworten, eintraege: eintragListe, eindruck: eindruckKasten }
@@ -364,7 +387,7 @@ const sMethode = seite('methode', `
     <li>Google-Platzierungen: zwei Abfragen an zwei Tagen, Standort ${esc(m.ort)}, Handy, Deutsch. Bei Abweichung nennen wir beide Plätze und werten den schlechteren. Ihre eigene Suche kann abweichen.</li>
     <li>KI-Antworten haben wir automatisch und mehrfach abgefragt, Perplexity über die Schnittstelle, die anderen Dienste so, wie Endkunden sie sehen. Es zählt nur, was in allen Läufen gleich war. Antworten ändern sich laufend.</li>
     <li>Auf Ihrer Website prüfen wir die Startseite, die doppelt zählt, und bis zu 12 Hauptseiten aus Menü und Angebot. Jeder Mangel kostet Punkte, je nach Anteil der betroffenen Seiten in halben Punkten.</li>
-    <li>Jede Aussage verweist auf eine Abfrage im Protokoll (Kapitel ${K['protokoll'].nr}). Rohdaten senden wir Ihnen auf Wunsch.</li>
+    <li>Jede Aussage verweist auf eine Abfrage im Protokoll (${kapNr('protokoll')}). Rohdaten senden wir Ihnen auf Wunsch.</li>
   </ul>
   <h3>Was wir nicht geprüft haben</h3>
   <ul class="liste">${d.nicht_geprueft.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -414,7 +437,7 @@ const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', 
   </div>
   ${neueWebsite && !d.modernisierung && d.neue_website_gruende?.length ? `<h3>${esc(angebot.gruende_titel || 'Warum wir Ihnen eine neue Website empfehlen')}</h3><ul class="liste">${d.neue_website_gruende.slice(0, 5).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
   ${!neueWebsite && hilfePunkte.length ? `<h3>${esc(angebot.hilfe_titel || 'Diese Aufgaben aus Ihrem Bericht übernehmen wir gern')}</h3><ul class="liste">${hilfePunkte.slice(0, 6).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-  <div class="cta"><div><h3>${esc(angebot.cta_titel)}</h3><p>${esc(angebot.cta_text)}</p></div><div class="rechts">${[`<b>${esc(a.name)}</b>`, esc(a.telefon || ''), esc(a.email || '')].filter(Boolean).join('<br>')}</div></div>
+  <div class="cta"><div><h3>${esc(angebot.cta_titel)}</h3><p>${esc(angebot.cta_text)}</p></div><div class="rechts">${[`<b>${esc(a.name)}</b>`, esc(a.telefon || ''), a.email ? `<a href="${esc(angebotMail())}">${esc(a.email)}</a>` : ''].filter(Boolean).join('<br>')}</div></div>
   <p class="angebot-schluss">${esc(angebot.kleingedrucktes)}</p>
   ${angebot.weiterempfehlung ? `<p class="angebot-empfehlung">${esc(angebot.weiterempfehlung)}</p>` : ''}
 `, { band: false })
