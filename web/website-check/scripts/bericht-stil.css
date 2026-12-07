@@ -249,14 +249,5 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .angebot-kurz { margin-top: 6mm; }
 .uebersicht td.name .w-marke + .w-marke { margin-left: 1mm; }
 
-/* Wertkasten: zwei Zeilen, Zahl links, Name und Stufe rechts */
-.gesamt { text-align: left; display: flex; flex-direction: column; gap: 3mm; padding: 4mm 4.5mm; }
-.wert-zeile { display: grid; grid-template-columns: 19mm 1fr; align-items: center; column-gap: 3mm; }
-.wert-zeile .zahl { font: 700 26pt/1 var(--font-head); margin: 0; display: block; white-space: nowrap; }
-.wert-zeile .zahl small { font: 500 8pt var(--font-body); color: var(--text-muted); margin-left: .5mm; }
-.wert-zeile.klein .zahl { font-size: 17pt; }
-.wert-name { display: flex; flex-direction: column; gap: .8mm; }
-.wert-name .label { margin: 0; }
-.titelzeile { grid-template-columns: 1fr 58mm; gap: 7mm; }
-.wert-zeile { grid-template-columns: 21mm 1fr; }
-.wert-name .label { white-space: nowrap; }
+/* Wertkasten: eine Zahl, eine Stufe */
+.gesamt { text-align: center; padding: 5mm 4mm; }
