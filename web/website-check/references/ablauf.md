@@ -56,6 +56,8 @@ node scripts/layout.mjs https://www.example.com <kundenordner>/belege/layout    
 node scripts/messen.mjs kunde <kundenordner>/belege https://www.example.com https://www.example.com/angebot   # Handy/Computer, axe, Tastatur, tel/mailto, Bewegung
 node scripts/fokus.mjs https://www.example.com <kundenordner>/belege/fokus.png 8                # Fokus sichtbar?
 node scripts/ohne-banner.mjs https://www.example.com <kundenordner>/belege/handy-ohne-banner.png
+node scripts/karten.mjs <kundenordner>/belege/karten.json https://www.example.com https://www.example.com/angebot   # Karten, Schein-Buttons, Logo-Hover
+node scripts/navigation.mjs https://www.example.com <kundenordner>/belege/navigation.json   # Seiten ohne Weg über das Menü
 python3 scripts/gliederung.py <kundenordner> <kundenordner>/belege/gliederung.json      # alle Sitemap-Seiten (requests, bs4)
 ```
 

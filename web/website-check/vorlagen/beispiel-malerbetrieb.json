@@ -211,6 +211,12 @@
      "ko": false
     },
     {
+     "name": "Seiten über das Menü erreichbar",
+     "stufe": "gut",
+     "ergebnis": "Vollständig: 9 von 9 Seiten aus der Sitemap stehen im Menü (gut: keine Seite ohne Weg).",
+     "beleg": "Sitemap gegen Menü und Menüseiten"
+    },
+    {
      "name": "Kurzbeschreibung für Google",
      "stufe": "gut",
      "ergebnis": "Vollständig: auf 24 von 24 geprüften Seiten vorhanden.",
@@ -522,6 +528,12 @@
      "stufe": "gut",
      "ergebnis": "Gut gelöst: beides antippbar.",
      "beleg": "Quelltext, Links tel: und mailto:"
+    },
+    {
+     "name": "Klickflächen eindeutig",
+     "stufe": "gut",
+     "ergebnis": "Eindeutig: Die 4 Leistungskarten sind ganz verlinkt, mit Zeiger-Hand auf der ganzen Fläche; das Logo bleibt beim Darüberfahren unverändert.",
+     "beleg": "Klickflächen-Messung Startseite und Leistungsseite, nachgeklickt"
     }
    ],
    "bedeutung": "Wer auf dem Handy anfragen will, gibt womöglich auf.",
