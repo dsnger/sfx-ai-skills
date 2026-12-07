@@ -273,22 +273,17 @@ const s1 = seite('uebersicht', `
       </dl>
       <p class="lead">${esc(d.gesamtbild)}</p>
     </div>
-    <div class="gesamt box"><span class="label">Ihr Gesamtwert</span><span class="erkl">Website, Google, Bewertungen, KI</span><span class="zahl">${gesamt}</span><span class="von">von 100 Punkten</span>${badge(gesamtStufe)}${websiteWert != null ? `<div class="website-wert"><span class="label">Davon Ihre Website</span><span class="erkl">Texte, Technik, Buchung</span><span class="ww-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
+    <div class="gesamt box"><span class="label">Ihr Gesamtwert</span><span class="zahl">${gesamt}</span><span class="von">von 100 Punkten</span>${badge(gesamtStufe)}${websiteWert != null ? `<div class="website-wert"><span class="label">Davon Ihre Website</span><span class="ww-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
   </div>
   <table class="uebersicht">
     <thead><tr><th>Bereich</th><th class="rechts">Wert</th><th>Stufe</th><th>Kurz gesagt</th></tr></thead>
     <tbody>${PHASEN.map(([key, label]) => {
       const rows = d.bereiche.filter((b) => b.phase === key)
-      return rows.length ? `<tr class="phase"><td colspan="4"><span class="label">${label}</span></td></tr>` + rows.map((b) => `<tr><td class="name"><a href="${kapitelVon(b.id) || '#'}">${esc(b.name)}</a>${istWeb(b) ? '<span class="w-marke" title="zählt zum Website-Wert">Website</span>' : ''}</td><td class="zahl"><span class="wert">${b.wert ?? '–'}</span></td><td class="stufe">${badge(b.stufe)}</td><td class="text">${esc(b.kurz)}</td></tr>`).join('') : ''
+      return rows.length ? `<tr class="phase"><td colspan="4"><span class="label">${label}</span></td></tr>` + rows.map((b) => `<tr><td class="name"><a href="${kapitelVon(b.id) || '#'}">${esc(b.name)}</a>${istWeb(b) ? '<span class="w-marke" title="zählt zum Website-Wert">Website</span>' : ''}${b.vorlaeufig?.length ? '<span class="w-marke">vorläufig</span>' : ''}</td><td class="zahl"><span class="wert">${b.wert ?? '–'}</span></td><td class="stufe">${badge(b.stufe)}</td><td class="text">${esc(b.kurz)}</td></tr>`).join('') : ''
     }).join('')}</tbody>
   </table>
-  ${hinweiseUebersicht()}
+  <div class="legende">${[['gut', '75 bis 100 Punkte: passt, nur pflegen'], ['ausbaufaehig', '45 bis 74 Punkte: kostet Anfragen oder Vertrauen'], ['dringend', 'unter 45 Punkte: Kunden finden Sie nicht oder bekommen falsche Angaben']].map(([st, tx]) => `<div class="leg-eintrag">${badge(st)}<span>${tx}</span></div>`).join('')}${websiteWert != null ? '<div class="leg-eintrag"><span><span class="w-marke">Website</span></span><span>zählt zum Wert „Davon Ihre Website“, die übrigen Bereiche nur zum Gesamtwert</span></div>' : ''}${blockerListe.map(({ b, p }) => `<div class="leg-eintrag leg-hinweis"><b>Unterbrochen</b><span>${esc(p.aufgabe || p.name)} (${esc(b.name)})</span></div>`).join('')}${d.bereiche.some((b) => b.vorlaeufig?.length) ? `<div class="leg-eintrag"><span><span class="w-marke">vorläufig</span></span><span>${d.bereiche.filter((b) => b.vorlaeufig?.length).map((b) => `${esc(b.name)}: ${esc(b.vorlaeufig.join(', ').replace(/^nur (\d+) Prüfpunkt bewertet$/, 'nur $1 Prüfpunkt bewertbar'))}`).join('. ')}</span></div>` : ''}</div>
   ${angebotKurz()}
-  <div class="legende">${[['gut', '75 bis 100 Punkte: passt, nur pflegen'], ['ausbaufaehig', '45 bis 74 Punkte: kostet Anfragen oder Vertrauen'], ['dringend', 'unter 45 Punkte: Kunden finden Sie nicht oder bekommen falsche Angaben']].map(([st, tx]) => `<div class="leg-eintrag">${badge(st)}<span>${tx}</span></div>`).join('')}</div>
-  <div class="inhalt">
-    <h3>Inhalt <span class="inhalt-hinweis">${esc(KURZ ? (m.hinweis_kurz || 'Kurzfassung. Den ausführlichen Bericht mit allen Prüfpunkten und Belegen senden wir Ihnen gern zu.') : (m.hinweis_inhalt || 'Das Wichtigste steht auf dieser Seite, Ihre Aufgaben auf Seite 2. Alles danach zum Nachschlagen.'))}</span></h3>
-    <ol>${KAPITEL.slice(1).map((k) => `<li><a href="#k-${k.key}"><span class="i-nr">${k.nr}.</span><span>${esc(k.titel)}</span><span class="i-seite">${k.nr}</span></a></li>`).join('')}</ol>
-  </div>
 `, { band: false })
 
 /* ---------- 2 Aufgabenliste ---------- */

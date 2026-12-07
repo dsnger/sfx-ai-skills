@@ -33,7 +33,7 @@ Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten s
 - `--kurz` erzeugt aus demselben Datenblatt einen Kurzbericht (`…-kurz.pdf`): Übersicht, Aufgabenliste, KI-Seite, Angebotsseite (mit Angebot 4 Seiten, neutral 3). Verweise auf Belege und Protokoll lauten dort „im ausführlichen Bericht“. Der Langbericht bleibt vollständig.
 - Seite 1 erklärt beide Werte direkt am Kasten („Ihr Gesamtwert: Website, Google, Bewertungen, KI“, „Davon Ihre Website: Texte, Technik, Buchung“). Die Erklärung gehört nicht nur ins Methodenkapitel.
 - Hat der Absender ein Angebot, endet die Übersicht mit einem Angebotskasten (`angebot.kurz`): beide Wege mit „ab“-Preis (`wege[].preis_ab`, leer = `ohne_preis`) und ein Knopf, der eine vorbereitete E-Mail öffnet (an `absender.email_angebot`, sonst `absender.email`). Ziel: Preis anfragen ohne Termin. Ein Telefon-Hinweis ist Zusatz, kein Muss.
-- Über dem Inhaltsverzeichnis steht, dass das Wichtigste auf Seite 1 und 2 steht und der Rest zum Nachschlagen ist.
+- Seite 1 hat drei klar getrennte Segmente: Kopf mit Werten, Tabelle mit Fußnoten (Skala, Marke „Website“, „vorläufig“, „Unterbrochen“), Angebotskasten. Kein Inhaltsverzeichnis auf Seite 1: Die Bereichsnamen in der Tabelle springen zum Kapitel, das PDF hat Lesezeichen. Vorläufige Bereiche tragen die Marke „vorläufig“ direkt in ihrer Zeile.
 
 ## Absender als Schalter
 

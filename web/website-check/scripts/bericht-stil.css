@@ -208,7 +208,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .eindruck p { margin: 0 0 1.5mm; }
 
 /* Übersicht mit 12 Bereichen: kompaktere Zeilen */
-.uebersicht td { padding-top: .5mm; padding-bottom: .5mm; }
+.uebersicht td { padding-top: .7mm; padding-bottom: .7mm; }
 .uebersicht tr.phase td { padding-top: 1.6mm; }
 .inhalt a { padding: .75mm 0; }
 .eintraege-liste td { padding-top: .8mm; padding-bottom: .8mm; }
@@ -229,31 +229,22 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .vergleich .klein { font-weight: 400; }
 
 /* Kurzer Weg zum Angebot auf Seite 1 */
-.gesamt .erkl, .website-wert .erkl { display: block; font-size: 6.6pt; line-height: 1.25; color: var(--text-muted); margin-top: .5mm; }
-.angebot-kurz { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 6mm; margin-top: 2mm; padding: 3mm 4mm; }
-.angebot-kurz h3 { margin: 0 0 .8mm; font-size: 10pt; }
-.angebot-kurz p { margin: 0; font-size: 8.2pt; }
-.ak-wege { list-style: none; margin: 0; padding: 0; font-size: 8.2pt; }
-.ak-wege li { display: flex; justify-content: space-between; gap: 3mm; padding: .6mm 0; }
+.angebot-kurz { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; align-items: start; margin-top: 4mm; padding: 4mm 5mm; }
+.angebot-kurz h3 { margin: 0 0 1mm; }
+.angebot-kurz p { margin: 0; font-size: 8.8pt; }
+.ak-wege { list-style: none; margin: 0; padding: 0; font-size: 8.8pt; }
+.ak-wege li { display: flex; justify-content: space-between; gap: 4mm; padding: 1mm 0; }
 .ak-wege li + li { border-top: 1px solid var(--border); }
-.ak-aktion { grid-column: 1 / -1; display: flex; align-items: center; gap: 5mm; font-size: 8pt; color: var(--text-muted); }
-.ak-knopf { background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 1.4mm 4mm; }
-.legende { grid-template-columns: repeat(3, auto); column-gap: 5mm; }
-.leg-eintrag { grid-template-columns: auto 1fr; column-gap: 1.5mm; }
-.inhalt ol { columns: 3; column-gap: 6mm; }
-.inhalt-hinweis { font: 400 7.6pt/1.3 var(--font-body); color: var(--text-muted); margin-left: 2mm; }
-/* Inhalt auf Seite 1 kompakt als Fließliste */
-.inhalt ol { columns: auto; display: flex; flex-wrap: wrap; gap: .4mm 4mm; }
-.inhalt a { display: inline-flex; gap: 1mm; padding: .3mm 0; border-bottom: none; font-size: 7.8pt; }
-.inhalt .i-seite { display: none; }
-.inhalt h3 { margin-top: 2.5mm; margin-bottom: 1mm; }
-.angebot-kurz { grid-template-columns: 1fr 1.15fr; }
 .ak-wege li b { white-space: nowrap; }
-.gesamt .zahl { font-size: 30pt; margin: .8mm 0 .5mm; }
-.gesamt .von { margin-bottom: 1mm; }
-.website-wert { margin-top: 1.5mm; padding: 1.5mm; }
-.website-wert .ww-zahl { font-size: 16pt; }
-.angebot-kurz { padding: 2.4mm 4mm; gap: 1mm 6mm; }
-.legende { grid-template-columns: 1fr 1.05fr 1.35fr; padding: 1.2mm 3.5mm; }
-.uebersicht td { padding-top: .4mm; padding-bottom: .4mm; }
-.uebersicht tr.phase td { padding-top: 1.2mm; }
+.ak-aktion { grid-column: 1 / -1; display: flex; align-items: center; gap: 5mm; margin-top: 1mm; font-size: 8.4pt; color: var(--text-muted); }
+.ak-knopf { background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 1.6mm 4.5mm; }
+
+/* Seite 1: Legende als Fußnote der Tabelle, Segmente klar getrennt (Layout-Feinschliff) */
+.legende { display: grid; grid-template-columns: 1fr; gap: .6mm; margin: 3.5mm 0 0; padding: 0; background: none; border-radius: 0; font-size: 7.2pt; text-align: left; }
+.leg-eintrag { display: grid; grid-template-columns: 22mm 1fr; align-items: start; justify-items: start; }
+.legende .status, .leg-hinweis b { font-size: 7.2pt; }
+.leg-hinweis b { font-weight: 600; color: var(--text); }
+.legende .w-marke { margin-left: 0; }
+.uebersicht .vorl { display: block; font-size: 7pt; color: var(--text-muted); padding-left: 3.4mm; }
+.angebot-kurz { margin-top: 6mm; }
+.uebersicht td.name .w-marke + .w-marke { margin-left: 1mm; }
