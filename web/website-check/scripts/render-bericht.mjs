@@ -24,6 +24,7 @@
 // Website-Wert = gewichteter Mittelwert der Website-Bereiche (WEBSITE), Umfeld-Wert ebenso für die übrigen.
 // Gesamtwert = je zur Hälfte Website und Umfeld; ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
+// Dann zeigt die Angebotsseite zuerst den Vergleich Reparieren, Umziehen, Neu bauen (Feld modernisierung).
 //
 // PDF über Playwright (Chromium), falls installiert. Sonst HTML mit Chrome drucken:
 //   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
@@ -389,10 +390,21 @@ const sProtokoll = seite('protokoll', `
 /* ---------- 12 Anschlussangebot ---------- */
 const hilfePunkte = !angebot ? [] : d.aufgaben.filter((t) => t.wer === 'hilfe').map((t) => t.titel)
 const wegeSortiert = [...(angebot?.wege || [])].sort((x, y) => ((x.art === 'neu') === neueWebsite ? -1 : 1) - ((y.art === 'neu') === neueWebsite ? -1 : 1))
+// Neue Website erst nach Vergleich: Reparieren, Umziehen, Neu bauen, je mit Einschätzung für diese Website (d.modernisierung).
+function vergleichHtml() {
+  const v = angebot.vergleich || {}, mo = d.modernisierung
+  const wege = [['reparieren', 'Reparieren', 'Website behalten, Mängel einzeln beheben'], ['umziehen', 'Umziehen', 'Inhalte behalten, neues Design oder System'], ['neu', 'Neu bauen', 'Aufbau, Texte und Technik neu planen']]
+  return `<h3>${esc(v.titel || 'Reparieren, umziehen oder neu bauen?')}</h3>
+  <table class="daten vergleich"><thead><tr><th>Weg</th><th>Für Ihre Website</th></tr></thead><tbody>
+  ${wege.filter(([k]) => mo[k]).map(([k, t, e]) => `<tr><td><b>${esc(v[k]?.titel || t)}</b><br><span class="klein">${esc(v[k]?.text || e)}</span></td><td>${esc(mo[k])}</td></tr>`).join('')}
+  </tbody></table>${mo.fazit ? `<p><b>${esc(v.fazit_label || 'Unsere Einschätzung:')}</b> ${esc(mo.fazit)}</p>` : ''}`
+}
+if (neueWebsite && !d.modernisierung && d.angebot_zeigen !== false) console.warn('WARNUNG: Neue Website angezeigt ohne Vergleich (Feld modernisierung mit reparieren, umziehen, neu, fazit).')
 const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', `
   <h2 class="angebot-titel">${esc(angebot.titel)}</h2>
   <p class="angebot-lead">${esc(angebot.einleitung)}</p>
   ${angebot.absender_zeile ? `<p class="angebot-absender">${esc(angebot.absender_zeile)}</p>` : ''}
+  ${neueWebsite && d.modernisierung ? vergleichHtml() : ''}
   <div class="wege">
     ${wegeSortiert.map((w, i) => `<div class="weg box${i === 0 ? ' zuerst' : ''}">
       <span class="label">${i === 0 ? esc(neueWebsite ? (angebot.label_empfohlen_neu || 'Unsere Empfehlung für Sie') : (angebot.label_empfohlen_punkte || 'Unsere Empfehlung für Sie')) : 'Oder'}</span><h3>${esc(w.titel)}</h3><p>${esc(w.text)}</p>
@@ -400,7 +412,7 @@ const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', 
       ${w.preis ? `<div class="preis">${esc(w.preis)}</div>` : ''}
     </div>`).join('')}
   </div>
-  ${neueWebsite && d.neue_website_gruende?.length ? `<h3>${esc(angebot.gruende_titel || 'Warum wir Ihnen eine neue Website empfehlen')}</h3><ul class="liste">${d.neue_website_gruende.slice(0, 5).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+  ${neueWebsite && !d.modernisierung && d.neue_website_gruende?.length ? `<h3>${esc(angebot.gruende_titel || 'Warum wir Ihnen eine neue Website empfehlen')}</h3><ul class="liste">${d.neue_website_gruende.slice(0, 5).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
   ${!neueWebsite && hilfePunkte.length ? `<h3>${esc(angebot.hilfe_titel || 'Diese Aufgaben aus Ihrem Bericht übernehmen wir gern')}</h3><ul class="liste">${hilfePunkte.slice(0, 6).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
   <div class="cta"><div><h3>${esc(angebot.cta_titel)}</h3><p>${esc(angebot.cta_text)}</p></div><div class="rechts">${[`<b>${esc(a.name)}</b>`, esc(a.telefon || ''), esc(a.email || '')].filter(Boolean).join('<br>')}</div></div>
   <p class="angebot-schluss">${esc(angebot.kleingedrucktes)}</p>

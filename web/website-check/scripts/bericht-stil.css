@@ -223,3 +223,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .vorlaeufig { font-size: 7.5pt; color: var(--text-muted, #666); margin-left: 1.5mm; }
 .hinweise-uebersicht { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 8pt; margin: 1mm 0 0; }
 .ki-summe { display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 9pt; margin: 0 0 2mm; }
+
+/* Vergleich Reparieren, Umziehen, Neu bauen */
+.vergleich td:first-child { width: 48mm; }
+.vergleich .klein { font-weight: 400; }

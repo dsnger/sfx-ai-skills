@@ -52,7 +52,7 @@ Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereic
 - **KI:** Offene Fragen (ohne Namen) zeigen, ob die KI den Betrieb empfiehlt. Fragen mit Namen zeigen, ob sie richtig über ihn spricht. Der Bericht weist beide Quoten getrennt aus (`"art": "offen" | "name"` je Frage).
 - **Website-Wert:** gewichteter Mittelwert der sechs W-Bereiche, steht auf Seite 1 neben dem Gesamtwert.
 - **Gesamtwert:** je zur Hälfte Website-Wert und Umfeld. Steht ein Bereich auf „dringend“, höchstens 74 (Deckel).
-- **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75. Dann beginnt die Angebotsseite mit der neuen Website und 3 bis 5 belegten Gründen (`neue_website_gruende`), sonst mit „Einzelne Punkte beheben“.
+- **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75. Dann beginnt die Angebotsseite mit einem Vergleich: Reparieren (Website behalten, Mängel einzeln beheben), Umziehen (Inhalte behalten, neues Design oder System) und Neu bauen, je mit einem belegten Satz zu dieser Website und einer Einschätzung (`modernisierung`). Erst danach folgt die neue Website als Empfehlung. Ohne die Regel beginnt sie mit „Einzelne Punkte beheben“. Was sofort Kunden kostet (etwa ein Blocker), gehört ins Fazit als erster Schritt, auch wenn danach ein Neubau sinnvoller ist.
 - **Unser Eindruck:** Kasten im Kapitel „Erster Eindruck“, ohne Punkte. Jeder Satz darin braucht eine klare Wertung mit Grund; ein Satz ohne Wertung (etwa „großer Cookie-Hinweis, rechtlich üblich“) fällt weg.
 
 Die Schwellen 75 und 45, die Gewichte und die Probe-Schwellen (P) prüfen wir nach den ersten zehn Checks.

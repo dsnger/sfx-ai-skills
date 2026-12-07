@@ -241,6 +241,14 @@ def pruefen(a):
             r.f("Datenblatt", f"Feld „{k}“ fehlt")
     if r.fehler:
         return ausgabe(r, a)
+    mo = d.get("modernisierung")
+    if mo is not None:
+        if not isinstance(mo, dict):
+            r.f("modernisierung", "muss ein Objekt mit reparieren, umziehen, neu und fazit sein (oder null)")
+        else:
+            for k in ("reparieren", "umziehen", "neu", "fazit"):
+                if not str(mo.get(k) or "").strip():
+                    r.f("modernisierung", f"„{k}“ fehlt: jeder Weg braucht einen belegten Satz zu dieser Website")
     prof = d.get("absender_profil")
     if not prof:
         r.w("absender_profil", "nicht gesetzt, der Renderer nimmt „neutral“")
