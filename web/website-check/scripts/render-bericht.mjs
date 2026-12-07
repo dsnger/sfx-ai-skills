@@ -246,8 +246,8 @@ const hinweiseUebersicht = () => (blockerListe.length || offenListe.length) ? `<
 const angebotMail = () => {
   const an = a.email_angebot || a.email
   if (!an) return ''
-  const betreff = `Festpreis-Angebot zum Website-Check ${m.name}`
-  const text = [`Guten Tag${a.name ? ' ' + a.name : ''},`, '', `bitte schicken Sie mir ein Festpreis-Angebot zu meinem Website-Check (${m.website.replace(/^https?:\/\//, '')}, geprüft am ${m.datum_check}).`, '', 'Mich interessiert:', '[ ] Die Aufgaben aus dem Bericht erledigen lassen', '[ ] Eine neue Website', '', 'Viele Grüße', ''].join('\n')
+  const betreff = `Angebot zum Website-Check ${m.name}`
+  const text = [`Guten Tag${a.name ? ' ' + a.name : ''},`, '', `bitte schicken Sie mir ein Angebot zu meinem Website-Check (${m.website.replace(/^https?:\/\//, '')}, geprüft am ${m.datum_check}).`, '', 'Mich interessiert:', '[ ] Die Aufgaben aus dem Bericht erledigen lassen', '[ ] Eine neue Website', '', 'Viele Grüße', ''].join('\n')
   return `mailto:${an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`
 }
 function angebotKurz() {
@@ -257,8 +257,8 @@ function angebotKurz() {
   const wege = [...angebot.wege].sort((x, y) => ((x.art === 'neu') === neueWebsite ? -1 : 1) - ((y.art === 'neu') === neueWebsite ? -1 : 1))
   return `<div class="angebot-kurz box">
     <div class="ak-text"><h3 class="ohne-nr">${esc(k.titel)}</h3><p>${esc(k.text.replace('{anzahl}', String(d.aufgaben.length)))}</p></div>
-    <ul class="ak-wege">${wege.map((w) => `<li><span>${esc(w.kurz || w.titel)}</span><b>${esc(w.preis_ab ? 'ab ' + w.preis_ab : (k.ohne_preis || 'Festpreis auf Anfrage'))}</b></li>`).join('')}</ul>
-    <div class="ak-aktion"><a class="ak-knopf" href="${esc(href)}">${esc(k.knopf || 'Festpreis-Angebot anfordern')} →</a>${a.telefon ? `<span>${esc(k.telefon_text || 'Lieber kurz sprechen?')} ${esc(a.telefon)}</span>` : ''}</div>
+    <ul class="ak-wege">${wege.map((w) => `<li><span>${esc(w.kurz || w.titel)}</span><b>${esc(w.preis_ab ? 'ab ' + w.preis_ab : (k.ohne_preis || 'auf Anfrage'))}</b></li>`).join('')}</ul>
+    <div class="ak-aktion"><a class="ak-knopf" href="${esc(href)}">${esc(k.knopf || 'Angebot anfordern')} →</a>${a.telefon ? `<span>${esc(k.telefon_text || 'Lieber kurz sprechen?')} ${esc(a.telefon)}</span>` : ''}</div>
   </div>`
 }
 const s1 = seite('uebersicht', `
