@@ -79,6 +79,23 @@ def speichere(pfad, d):
         f.write("\n")
 
 
+def rangpunkte(plaetze):
+    """Google-Platzierungen je Suche (schlechterer der zwei Messtage, None = nicht unter den ersten 20).
+    Top 5 = 2, Platz 6 bis 10 (Seite 1) = 1, darunter 0. Prüfpunkt = Mittelwert, auf halbe Punkte gerundet.
+    Gleiche Rangklassen ergeben so immer dieselben Punkte."""
+    if not plaetze:
+        return None
+    w = [2 if (x or 99) <= 5 else 1 if (x or 99) <= 10 else 0 for x in plaetze]
+    return round(sum(w) / len(w) * 2) / 2
+
+
+def pflicht_muster():
+    """Prüfpunkte der Vorlage je Bereich als Muster (Platzhalter {…} stehen für Branchenbegriffe)."""
+    v = lade(os.path.join(ROOT, "vorlagen", "check-daten.vorlage.json"))
+    return {b["id"]: [(p["name"], re.compile("^" + re.sub(r"\\\{[^}]+\\\}", ".+", re.escape(p["name"])) + "$")) for p in b["pruefpunkte"]]
+            for b in v["bereiche"]}
+
+
 def stufe_aus_punkten(x):
     return "gut" if x >= 2 else "ausbaufaehig" if x >= 1 else "dringend"
 
@@ -133,8 +150,8 @@ def neu(a):
             "werkzeug": "OpenSEO AI Visibility", "zeit": "", "ergebnis": "", "datei": ""} for i, f in enumerate(profil["ki_fragen"], 1)]
     )
     d["ki"]["dienste"] = list(DIENSTE)
-    d["ki"]["fragen"] = [{"nr": f"K{i}", "frage": platzhalter(f, werte), "ergebnisse": {s: "" for s in DIENSTE}}
-                         for i, f in enumerate(profil["ki_fragen"], 1)]
+    d["ki"]["fragen"] = [{"nr": f"K{i}", "frage": platzhalter(f, werte), "art": "name" if "{name}" in f else "offen",
+                          "ergebnisse": {s: "" for s in DIENSTE}} for i, f in enumerate(profil["ki_fragen"], 1)]
     d["eintraege"] = [{"verzeichnis": "Impressum (Referenz)", "status": "referenz", "hinweis": ""}, {"verzeichnis": "Google-Profil", "status": "", "hinweis": ""}] + \
         [{"verzeichnis": v, "status": "", "hinweis": ""} for v in profil.get("branchenverzeichnisse", []) + profil.get("allgemeine_verzeichnisse", [])]
     d["nicht_geprueft"] = list(profil.get("nicht_geprueft", []))
@@ -161,6 +178,8 @@ def ergaenzen(a):
                 f = FACH.get(p["name"]) or next((v for k, v in FACH_PREFIX.items() if p["name"].startswith(k)), None)
                 if f:
                     p["fach"] = f
+            if p.get("plaetze") and p.get("punkte") is None:
+                p["punkte"] = rangpunkte(p["plaetze"])
             if isinstance(p.get("punkte"), (int, float)):
                 p["stufe"] = stufe_aus_punkten(p["punkte"])
     d["bereiche"].sort(key=lambda b: REIHE.index(b["id"]) if b["id"] in REIHE else 99)
@@ -238,6 +257,14 @@ def pruefen(a):
         if i not in ids:
             r.w("bereiche", f"Bereich „{i}“ fehlt. Nur weglassen, wenn er ganz entfällt, und das im Bericht begründen")
 
+    # Pflicht-Prüfpunkte: Jeder Prüfpunkt der Vorlage steht im Datenblatt, notfalls als entfaellt oder nicht_pruefbar.
+    muster = pflicht_muster()
+    for b in d["bereiche"]:
+        namen = [p.get("name", "") for p in b["pruefpunkte"]]
+        for name, rx in muster.get(b["id"], []):
+            if not any(rx.match(n) for n in namen):
+                r.f(b["id"], f"Pflicht-Prüfpunkt „{name}“ fehlt. Nicht löschen, sondern als entfaellt oder nicht_pruefbar mit Grund führen")
+
     # Prüfpunkte
     vorschlaege = 0
     for b in d["bereiche"]:
@@ -261,6 +288,15 @@ def pruefen(a):
                     r.f(wo, f"punkte {pk}: nur 0 bis 2 in halben Schritten")
                 elif stufe_aus_punkten(pk) != st:
                     r.f(wo, f"Stufe „{st}“ passt nicht zu {pk} Punkten (wäre „{stufe_aus_punkten(pk)}“). „ergaenzen“ setzt sie")
+            if p.get("blocker"):
+                if st != "dringend":
+                    r.f(wo, "blocker nur bei dringend: die Aufgabe scheitert. Erschwert = ohne blocker werten")
+                if not (p.get("aufgabe") and p.get("betroffen")):
+                    r.f(wo, "Blocker braucht „aufgabe“ (welche Kundenaufgabe scheitert) und „betroffen“ (welche Seiten oder Angebote, wie viele)")
+            if p.get("plaetze") is not None and pk is not None and rangpunkte(p["plaetze"]) != pk:
+                r.f(wo, f"punkte {pk} passen nicht zu den Plätzen {p['plaetze']} (Rangregel ergibt {rangpunkte(p['plaetze'])})")
+            if p.get("name") == "System aktuell" and st == "entfaellt":
+                r.f(wo, "Unbekannter Systemstand ist nicht_pruefbar, nicht entfaellt")
             if st in ("entfaellt", "nicht_pruefbar"):
                 if not p.get("ergebnis"):
                     r.w(wo, f"{st}: kurz begründen, warum")
@@ -321,8 +357,6 @@ def pruefen(a):
     top = [t for t in d["aufgaben"] if t.get("top")]
     if len(top) != 3:
         r.f("aufgaben", f"{len(top)} statt genau 3 wichtigsten Aufgaben")
-    if len({t.get("bereich") for t in top}) < len(top):
-        r.w("aufgaben", "zwei wichtigste Aufgaben aus demselben Bereich, höchstens eine pro Bereich")
     for t in d["aufgaben"]:
         if not t.get("titel"):
             r.f("aufgaben", "Aufgabe ohne Titel")
@@ -356,12 +390,18 @@ def pruefen(a):
 
     # Protokoll
     nrn = set()
+    ordner = os.path.dirname(os.path.abspath(a.datei))
+    basis = [ordner, os.path.dirname(ordner)]
     for z in d["protokoll"]:
         nrn.add(z.get("id"))
         if not z.get("ergebnis") or not z.get("zeit"):
             r.f("protokoll", f"{z.get('id')}: Ergebnis oder Zeitpunkt fehlt. Ungenutzte Zeilen löschen")
         if not z.get("datei"):
             r.w("protokoll", f"{z.get('id')}: keine Rohdaten-Datei (Spalte datei)")
+        else:
+            for f in [x.strip() for x in re.split(r",\s*", z["datei"]) if x.strip()]:
+                if not any(os.path.exists(os.path.join(o, f)) for o in basis):
+                    (r.w if d.get("meta", {}).get("beispiel") else r.f)("protokoll", f"{z.get('id')}: Rohdatei „{f}“ nicht gefunden (gesucht neben dem Datenblatt und eine Ebene darüber)")
         if z.get("art") == "Google-Suche" and not re.search(r"\bund\b|/|,|bis", z.get("zeit", "")):
             r.w("protokoll", f"{z.get('id')}: nur ein Abfragetag. Platzierungen an zwei Tagen abfragen, bei Abweichung beide nennen und den schlechteren werten")
 

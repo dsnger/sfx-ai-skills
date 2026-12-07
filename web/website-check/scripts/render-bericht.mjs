@@ -16,7 +16,11 @@
 // Prüfpunkt gut = 2, ausbaufähig = 1, dringend = 0 Punkte. „entfaellt“ und „nicht_pruefbar“ zählen nicht.
 // Hygienepunkt (h: true) zählt nur, wenn er nicht gut ist; erfüllt steht er ohne Punkte im Bericht.
 // Bereichswert = erreichte / mögliche Punkte * 100. Stufe: ab 75 gut, ab 45 ausbaufähig, darunter dringend.
-// Ein K.-o.-Prüfpunkt (ko: true) begrenzt den Bereich auf höchstens 44 (= dringend).
+// Monotonie: Ein offener Hygienepunkt senkt den Wert oder lässt ihn gleich, er hebt ihn nie (Minimum aus mit und ohne).
+// Ein dringender Prüfpunkt begrenzt den Bereich auf höchstens 74: kein „gut“ mit dringendem Befund.
+// Ein K.-o.-Prüfpunkt (ko: true) oder ein bestätigter Blocker (blocker: true, Aufgabe scheitert auf einem Hauptweg),
+// der dringend ist, begrenzt den Bereich auf höchstens 44 (= dringend).
+// Vorläufig: Ein Kernpunkt (kern: true) ist nicht prüfbar, oder weniger als 2 Prüfpunkte zählen.
 // Website-Wert = gewichteter Mittelwert der Website-Bereiche (WEBSITE), Umfeld-Wert ebenso für die übrigen.
 // Gesamtwert = je zur Hälfte Website und Umfeld; ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
@@ -86,12 +90,19 @@ export const pw = (p) => (typeof p.punkte === 'number' ? p.punkte : PUNKTE[p.stu
 export const stufeAusPunkten = (x) => (x >= 2 ? 'gut' : x >= 1 ? 'ausbaufaehig' : 'dringend')
 export const zahl = (x) => String(x).replace('.', ',')
 const zaehlt = (p) => p.stufe in PUNKTE && !(p.h && p.stufe === 'gut')
+const anteil = (ps) => (ps.length ? (100 * ps.reduce((s, p) => s + pw(p), 0)) / (2 * ps.length) : null)
 export function bewerteBereich(b) {
   const gezaehlt = b.pruefpunkte.filter(zaehlt)
-  if (!gezaehlt.length) return { wert: null, stufe: 'nicht_pruefbar' }
-  let wert = Math.round((100 * gezaehlt.reduce((s, p) => s + pw(p), 0)) / (2 * gezaehlt.length))
-  if (b.pruefpunkte.some((p) => p.ko && p.stufe === 'dringend')) wert = Math.min(wert, 44)
-  return { wert, stufe: stufeAus(wert) }
+  const vorlaeufig = [
+    ...b.pruefpunkte.filter((p) => p.kern && p.stufe === 'nicht_pruefbar').map((p) => `${p.name} nicht geprüft`),
+    ...(gezaehlt.length > 0 && gezaehlt.length < 2 ? [`nur ${gezaehlt.length} Prüfpunkt bewertet`] : []),
+  ]
+  if (!gezaehlt.length) return { wert: null, stufe: 'nicht_pruefbar', vorlaeufig }
+  const ohneH = anteil(gezaehlt.filter((p) => !p.h)), mitH = anteil(gezaehlt)
+  let wert = Math.round(ohneH == null ? mitH : Math.min(ohneH, mitH))
+  if (gezaehlt.some((p) => p.stufe === 'dringend')) wert = Math.min(wert, 74)
+  if (gezaehlt.some((p) => (p.ko || p.blocker) && p.stufe === 'dringend')) wert = Math.min(wert, 44)
+  return { wert, stufe: stufeAus(wert), vorlaeufig }
 }
 for (const b of d.bereiche) for (const p of b.pruefpunkte) if (typeof p.punkte === 'number') p.stufe = stufeAusPunkten(p.punkte)
 for (const b of d.bereiche) Object.assign(b, bewerteBereich(b))
@@ -223,6 +234,10 @@ const kaestchen = () => { const id = 'QQCB' + String(++cbZaehler).padStart(2, '0
 const datumFeld = (n) => `<span class="datum"><b class="marker">QQDT${String(n).padStart(2, '0')}QQ</b></span>`
 
 /* ---------- 1 Übersicht ---------- */
+// Blocker und Prüflücken gehören auf Seite 1, damit niemand ein vorläufiges Urteil für ein fertiges hält.
+const blockerListe = d.bereiche.flatMap((b) => b.pruefpunkte.filter((p) => p.blocker && p.stufe === 'dringend').map((p) => ({ b, p })))
+const offenListe = d.bereiche.flatMap((b) => b.pruefpunkte.filter((p) => p.kern && p.stufe === 'nicht_pruefbar').map((p) => ({ b, p })))
+const hinweiseUebersicht = () => (blockerListe.length || offenListe.length) ? `<p class="hinweise-uebersicht">${[...blockerListe.map(({ b, p }) => `<span><b>Unterbrochen:</b> ${esc(p.aufgabe || p.name)} (${esc(b.name)})</span>`), ...offenListe.map(({ b, p }) => `<span><b>Noch offen:</b> ${esc(p.name)} nicht bis zum Ende geprüft, ${esc(b.name)} daher vorläufig</span>`)].join('')}</p>` : ''
 const s1 = seite('uebersicht', `
   <div class="titelzeile">
     <div>
@@ -244,6 +259,7 @@ const s1 = seite('uebersicht', `
       return rows.length ? `<tr class="phase"><td colspan="4"><span class="label">${label}</span></td></tr>` + rows.map((b) => `<tr><td class="name"><a href="${kapitelVon(b.id) || '#'}">${esc(b.name)}</a>${istWeb(b) ? '<span class="w-marke" title="zählt zum Website-Wert">Website</span>' : ''}</td><td class="zahl"><span class="wert">${b.wert ?? '–'}</span></td><td class="stufe">${badge(b.stufe)}</td><td class="text">${esc(b.kurz)}</td></tr>`).join('') : ''
     }).join('')}</tbody>
   </table>
+  ${hinweiseUebersicht()}
   <div class="legende">${[['gut', '75 bis 100 Punkte: passt, nur pflegen'], ['ausbaufaehig', '45 bis 74 Punkte: kostet Anfragen oder Vertrauen'], ['dringend', 'unter 45 Punkte: Kunden finden Sie nicht oder bekommen falsche Angaben']].map(([st, tx]) => `<div class="leg-eintrag">${badge(st)}<span>${tx}</span></div>`).join('')}</div>
   <div class="inhalt">
     <h3>Inhalt</h3>
@@ -283,6 +299,14 @@ const s3 = seite('staerken', `
 
 /* ---------- 4 KI ---------- */
 const kiZahl = (fn) => d.ki.fragen.reduce((s, f) => s + d.ki.dienste.filter((x) => fn(f.ergebnisse[x], f)).length, 0)
+// Offene Fragen (ohne Ihren Namen) zeigen, ob die KI Sie empfiehlt. Namensfragen zeigen, ob sie richtig über Sie spricht.
+const kiOffen = (f, i) => (f.art ? f.art === 'offen' : i < 2)
+const kiSumme = () => {
+  const off = d.ki.fragen.filter(kiOffen), nam = d.ki.fragen.filter((f, i) => !kiOffen(f, i))
+  const z = (fs, ok) => [fs.reduce((s, f) => s + d.ki.dienste.filter((x) => ok.includes(f.ergebnisse[x])).length, 0), fs.length * d.ki.dienste.length]
+  const [og, on] = z(off, ['genannt', 'richtig']), [nr, nn] = z(nam, ['richtig'])
+  return (on || nn) ? `${on ? `<b>Offene Fragen: ${og} von ${on} Antworten nennen Sie.</b> ` : ''}${nn ? `<b>Fragen mit Ihrem Namen: ${nr} von ${nn} richtig.</b> ` : ''}` : ''
+}
 const kiAntworten = () => `
   <h3>Die Antworten im Einzelnen</h3>
   <table class="ki">
@@ -290,7 +314,7 @@ const kiAntworten = () => `
     <tbody>${d.ki.fragen.map((f) => `<tr><td><span class="nr">${esc(f.nr)}</span>${esc(f.frage)}</td>${d.ki.dienste.map((s) => { return `<td>${statusWort(KI[f.ergebnisse[s]] || ['–', 'grau'])}</td>` }).join('')}</tr>`).join('')}</tbody>
   </table>
   ${d.ki.zitate.slice(0, 2).map((z) => `<figure class="zitat box"><blockquote>${esc(z.text)}</blockquote><figcaption><b>${esc(z.dienst)}</b> auf Frage ${esc(z.frage)}. ${esc(z.kommentar)}</figcaption></figure>`).join('')}
-  <p class="klein">${d.ki.mitbewerber?.length ? `Statt Ihnen genannt: ${d.ki.mitbewerber.map(esc).join(', ')}. ` : ''}Automatisch abgefragt am ${esc(d.ki.datum)} über OpenSEO, jede Frage ${d.ki.laeufe || 1}-mal je Dienst, als neuer Nutzer ohne Verlauf in Deutschland. Es zählt nur, was in allen Läufen gleich war, sonst steht dort „schwankt“. ${d.ki.hinweis ? esc(d.ki.hinweis)+' ' : ''}Protokoll in Kapitel ${K['protokoll'].nr}.</p>`
+  <p class="klein">${kiSumme()}${d.ki.mitbewerber?.length ? `Statt Ihnen genannt: ${d.ki.mitbewerber.map(esc).join(', ')}. ` : ''}Abgefragt am ${esc(d.ki.datum)} über OpenSEO, jede Frage ${d.ki.laeufe || 1}-mal je Dienst, ohne Verlauf, aus Deutschland. Wich ein Lauf ab, steht dort „schwankt“. ${d.ki.hinweis ? esc(d.ki.hinweis)+' ' : ''}Protokoll in Kapitel ${K['protokoll'].nr}.</p>`
 const eintragListe = () => `
   <h3>Ihre Einträge im Überblick</h3>
   <table class="daten eintraege-liste"><thead><tr><th>Verzeichnis</th><th>Stand</th><th>Hinweis</th></tr></thead>
@@ -298,7 +322,7 @@ const eintragListe = () => `
 
 /* ---------- 5-8 Bereiche ---------- */
 const punktWert = (p) => p.stufe === 'entfaellt' ? 'entfällt' : p.h && p.stufe === 'gut' ? 'erfüllt' : p.stufe in PUNKTE ? zahl(pw(p)) + '/2' : '–'
-const punktZeile = (p) => `<tr${p.stufe === 'entfaellt' ? ' class="entfaellt"' : ''}><td class="eng"><i class="punkt ${p.stufe}"></i></td><td>${esc(p.name)}${p.fach ? `<span class="fach${(p.name.length + p.fach.length) <= 36 ? ' inline' : ''}">${esc(p.fach)}</span>` : ''}${p.ko && p.stufe === 'dringend' ? '<span class="ko">K.-o.</span>' : ''}</td><td>${esc(p.ergebnis)}</td><td>${punktWert(p)}</td></tr>`
+const punktZeile = (p) => `<tr${p.stufe === 'entfaellt' ? ' class="entfaellt"' : ''}><td class="eng"><i class="punkt ${p.stufe}"></i></td><td>${esc(p.name)}${p.fach ? `<span class="fach${(p.name.length + p.fach.length) <= 36 ? ' inline' : ''}">${esc(p.fach)}</span>` : ''}${p.ko && p.stufe === 'dringend' ? '<span class="ko">K.-o.</span>' : ''}${p.blocker && p.stufe === 'dringend' ? '<span class="ko">Blockiert</span>' : ''}</td><td>${esc(p.ergebnis)}</td><td>${punktWert(p)}</td></tr>`
 const punkteTabelle = (b) => {
   const themen = themenVon(b)
   const kopf = '<thead><tr><th class="eng"></th><th>Prüfkriterium</th><th>Ergebnis</th><th class="rechts">Punkte</th></tr></thead>'
@@ -309,7 +333,7 @@ const punkteTabelle = (b) => {
 const anhangVon = () => 'anhang'
 const bereichKarte = (b) => `
   <article class="bereich" id="b-${b.id}">
-    <div class="bereich-kopf"><h3>${byId[b.id] && KAPITEL.find((k) => k.bs && k.bs.length > 1 && k.bs.includes(b)) ? esc(b.name) : 'Bewertung'}</h3><div class="bewertung"><span class="wert">${b.wert ?? '–'}<span class="klein"> von 100</span></span>${badge(b.stufe)}</div></div>
+    <div class="bereich-kopf"><h3>${byId[b.id] && KAPITEL.find((k) => k.bs && k.bs.length > 1 && k.bs.includes(b)) ? esc(b.name) : 'Bewertung'}</h3><div class="bewertung"><span class="wert">${b.wert ?? '–'}<span class="klein"> von 100</span></span>${badge(b.stufe)}${b.vorlaeufig?.length ? '<span class="vorlaeufig">vorläufig</span>' : ''}</div></div>
     <p class="kern">${esc(b.kurz)}</p>
     <section class="fazit">
       <div class="fazit-bedeutung"><span class="label">Was das für Sie bedeutet</span><p>${esc(b.bedeutung)}</p></div>
@@ -330,7 +354,7 @@ const sMethode = seite('methode', `
   <h3>So entsteht Ihr Wert</h3>
   <table>
     <tr><td><b>Jeder Prüfpunkt</b></td><td>2 / 1 / 0 Punkte</td><td>${badge('gut')} ${badge('ausbaufaehig')} ${badge('dringend')}. Was nicht zu Ihrer Website passt oder von außen nicht prüfbar war, zählt nicht mit. Selbstverständliches wie HTTPS oder ein Impressum zählt nur, wenn es fehlt.</td></tr>
-    <tr><td><b>Jeder Bereich</b></td><td>0 bis 100</td><td>Anteil der erreichten Punkte. Ab 75 gut, ab 45 ausbaufähig, darunter dringend. Ein K.-o.-Punkt, etwa eine falsche Telefonnummer, macht den Bereich dringend.</td></tr>
+    <tr><td><b>Jeder Bereich</b></td><td>0 bis 100</td><td>Anteil der Punkte. Ab 75 gut, ab 45 ausbaufähig, sonst dringend. Mit dringendem Prüfpunkt höchstens 74. K.-o.-Punkt oder unterbrochener Weg zum Abschluss: dringend.</td></tr>
     <tr><td><b>Website-Wert</b></td><td>0 bis 100</td><td>Mittelwert der sechs Website-Bereiche: ${d.bereiche.filter(istWeb).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}.</td></tr>
     <tr><td><b>Gesamtwert</b></td><td>0 bis 100</td><td>Zur Hälfte Ihre Website, zur Hälfte Ihr Auftritt im Netz: ${d.bereiche.filter((b) => !istWeb(b)).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}. Ist ein Bereich dringend, liegt der Gesamtwert bei höchstens 74.</td></tr>
   </table>

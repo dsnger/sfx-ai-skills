@@ -1,5 +1,5 @@
 {
- "_anleitung": "Nicht von Hand kopieren: python3 scripts/datenblatt.py neu … legt das Datenblatt aus dieser Vorlage, dem Branchenprofil und dem Absender an. stufe: gut | ausbaufaehig | dringend | nicht_pruefbar | entfaellt. punkte (0 bis 2 in halben Schritten) überschreibt die Stufe. Jedes ergebnis beginnt mit einem Einordnungswort („Zu lang: …“). Regeln: references/belegregeln.md.",
+ "_anleitung": "Nicht von Hand kopieren: python3 scripts/datenblatt.py neu … legt das Datenblatt aus dieser Vorlage, dem Branchenprofil und dem Absender an. stufe: gut | ausbaufaehig | dringend | nicht_pruefbar | entfaellt. punkte (0 bis 2 in halben Schritten) überschreibt die Stufe. Jedes ergebnis beginnt mit einem Einordnungswort („Zu lang: …“). plaetze: Platz je Suche am schlechteren Messtag (null = nicht unter den ersten 20), ergaenzen rechnet die Punkte. kern: true = Kernstrecke, nicht_pruefbar macht den Bereich vorläufig. blocker: true nur bei dringend, wenn eine Kundenaufgabe auf einem Hauptweg nachweislich scheitert, mit aufgabe und betroffen; der Bereich steht dann höchstens auf 44. Denselben Defekt nicht zweimal abziehen. Regeln: references/belegregeln.md.",
  "absender_profil": "",
  "branchenprofil": "",
  "meta": {
@@ -126,6 +126,7 @@
     },
     {
      "name": "Sichtbarkeit bei {suchen}",
+     "plaetze": [],
      "stufe": "",
      "ergebnis": "",
      "beleg": ""
@@ -517,7 +518,8 @@
      "stufe": "",
      "ergebnis": "",
      "beleg": "",
-     "ko": true
+     "ko": true,
+     "kern": true
     },
     {
      "name": "Haupt-Button auf der {seite}",

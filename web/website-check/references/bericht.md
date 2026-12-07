@@ -69,8 +69,8 @@ Nichts vorgeben, was der Kunde entscheidet: Wer eine Aufgabe umsetzt, kreuzt er 
 ## Die drei wichtigsten Aufgaben
 
 1. Kandidaten: alle dringenden, dann ausbaufähigen Prüfpunkte.
-2. Nach Wirkung auf Anfragen vor Aufwand: falsche Kontaktdaten und fehlende Auffindbarkeit zuerst, dann fehlende Preise/Termine, dann Vertrauen, dann Pflege.
-3. Höchstens eine Aufgabe pro Bereich.
+2. Nach Wirkung auf die Zielaktion vor Aufwand: unterbrochene Wege zur Buchung oder Anfrage (Blocker) und falsche Kontaktdaten zuerst, dann fehlende Auffindbarkeit, dann schwer auffindbare Preise, Termine oder Voraussetzungen, dann Vertrauen, dann Pflege. Formale Mängel (etwa Gliederung) nur, wenn sie eine dieser Aufgaben erschweren.
+3. Mehrere Aufgaben aus demselben Bereich sind erlaubt, wenn sie die größte Wirkung haben.
 4. Als Handlung, die der Kunde versteht: „Telefonnummer bei Das Örtliche auf 0251 … ändern“, nicht „NAP-Konsistenz herstellen“.
 5. `wer`: `selbst` oder `hilfe`. Die `hilfe`-Aufgaben erscheinen auf der Angebotsseite.
 

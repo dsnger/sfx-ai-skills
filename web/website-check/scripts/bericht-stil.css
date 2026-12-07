@@ -47,7 +47,7 @@ h4 { font-size: 9.6pt; line-height: 1.25; margin: 3.5mm 0 1.2mm; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; margin-bottom: 7mm; border-bottom: 1px solid var(--border); }
 .kopf .logo { height: 6mm; width: auto; display: block; }
 .kopf-meta { font-size: 7.6pt; color: var(--text-muted); text-align: right; }
-.fuss { margin-top: 6mm; padding-top: 2mm; border-top: 1px solid var(--border); font-size: 7pt; color: var(--text-muted); display: flex; justify-content: space-between; }
+.fuss { margin-top: 3mm; padding-top: 2mm; border-top: 1px solid var(--border); font-size: 7pt; color: var(--text-muted); display: flex; justify-content: space-between; }
 .zum-inhalt { color: var(--secondary); font-weight: 600; }
 
 /* Kapitelkopf */
@@ -158,7 +158,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .ki td:first-child { width: 40%; }
 .ki td .nr { font-weight: 700; color: var(--secondary); margin-right: 1.2mm; }
 .ki td .status { font-size: 7.8pt; }
-.zitat { margin: 0 0 2mm; padding: 2.6mm 4mm; }
+.zitat { margin: 0 0 1.6mm; padding: 2.2mm 4mm; }
 .zitat blockquote { margin: 0 0 1mm; font-style: italic; }
 .zitat figcaption { font-size: 8pt; color: var(--text-muted); }
 
@@ -168,7 +168,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .beleg-block h4 { break-after: avoid; } .beleg-block li { break-inside: avoid; }
 .beleg-block h4 { margin: 0 0 1mm; font-size: 8.4pt; padding-bottom: .8mm; border-bottom: 1px solid var(--border); }
 .beleg-block ul { list-style: none; margin: 0; padding: 0; }
-.beleg-block li { display: flex; gap: 1.6mm; padding: .35mm 0; }
+.beleg-block li { display: flex; gap: 1.6mm; padding: .28mm 0; }
 .beleg-block li .punkt { width: 1.6mm; height: 1.6mm; flex: none; margin-top: calc((1lh - 1.6mm) / 2); }
 .beleg-block li span { color: var(--text-muted); }
 #k-anhang table th, #k-anhang table td { padding: .7mm 1.2mm; font-size: 6.8pt; line-height: 1.25; }
@@ -208,7 +208,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .eindruck p { margin: 0 0 1.5mm; }
 
 /* Übersicht mit 12 Bereichen: kompaktere Zeilen */
-.uebersicht td { padding-top: .7mm; padding-bottom: .7mm; }
+.uebersicht td { padding-top: .5mm; padding-bottom: .5mm; }
 .uebersicht tr.phase td { padding-top: 1.6mm; }
 .inhalt a { padding: .75mm 0; }
 .eintraege-liste td { padding-top: .8mm; padding-bottom: .8mm; }
@@ -218,3 +218,8 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 .quellen { margin: 0; padding-left: 4.5mm; font-size: 7.4pt; color: var(--text-muted); line-height: 1.35; }
 .quellen li { margin-bottom: .6mm; }
 .inhalt h3 { margin-top: 3.5mm; }
+
+/* Vorläufige Urteile, Blocker, KI-Summe */
+.vorlaeufig { font-size: 7.5pt; color: var(--text-muted, #666); margin-left: 1.5mm; }
+.hinweise-uebersicht { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 8pt; margin: 1mm 0 0; }
+.ki-summe { display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 9pt; margin: 0 0 2mm; }
