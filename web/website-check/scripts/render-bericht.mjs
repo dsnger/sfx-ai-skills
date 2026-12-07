@@ -273,7 +273,7 @@ const s1 = seite('uebersicht', `
       </dl>
       <p class="lead">${esc(d.gesamtbild)}</p>
     </div>
-    <div class="gesamt box"><span class="label">Ihr Gesamtwert</span><span class="zahl">${gesamt}</span><span class="von">von 100 Punkten</span>${badge(gesamtStufe)}${websiteWert != null ? `<div class="website-wert"><span class="label">Davon Ihre Website</span><span class="ww-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
+    <div class="gesamt box"><div class="wert-zeile"><span class="zahl">${gesamt}<small>/100</small></span><span class="wert-name"><span class="label">Ihr Gesamtwert</span>${badge(gesamtStufe)}</span></div>${websiteWert != null ? `<div class="wert-zeile klein"><span class="zahl">${websiteWert}<small>/100</small></span><span class="wert-name"><span class="label">Davon Ihre Website</span>${badge(stufeAus(websiteWert))}</span></div>` : ''}${gedeckelt ? '<p class="deckel">Gesamtwert bei „Dringend“ höchstens 74.</p>' : ''}</div>
   </div>
   <table class="uebersicht">
     <thead><tr><th>Bereich</th><th class="rechts">Wert</th><th>Stufe</th><th>Kurz gesagt</th></tr></thead>
