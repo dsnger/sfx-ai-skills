@@ -251,3 +251,7 @@ td.rechts, th.rechts { text-align: right; white-space: nowrap; }
 
 /* Wertkasten: eine Zahl, eine Stufe */
 .gesamt { text-align: center; padding: 5mm 4mm; }
+
+/* Fundstellen: klickbare Links unter einem Prüfergebnis */
+.fundstellen { display: block; margin-top: .6mm; font-size: 7.2pt; line-height: 1.35; color: var(--text-muted); }
+.fundstellen a { color: var(--secondary); text-decoration: none; white-space: nowrap; }

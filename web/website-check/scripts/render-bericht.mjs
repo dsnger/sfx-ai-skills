@@ -341,7 +341,10 @@ const eintragListe = () => `
 
 /* ---------- 5-8 Bereiche ---------- */
 const punktWert = (p) => p.stufe === 'entfaellt' ? 'entfällt' : p.h && p.stufe === 'gut' ? 'erfüllt' : p.stufe in PUNKTE ? zahl(pw(p)) + '/2' : '–'
-const punktZeile = (p) => `<tr${p.stufe === 'entfaellt' ? ' class="entfaellt"' : ''}><td class="eng"><i class="punkt ${p.stufe}"></i></td><td>${esc(p.name)}${p.fach ? `<span class="fach${(p.name.length + p.fach.length) <= 36 ? ' inline' : ''}">${esc(p.fach)}</span>` : ''}${p.ko && p.stufe === 'dringend' ? '<span class="ko">K.-o.</span>' : ''}${p.blocker && p.stufe === 'dringend' ? '<span class="ko">Blockiert</span>' : ''}</td><td>${esc(p.ergebnis)}</td><td>${punktWert(p)}</td></tr>`
+// Fundstellen: betroffene Seiten oder Link-Ziele direkt klickbar unter dem Ergebnis (Feld links: [{url, text?}]).
+const kurzUrl = (u) => { try { const x = new URL(u); return (x.pathname === '/' ? x.hostname.replace(/^www\./, '') : x.pathname + x.search) } catch { return u } }
+const fundstellen = (p) => (p.links?.length ? `<span class="fundstellen">${p.links.filter((l) => /^https?:\/\//.test(l.url || '')).map((l) => `<a href="${esc(l.url)}">${esc(l.text ? `${l.text} (${kurzUrl(l.url)})` : kurzUrl(l.url))}</a>`).join(' · ')}</span>` : '')
+const punktZeile = (p) => `<tr${p.stufe === 'entfaellt' ? ' class="entfaellt"' : ''}><td class="eng"><i class="punkt ${p.stufe}"></i></td><td>${esc(p.name)}${p.fach ? `<span class="fach${(p.name.length + p.fach.length) <= 36 ? ' inline' : ''}">${esc(p.fach)}</span>` : ''}${p.ko && p.stufe === 'dringend' ? '<span class="ko">K.-o.</span>' : ''}${p.blocker && p.stufe === 'dringend' ? '<span class="ko">Blockiert</span>' : ''}</td><td>${esc(p.ergebnis)}${fundstellen(p)}</td><td>${punktWert(p)}</td></tr>`
 const punkteTabelle = (b) => {
   const themen = themenVon(b)
   const kopf = '<thead><tr><th class="eng"></th><th>Prüfkriterium</th><th>Ergebnis</th><th class="rechts">Punkte</th></tr></thead>'

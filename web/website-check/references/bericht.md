@@ -35,6 +35,10 @@ Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten s
 - Hat der Absender ein Angebot, endet die Übersicht mit einem Angebotskasten (`angebot.kurz`): beide Wege mit „ab“-Preis (`wege[].preis_ab`, leer = `ohne_preis`) und ein Knopf, der eine vorbereitete E-Mail öffnet (an `absender.email_angebot`, sonst `absender.email`). Ziel: Preis anfragen ohne Termin. Ein Telefon-Hinweis ist Zusatz, kein Muss.
 - Seite 1 hat drei klar getrennte Segmente: Kopf mit Werten, Tabelle mit Fußnoten (Skala, Marke „Website“, „vorläufig“, „Unterbrochen“), Angebotskasten. Kein Inhaltsverzeichnis auf Seite 1: Die Bereichsnamen in der Tabelle springen zum Kapitel, das PDF hat Lesezeichen. Vorläufige Bereiche tragen die Marke „vorläufig“ direkt in ihrer Zeile.
 
+## Fundstellen
+
+Betrifft ein Befund eine konkrete Stelle (kaputter Button, Fehlerseite, Seite ohne Überschrift), stehen die Links im Feld `links` des Prüfpunkts (`[{"url": …, "text": "Preisseite"}]`). Der Bericht zeigt sie klein und klickbar unter dem Ergebnis, ohne `https://www.`. Zuerst die Seite, auf der der Fehler sitzt, dann die Ziele. Bei Blockern Pflicht (Validator warnt).
+
 ## Absender als Schalter
 
 Ein Datenblatt, mehrere Absender. `absender_profil` im Datenblatt wählt `absender/<id>.json`, gesucht zuerst im Daten-Ordner des Absenders (`--daten <ordner>` oder `WEBSITE_CHECK_DATEN`), dann im Skill. Der Skill enthält keine Marke:

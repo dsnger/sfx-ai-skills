@@ -301,6 +301,11 @@ def pruefen(a):
                     r.f(wo, "blocker nur bei dringend: die Aufgabe scheitert. Erschwert = ohne blocker werten")
                 if not (p.get("aufgabe") and p.get("betroffen")):
                     r.f(wo, "Blocker braucht „aufgabe“ (welche Kundenaufgabe scheitert) und „betroffen“ (welche Seiten oder Angebote, wie viele)")
+            for l in p.get("links") or []:
+                if not isinstance(l, dict) or not str(l.get("url", "")).startswith(("http://", "https://")):
+                    r.f(wo, f"links: jeder Eintrag braucht eine vollständige url (http/https), gefunden {l!r}")
+            if p.get("blocker") and not p.get("links"):
+                r.w(wo, "Blocker ohne links: die betroffene Seite und die Link-Ziele klickbar angeben (Feld links)")
             if p.get("plaetze") is not None and pk is not None and rangpunkte(p["plaetze"]) != pk:
                 r.f(wo, f"punkte {pk} passen nicht zu den Plätzen {p['plaetze']} (Rangregel ergibt {rangpunkte(p['plaetze'])})")
             if p.get("name") == "System aktuell" and st == "entfaellt":
