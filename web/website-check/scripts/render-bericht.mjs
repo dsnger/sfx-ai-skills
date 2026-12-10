@@ -440,11 +440,23 @@ function vergleichHtml() {
   ${wege.filter(([k]) => mo[k]).map(([k, t, e]) => `<tr><td><b>${esc(v[k]?.titel || t)}</b><br><span class="klein">${esc(v[k]?.text || e)}</span></td><td>${esc(mo[k])}</td></tr>`).join('')}
   </tbody></table>${mo.fazit ? `<p><b>${esc(v.fazit_label || 'Unsere Einschätzung:')}</b> ${esc(mo.fazit)}</p>` : ''}`
 }
+// Einschätzung für diese Website (Pflicht bei Angebotsseite): Reparieren, Umziehen oder Neu bauen, mit einem belegten Satz.
+// Die Regel „Neue Website“ gibt die Richtung vor. Wer abweicht, begründet es in einschaetzung.grund_abweichung.
+const EINSCHAETZUNG_TITEL = { reparieren: 'Reparieren und optimieren lohnt sich', umziehen: 'Ein Umzug auf eine neue Gestaltung ist naheliegender', neu: 'Eine neue Website ist naheliegender' }
+const ei = d.einschaetzung
+if (angebot && d.angebot_zeigen !== false && ei?.weg) {
+  const passt = neueWebsite ? ei.weg !== 'reparieren' : ei.weg === 'reparieren'
+  if (!passt && !String(ei.grund_abweichung || '').trim()) {
+    console.error(`ACHTUNG: Einschätzung „${ei.weg}“ widerspricht der Regel „Neue Website“ (${neueWebsite ? 'greift' : 'greift nicht'}). Weg anpassen oder einschaetzung.grund_abweichung begründen.`)
+    if (args.includes('--versand')) process.exitCode = 1
+  }
+}
+const einschaetzungBox = () => !ei?.weg ? '' : `<div class="box einschaetzung"><span class="label">${esc(angebot.einschaetzung_label || 'Unsere Einschätzung für Ihre Website')}</span><p class="box-titel">${esc(angebot.einschaetzung_titel?.[ei.weg] || EINSCHAETZUNG_TITEL[ei.weg])}</p><p>${esc(ei.text)}</p></div>`
 const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', `
   <h2 class="angebot-titel">${esc(angebot.titel)}</h2>
   <p class="angebot-lead">${esc(angebot.einleitung)}</p>${(angebot.absaetze || []).map((t) => `<p class="angebot-text">${esc(t)}</p>`).join('')}
   ${angebot.absender_zeile ? `<p class="angebot-absender">${esc(angebot.absender_zeile)}</p>` : ''}
-  
+  ${einschaetzungBox()}
   <div class="cta"><div><p class="cta-titel">${esc(angebot.cta_titel)}</p><p>${esc(angebot.cta_text)}</p></div>${kontaktBlock()}</div>
   ${angebot.kleingedrucktes ? `<p class="angebot-schluss">${esc(angebot.kleingedrucktes)}</p>` : ''}
   ${angebot.weiterempfehlung ? `<p class="angebot-empfehlung">${esc(angebot.weiterempfehlung)}</p>` : ''}

@@ -297,6 +297,8 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 /* Kontakt im dunklen Kasten: Name, Telefon, E-Mail sichtbar */
 .cta-rechts.kontakt { display: flex; flex-direction: column; gap: .6mm; font-size: 9pt; color: #fff; text-align: left; }
 .cta-rechts.kontakt a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.einschaetzung { max-width: 150mm; margin: 2mm 0 0; }
+.einschaetzung p:last-child { font-size: 9.6pt; line-height: 1.5; }
 .angebot-text { max-width: 150mm; font-size: 10pt; line-height: 1.5; margin: 0 0 4mm; }
 
 /* Kurzbericht: alle Bereiche kurz gefasst */
