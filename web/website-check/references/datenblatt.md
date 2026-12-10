@@ -28,7 +28,7 @@ Einzige Quelle für den Bericht. Angelegt mit `scripts/datenblatt.py neu`, gefü
 | `eindruck` | `{text, punkte[], forschung[{befund, studie}]}`, ohne Punkte |
 | `modernisierung` | Wenn die Empfehlung „Neue Website“ greift: `reparieren`, `umziehen`, `neu` (je ein belegter Satz, was dieser Weg für genau diese Website bedeutet) und `fazit` (Einschätzung mit Grund). Optional und nur zur internen Einschätzung: Der Bericht zeigt den Vergleich nicht |
 | `neue_website_gruende` | Optional, intern: 3 bis 5 belegte Gründe |
-| `alter` | Optional: `{seit: "JJJJ-MM", was, quelle}`, erste Archivkopie einer Datei, die die Seite heute noch lädt (etwa „Theme Enfold“). Untergrenze, im Text immer „seit mindestens“. Ab 5 Jahren greift die Regel „Neue Website“, und die Einschätzung muss das Jahr nennen (sonst blockiert `--versand`). Nicht messbar = Feld weglassen |
+| `alter` | Optional: `{seit: "JJJJ-MM", was, quelle}`, erste Archivkopie einer Datei, die die Seite heute noch lädt (etwa der Ordner des Themes). Untergrenze, im Text immer „seit mindestens“. Ab 5 Jahren greift die Regel „Neue Website“, und die Einschätzung muss das Jahr nennen (sonst blockiert `--versand`). Nicht messbar = Feld weglassen |
 | `einschaetzung` | Pflicht, sobald der Absender eine Angebotsseite hat: `{weg: reparieren|umziehen|neu, text}`. `text` ist ein belegter Satz, warum dieser Weg für genau diese Website naheliegt (Messwerte nennen). Die Angebotsseite zeigt ihn als „Unsere Einschätzung für Ihre Website“. Greift die Regel „Neue Website“, ist `weg` umziehen oder neu, sonst reparieren; wer abweicht, begründet es in `grund_abweichung`, sonst blockiert `--versand` |
 
 ## Bereiche
