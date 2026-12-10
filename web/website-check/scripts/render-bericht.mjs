@@ -224,16 +224,15 @@ const kapNr = (key) => (K[key] ? `Kapitel ${K[key].nr}` : 'im ausführlichen Ber
 const glNr = (nr) => `<span class="gl-nr">${nr}</span>`
 const kapitelVon = (id) => { if (KURZ) return byId[id] && istWeb(byId[id]) ? '#k-kurz-web' : '#k-kurz-netz'; const k = KAPITEL.find((k) => k.bs && k.bs.some((b) => b.id === id)); return k ? '#k-' + k.key : null }
 
-let seitenZaehler = 0
 const seite = (key, inhalt, { band = true } = {}) => {
-  const k = K[key]; if (!k) return ''; seitenZaehler++
+  const k = K[key]; if (!k) return ''
   // Jede Abschnittsüberschrift (h3) eines Kapitels bekommt ihre Nummer: 04.1, 04.2 …
   if (band) { let n = 0; inhalt = inhalt.replace(/<h3(?![^>]*ohne-nr)([^>]*)>/g, (_, attr) => `<h3${attr}>${glNr(`${pad(k.nr)}.${++n}`)}`) }
   return `<section class="seite" id="k-${key}">
   <header class="kopf"><a href="#k-uebersicht" class="logo-link">${logo}</a><div class="kopf-meta">Website-Check ${esc(m.name)}<br><b>Kapitel ${k.nr}</b> · ${esc(k.titel)}</div></header>
   <div class="seiten-inhalt">${band ? `<div class="kapitel"><span class="k-nr">${k.nr}.</span><h2>${esc(k.titel)}</h2></div>` : ''}
   ${inhalt}</div>
-  <footer class="fuss"><span>${[a.firma, a.web].filter(Boolean).map(esc).join(' · ')} · Stand ${esc(m.datum_bericht || m.datum_check)}</span><span>${key === 'uebersicht' ? '' : '<a class="zum-inhalt" href="#k-uebersicht">Zum Inhalt</a> · '}Seite ${seitenZaehler}</span></footer>
+  <footer class="fuss"><span>${[a.firma, a.web].filter(Boolean).map(esc).join(' · ')} · Stand ${esc(m.datum_bericht || m.datum_check)}</span><span>${key === 'uebersicht' ? '' : '<a class="zum-inhalt" href="#k-uebersicht">Zum Inhalt</a> · '}Seite ${KAPITEL.indexOf(k) + 1}</span></footer>
 </section>`
 }
 
