@@ -249,6 +249,19 @@ def pruefen(a):
             for k in ("reparieren", "umziehen", "neu", "fazit"):
                 if not str(mo.get(k) or "").strip():
                     r.f("modernisierung", f"„{k}“ fehlt: jeder Weg braucht einen belegten Satz zu dieser Website")
+    # Einschätzung auf der Angebotsseite: Pflicht, sobald der Absender ein Angebot zeigt.
+    prof_datei = finde("absender", d.get("absender_profil") or "neutral", getattr(a, "daten", None))
+    zeigt_angebot = d.get("angebot_zeigen") is not False and bool(prof_datei and (lade(prof_datei).get("angebot") or {}).get("titel"))
+    ei = d.get("einschaetzung")
+    if ei is not None and not isinstance(ei, dict):
+        r.f("einschaetzung", "muss ein Objekt mit weg und text sein")
+    elif ei:
+        if ei.get("weg") not in ("reparieren", "umziehen", "neu"):
+            r.f("einschaetzung", "„weg“ muss reparieren, umziehen oder neu sein")
+        if not str(ei.get("text") or "").strip():
+            r.f("einschaetzung", "„text“ fehlt: ein belegter Satz, warum dieser Weg für diese Website naheliegt")
+    elif zeigt_angebot:
+        r.f("einschaetzung", "fehlt: Die Angebotsseite braucht eine belegte Einschätzung (weg: reparieren, umziehen oder neu, dazu ein Satz mit Grund)")
     prof = d.get("absender_profil")
     if not prof:
         r.w("absender_profil", "nicht gesetzt, der Renderer nimmt „neutral“")
