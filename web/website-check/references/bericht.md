@@ -28,6 +28,30 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 
 Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern.
 
+## Langbericht und Kurzbericht
+
+Jeder Check wird als Lang- und als Kurzbericht ausgeliefert, beide aus demselben Datenblatt.
+
+- Langbericht: alle Kapitel mit Prüfpunkt-Tabellen, Methode („So haben wir geprüft“), Belegen und Abfrageprotokoll.
+- Kurzbericht (`--kurz`, Datei `…-kurz.pdf`): Übersicht, Aufgabenliste, „Ihre Website kurz gefasst“ und „Ihr Auftritt im Netz kurz gefasst“ (je Bereich ein gleich gebauter Kasten mit Wert, Stufe, Bedeutung und Empfehlung), dann die Angebotsseite. Mit Angebot 5 Seiten, neutral 4. Methode, Belege und Protokoll fehlen; beide Kurzfassungsseiten verweisen auf den ausführlichen Bericht.
+
+## Seite 1 und Weg zum Angebot
+
+- Seite 1 zeigt Website-Wert und Gesamtwert gleichrangig nebeneinander, jeweils mit einem Satz, was dazu zählt. Die Erklärung gehört nicht nur ins Methodenkapitel.
+- Hat der Absender ein Angebot, endet die Übersicht mit einem dunklen Kasten (`angebot.kurz`): ein Satz, dass wir auf Wunsch ein Angebot erstellen (Umsetzung der Aufgaben oder neue Website), rechts Name, Telefon und E-Mail (E-Mail öffnet eine vorbereitete Nachricht an `absender.email_angebot`, sonst `absender.email`). Keine Entscheidungswege, keine Preise, keine Knöpfe mit Sprung innerhalb des PDFs als Hauptweg.
+- Auch der Kasten unter der Aufgabenliste (`angebot.hinweis_aufgaben`) nennt den Kontakt direkt.
+- Die Angebotsseite steht vor „So haben wir geprüft“. Sie bleibt schlicht: Einleitung, ein bis zwei Absätze (`angebot.absaetze`), Kontaktkasten (`cta_titel`, `cta_text`). Keine Wege-Karten, kein Vergleich, keine Zeitangaben zum Gespräch und keine Selbstverständlichkeiten (etwa dass der Bericht dem Kunden gehört).
+- Seite 1 hat drei klar getrennte Segmente: Kopf mit Werten, Tabelle mit Fußnoten (Skala, Website-Bereiche, „vorläufig“, „Unterbrochen“), Angebotskasten. Kein Inhaltsverzeichnis auf Seite 1: Die Bereichsnamen in der Tabelle springen zum Kapitel, das PDF hat Lesezeichen.
+
+## Bereichsseiten
+
+- Oben eine freie Urteilszeile (Wert, Stufe, Kernsatz), darunter zwei getrennte Karten „Was das für Sie bedeutet“ und „Unsere Empfehlung“.
+- Danach direkt die Prüfpunkt-Tabelle, ohne eigene Überschrift. Der Verweis auf die Belege steht klein als Fußnote unter der Tabelle.
+
+## Fundstellen
+
+Betrifft ein Befund eine konkrete Stelle (kaputter Button, Fehlerseite, Seite ohne Überschrift), stehen die Links im Feld `links` des Prüfpunkts (`[{"url": …, "text": "Preisseite"}]`). Der Bericht zeigt sie klein und klickbar unter dem Ergebnis, ohne `https://www.`. Zuerst die Seite, auf der der Fehler sitzt, dann die Ziele. Bei Blockern Pflicht (Validator warnt).
+
 ## Absender als Schalter
 
 Ein Datenblatt, mehrere Absender. `absender_profil` im Datenblatt wählt `absender/<id>.json`, gesucht zuerst im Daten-Ordner des Absenders (`--daten <ordner>` oder `WEBSITE_CHECK_DATEN`), dann im Skill. Der Skill enthält keine Marke:
@@ -69,8 +93,8 @@ Nichts vorgeben, was der Kunde entscheidet: Wer eine Aufgabe umsetzt, kreuzt er 
 ## Die drei wichtigsten Aufgaben
 
 1. Kandidaten: alle dringenden, dann ausbaufähigen Prüfpunkte.
-2. Nach Wirkung auf Anfragen vor Aufwand: falsche Kontaktdaten und fehlende Auffindbarkeit zuerst, dann fehlende Preise/Termine, dann Vertrauen, dann Pflege.
-3. Höchstens eine Aufgabe pro Bereich.
+2. Nach Wirkung auf die Zielaktion vor Aufwand: unterbrochene Wege zur Buchung oder Anfrage (Blocker) und falsche Kontaktdaten zuerst, dann fehlende Auffindbarkeit, dann schwer auffindbare Preise, Termine oder Voraussetzungen, dann Vertrauen, dann Pflege. Formale Mängel (etwa Gliederung) nur, wenn sie eine dieser Aufgaben erschweren.
+3. Mehrere Aufgaben aus demselben Bereich sind erlaubt, wenn sie die größte Wirkung haben.
 4. Als Handlung, die der Kunde versteht: „Telefonnummer bei Das Örtliche auf 0251 … ändern“, nicht „NAP-Konsistenz herstellen“.
 5. `wer`: `selbst` oder `hilfe`. Die `hilfe`-Aufgaben erscheinen auf der Angebotsseite.
 
@@ -82,4 +106,4 @@ Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst
 
 - Per E-Mail an die Adresse aus der Anfrage, als PDF. Kein Versand an Dritte, kein Absender- oder Partnerbezug im Dateinamen.
 - Der Bericht gehört dem Kunden. Ein Angebot gibt es nur auf Wunsch; die Angebotsseite ist zurückhaltend und als freiwillig gekennzeichnet.
-- Gespräch (30 Minuten, auf Wunsch): Gesamtbild in zwei Minuten, drei Aufgaben, KI-Antworten gemeinsam ansehen, was der Kunde selbst macht und wo Hilfe sinnvoll ist, Angebot nur auf Nachfrage.
+- Gespräch auf Wunsch: Gesamtbild, drei Aufgaben, KI-Antworten gemeinsam ansehen, was der Kunde selbst macht und wo Hilfe sinnvoll ist, Angebot nur auf Nachfrage. Im Bericht keine Dauer und kein „kostenlos“ nennen.

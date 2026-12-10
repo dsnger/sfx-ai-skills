@@ -25,7 +25,7 @@ Enforced, not just written down:
 - `--versand` also blocks on warnings; only a `--versand` render may be sent.
 - A chapter running over its page makes the render fail ("ACHTUNG"); shorten text, don't change the layout.
 
-**Definition of done (before sending):** `render-bericht.mjs … --versand` passes; every area has a stage and evidence; ≥ 3 strengths, ≥ 2 chances, ≥ 3 before/after, exactly 3 top tasks; every ranking and AI statement has a protocol number with raw data; every urgent finding re-queried the day before sending; counter-check sentence by sentence done and logged in `gegenpruefung-<datum>.md`; PDF opened and looked at (14 pages neutral, 15 with offer page).
+**Definition of done (before sending):** `render-bericht.mjs … --versand` passes; every area has a stage and evidence; ≥ 3 strengths, ≥ 2 chances, ≥ 3 before/after, exactly 3 top tasks; every ranking and AI statement has a protocol number with raw data; every urgent finding re-queried the day before sending; counter-check sentence by sentence done and logged in `gegenpruefung-<datum>.md`; long and short report rendered (`--kurz`) and both PDFs opened and looked at (long: 14 pages neutral, 15 with offer page; short: 4 neutral, 5 with offer page).
 
 Read before working: `references/kriterienkatalog.md` (what is scored and how), `references/belegregeln.md` (evidence and measurement rules), `references/ablauf.md` (steps, commands, OpenSEO calls, cost). When filling the data sheet: `references/datenblatt.md`. For the report: `references/bericht.md`.
 
@@ -74,6 +74,7 @@ python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
 python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json      # errors block rendering
 node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>]  # HTML + PDF, scores, page check (refuses on errors)
 node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand   # final: warnings block too
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand --kurz  # always also the short report (no method, evidence or protocol)
 ```
 
 `pruefen` enforces the evidence rules (missing judging word or evidence, stage not matching points, flaws under green, values without thresholds, single-day rankings, AI cells without results, quotes without answer ID, consent without German IP, Lighthouse without "simulated", AAA criteria, quantities without base, blanket price advice, demo wording). The renderer prints total score, website score, cap, "new website" recommendation and per-area values; `formular.py` makes boxes clickable and warns when a chapter overflows a page — then shorten text.

@@ -42,12 +42,17 @@ Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereic
 ## Wertung
 
 - **Prüfpunkt:** gut 2, ausbaufähig 1, dringend 0. Halbe Punkte für anteilige Befunde (`punkte`: 0 bis 2 in 0,5er-Schritten); die Stufe folgt den Punkten (2 gut, 1 bis 1,5 ausbaufähig, 0 bis 0,5 dringend).
-- **Hygienepunkt (H):** erfüllt zählt er nicht mit, fehlt er, zählt er mit 0 oder 1.
+- **Hygienepunkt (H):** erfüllt zählt er nicht mit, fehlt er, zählt er mit 0 oder 1. Der Bereich nimmt den kleineren Wert aus „mit“ und „ohne“ offene Hygienepunkte: Ein neu gefundener Mangel senkt den Wert oder lässt ihn gleich, er hebt ihn nie.
 - **Bereich (0 bis 100):** Anteil der erreichten an den möglichen Punkten. Ab 75 gut, ab 45 ausbaufähig, darunter dringend. `entfaellt` und `nicht_pruefbar` zählen nicht.
+- **Kein „gut“ mit dringendem Befund:** Enthält ein Bereich einen dringenden Prüfpunkt, steht er auf höchstens 74. So passt die Legende („passt, nur pflegen“) zur Aufgabenliste.
 - **K.-o.-Punkt (⛔, `"ko": true`):** ist er dringend, steht der Bereich auf höchstens 44.
+- **Blocker (`"blocker": true`):** Eine Kundenaufgabe scheitert nachweislich auf einem Hauptweg, etwa „Kurs buchen“ führt auf eine Fehlerseite. Nur bei dringend, mit `aufgabe` (welche Aufgabe scheitert) und `betroffen` (welche Seiten oder Angebote, wie viele). Der Bereich steht dann auf höchstens 44, der Befund erscheint auf Seite 1 als „Unterbrochen“. Erschwert statt gescheitert = normaler Prüfpunkt ohne Blocker. Den Befund dort werten, wo die Aufgabe scheitert (Weg zum Abschluss), und denselben Defekt nicht zusätzlich unter Technik abziehen.
+- **Abdeckung:** Jeder Prüfpunkt der Vorlage steht im Datenblatt, als geprüft, `nicht_pruefbar` (von außen nicht messbar oder nicht durchgeführt) oder `entfaellt` (passt nicht zur Website). Ist ein Kernpunkt (`"kern": true`, etwa der Durchlauf auf dem Handy) nicht geprüft oder zählen weniger als 2 Prüfpunkte, steht der Bereich als „vorläufig“ im Bericht, offene Kernpunkte zusätzlich auf Seite 1. Ein unbekannter Systemstand ist `nicht_pruefbar`.
+- **Google-Platzierungen (Rangregel):** je Suche der schlechtere von zwei Messtagen. Top 5 = 2, Platz 6 bis 10 = 1, darunter 0. Der Prüfpunkt bekommt den Mittelwert, auf halbe Punkte gerundet (`"plaetze": [10, 6, 4]` ergibt 1,5). Gleiche Rangklassen ergeben immer dieselben Punkte.
+- **KI:** Offene Fragen (ohne Namen) zeigen, ob die KI den Betrieb empfiehlt. Fragen mit Namen zeigen, ob sie richtig über ihn spricht. Der Bericht weist beide Quoten getrennt aus (`"art": "offen" | "name"` je Frage).
 - **Website-Wert:** gewichteter Mittelwert der sechs W-Bereiche, steht auf Seite 1 neben dem Gesamtwert.
 - **Gesamtwert:** je zur Hälfte Website-Wert und Umfeld. Steht ein Bereich auf „dringend“, höchstens 74 (Deckel).
-- **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75. Dann beginnt die Angebotsseite mit der neuen Website und 3 bis 5 belegten Gründen (`neue_website_gruende`), sonst mit „Einzelne Punkte beheben“.
+- **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75. Die Regel dient der internen Einschätzung (Feld `modernisierung`). Der Bericht bietet beides schlicht an (Reparieren und Optimieren oder Neuerstellung) und legt dem Kunden keinen Entscheidungsweg vor. Was sofort Kunden kostet (etwa ein Blocker), steht in der Aufgabenliste oben.
 - **Unser Eindruck:** Kasten im Kapitel „Erster Eindruck“, ohne Punkte. Jeder Satz darin braucht eine klare Wertung mit Grund; ein Satz ohne Wertung (etwa „großer Cookie-Hinweis, rechtlich üblich“) fällt weg.
 
 Die Schwellen 75 und 45, die Gewichte und die Probe-Schwellen (P) prüfen wir nach den ersten zehn Checks.

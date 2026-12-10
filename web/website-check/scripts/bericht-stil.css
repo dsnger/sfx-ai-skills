@@ -1,10 +1,21 @@
 /* Website-Check: neutraler Grundstil
+
    Grundsatz: Gleiches wird gleich dargestellt. Wenige Bausteine, jeder hat genau eine Aufgabe.
-   Farbe:   Grundfarbe für Text, Akzentfarbe nur für Nummern und Links, Ampelfarben nur für Bewertungen.
-   Flächen: eine helle Fläche (.box) für hervorgehobene Inhalte, eine dunkle Fläche (.cta) nur für das Gesprächs- bzw. Angebotsangebot.
-   Keine Symbole vor Überschriften, keine farbigen Randstreifen, keine Etiketten-Chips.
-   Marke: Ein Absender-Profil darf nur die Variablen --primary, --secondary, --bg-body, --text-muted, --border
-   sowie die Schriften (--font-head, --font-body) setzen. Alles andere bleibt für jeden Bericht gleich. */
+
+   Lesepfade
+     Sekunden: Seite 1 von oben nach unten: Name, Urteil (Website-Wert und Gesamtwert, Stufe), Ampelspalte der Tabelle, dunkler Kasten = nächster Schritt.
+     Minuten:  Jede Bereichsseite beginnt mit derselben Urteilszeile (Zahl, Stufe, Kernsatz) und zwei Karten (Bedeutung, Empfehlung). Aufgabenliste auf Seite 2.
+     Studium:  Prüfpunkt-Tabellen unter dem Urteil, Belege und Protokoll im Anhang, Methode davor.
+
+   Raster:   Satzspiegel 180 mm. Zwei Spalten (je 87 mm, 6 mm Abstand) oder drei Spalten (je 57,3 mm, 4 mm Abstand).
+             Erste Textspalte aller Tabellen 46 mm. Fließtext höchstens 140 mm breit (--mass).
+   Abstände: 1,5 / 3 / 5 / 8 mm (--a1 bis --a4). Zwischen Abschnitten 8 mm, Überschrift zu Inhalt 2,5 mm.
+   Schrift:  h1 24 pt, h2 15 pt, h3 11 pt, h4 9,6 pt. Text 9,4 pt, Tabellen 8,4 pt, klein 7,6 pt, Etikett 6,8 pt.
+   Farbe:    Grundfarbe für Text, Akzentfarbe nur für Nummern und Links, Ampelfarben nur für Bewertungen.
+   Flächen:  eine helle Fläche (.box) für Hervorhebungen, eine dunkle Fläche (.cta) nur für Angebot und Kontakt.
+   Linien:   nur feine graue Trennlinien in Tabellen, Kopf- und Fußzeile. Keine farbigen Randstreifen, keine Rahmen um Karten, keine Etiketten-Chips.
+   Marke:    Ein Absender-Profil darf nur die Variablen --primary, --secondary, --bg-body, --text-muted, --border
+             sowie die Schriften (--font-head, --font-body) setzen. Alles andere bleibt für jeden Bericht gleich. */
 
 :root {
   --primary: #1F2937;
@@ -12,6 +23,7 @@
   --bg-body: #F3F4F6;
   --text-muted: #6B7280;
   --border: #E5E7EB;
+  --border-stark: #9CA3AF;
   --gut: #117B38;
   --ausbaufaehig: #E0A800;
   --ausbaufaehig-text: #9A5808;
@@ -19,6 +31,8 @@
   --radius: 8px;
   --font-head: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --a1: 1.5mm; --a2: 3mm; --a3: 5mm; --a4: 8mm;
+  --mass: 140mm;
 }
 @page { size: A4; margin: 14mm 15mm 14mm; }
 * { box-sizing: border-box; }
@@ -27,194 +41,279 @@ body { margin: 0; font: 400 9.4pt/1.45 var(--font-body); color: var(--primary); 
 a { color: inherit; text-decoration: none; }
 p { margin: 0 0 2mm; }
 
-/* Schrift-Hierarchie: genau vier Ebenen */
+/* ---------- Schrift: vier Überschriften-Ebenen, drei Hilfsgrößen ---------- */
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.01em; margin: 0; }
-h1 { font-size: 22pt; line-height: 1.1; }
+h1 { font-size: 24pt; line-height: 1.08; letter-spacing: -.015em; }
 h2 { font-size: 15pt; line-height: 1.2; }
-h3 { font-size: 11pt; line-height: 1.25; margin: 5mm 0 2mm; }
+h3 { font-size: 11pt; line-height: 1.25; margin: 7mm 0 2.3mm; }
 h4 { font-size: 9.6pt; line-height: 1.25; margin: 3.5mm 0 1.2mm; }
-.gl-nr, .k-nr, .i-nr { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.gl-nr, .k-nr { color: var(--secondary); font-variant-numeric: tabular-nums; }
 .gl-nr { margin-right: 1.8mm; }
 .label { display: block; font: 600 6.8pt/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 1mm; }
-.klein { font-size: 8pt; color: var(--text-muted); }
+.klein { font-size: 7.6pt; line-height: 1.4; color: var(--text-muted); }
 .muted { color: var(--text-muted); }
+.link, .tiefe a, .zum-inhalt, .anmerkungen a { color: var(--secondary); font-weight: 600; }
+/* Fließtext direkt auf der Seite: begrenzte Zeilenlänge */
+.seiten-inhalt > p, .seiten-inhalt > .liste, .seiten-inhalt > h4 { max-width: var(--mass); }
 
-/* Seite */
+/* ---------- Seite, Kopf, Fuß ---------- */
 .seite { break-after: page; min-height: 267mm; display: flex; flex-direction: column; }
 .seite:last-child { break-after: auto; }
 .seite > * { flex: none; }
 .seite > .fuss { margin-top: auto; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; margin-bottom: 7mm; border-bottom: 1px solid var(--border); }
 .kopf .logo { height: 6mm; width: auto; display: block; }
-.kopf-meta { font-size: 7.6pt; color: var(--text-muted); text-align: right; }
-.fuss { margin-top: 6mm; padding-top: 2mm; border-top: 1px solid var(--border); font-size: 7pt; color: var(--text-muted); display: flex; justify-content: space-between; }
-.zum-inhalt { color: var(--secondary); font-weight: 600; }
+.kopf-meta { font-size: 7.6pt; line-height: 1.4; color: var(--text-muted); text-align: right; }
+.fuss { padding-top: 2mm; border-top: 1px solid var(--border); font-size: 7pt; color: var(--text-muted); display: flex; justify-content: space-between; }
 
 /* Kapitelkopf */
-.kapitel { display: flex; align-items: baseline; gap: 4mm; margin-bottom: 5mm; }
+.kapitel { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 4.5mm; }
 .kapitel .k-nr { font: 700 15pt/1.2 var(--font-head); }
-.kapitel + h3, .kapitel + p + h3, .kapitel + .bereich h3 { margin-top: 0; }
-.aufgaben + h3 { margin-top: 5mm; }
+.kapitel + h3, .kapitel + .bereich h3, .bereich > h3, .kapitel + .belege, .zwei-spalten h3 { margin-top: 0; }
+.kapitel + p { margin-bottom: 4.5mm; }
+.kapitel + p + h3 { margin-top: 0; }
+.zwei-spalten { margin-top: 6mm; }
 
-/* Bewertung: ein Baustein für alle Statusangaben (Punkt + Wort) */
+/* ---------- Bewertung: ein Baustein für alle Statusangaben (Punkt + Wort) ---------- */
 .status { display: inline-flex; align-items: center; gap: 1.4mm; font-weight: 600; white-space: nowrap; }
 .status::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--text-muted); flex: none; }
-.status.gut { color: var(--gut); }            .status.gut::before { background: var(--gut); }
+.status.gut { color: var(--gut); }                        .status.gut::before { background: var(--gut); }
 .status.ausbaufaehig { color: var(--ausbaufaehig-text); } .status.ausbaufaehig::before { background: var(--ausbaufaehig); }
-.status.dringend { color: var(--dringend); }  .status.dringend::before { background: var(--dringend); }
-.status.neutral { color: var(--text-muted); font-weight: 500; }
-.status.neutral::before { background: var(--border); }
-.punkt { display: block; width: 2mm; height: 2mm; border-radius: 50%; background: var(--border); margin-top: calc((1lh - 2mm) / 2); }
+.status.dringend { color: var(--dringend); }              .status.dringend::before { background: var(--dringend); }
+.status.neutral, .status.nicht_pruefbar, .status.entfaellt { color: var(--text-muted); font-weight: 500; }
+.status.neutral::before, .status.nicht_pruefbar::before, .status.entfaellt::before { background: var(--border-stark); }
+.punkt { display: block; width: 2mm; height: 2mm; border-radius: 50%; background: var(--border-stark); margin-top: calc((1lh - 2mm) / 2); }
 .punkt.gut { background: var(--gut); } .punkt.ausbaufaehig { background: var(--ausbaufaehig); } .punkt.dringend { background: var(--dringend); }
 .wert { font: 700 11pt/1 var(--font-head); font-variant-numeric: tabular-nums; }
+.von { font-size: 7.6pt; color: var(--text-muted); }
+.vorlaeufig { font-size: 7.6pt; color: var(--text-muted); }
 .ko { margin-left: 1.5mm; font-size: 7pt; font-weight: 700; color: var(--dringend); }
 .fach { display: block; font-weight: 400; font-size: 7pt; color: var(--text-muted); line-height: 1.3; }
 .fach.inline { display: inline; margin-left: 1.2mm; }
 
-/* Flächen */
-.box { background: var(--bg-body); border-radius: var(--radius); padding: 3.5mm 4mm; }
+/* ---------- Flächen ---------- */
+.box { background: var(--bg-body); border-radius: var(--radius); padding: 4mm 5mm; }
 .box > :last-child { margin-bottom: 0; }
-.cta { display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; background: var(--primary); color: #fff; border-radius: var(--radius); padding: 4.5mm 5mm; margin-top: 5mm; }
-.cta h3 { margin: 0 0 1mm; color: #fff; }
-.cta p { margin: 0; color: rgba(255,255,255,.82); font-size: 8.8pt; }
-.cta .rechts { font-size: 8.6pt; line-height: 1.5; color: #fff; }
-.cta .rechts b { font-family: var(--font-head); font-size: 9.6pt; }
+.box-titel { font: 700 11pt/1.25 var(--font-head); letter-spacing: -.01em; margin: 0 0 2mm; }
+/* Dunkle Fläche: immer links Aussage, rechts Handlung oder Kontakt */
+.cta { display: grid; grid-template-columns: 1fr auto; gap: var(--a4); align-items: center; background: var(--primary); color: #fff; border-radius: var(--radius); padding: 4.6mm 6mm 5mm; margin-top: 7mm; }
+.cta p { margin: 0; color: #d6dde5; font-size: 8.8pt; max-width: 105mm; }
+.cta .cta-titel { font: 700 11pt/1.25 var(--font-head); letter-spacing: -.01em; color: #fff; margin: 0 0 1mm; }
+.cta p a { color: #fff; font-weight: 600; }
+.cta-rechts { display: flex; flex-direction: column; align-items: flex-start; font-size: 8.6pt; line-height: 1.5; color: #fff; }
+.cta-rechts b { font-family: var(--font-head); font-size: 9.6pt; }
+.cta-rechts .knopf { margin-top: 1.5mm; }
+.knopf { display: inline-block; background: #fff; color: var(--primary); font: 600 8.8pt/1.2 var(--font-body); border-radius: 999px; padding: 2mm 4.5mm; white-space: nowrap; }
 
-/* Listen: ein Stil */
+/* ---------- Listen: ein Stil ---------- */
 .liste { list-style: none; margin: 0 0 2mm; padding: 0; }
-.liste li { position: relative; padding-left: 4.5mm; margin-bottom: 1.4mm; }
+.liste li { position: relative; padding-left: 4.5mm; margin-bottom: 1.4mm; break-inside: avoid; }
 .liste li::before { content: ""; position: absolute; left: .6mm; top: calc((1lh - 1.4mm) / 2); width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--primary); }
+/* Zwei Abschnitte nebeneinander (Raster 2 Spalten) */
+.zwei-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; align-items: start; }
+.zwei-spalten .liste { margin-bottom: 0; }
 
-/* Tabellen: ein Stil */
-table { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
+/* ---------- Tabellen: ein Stil ---------- */
+table { width: 100%; border-collapse: collapse; margin-bottom: var(--a2); }
 th, td { padding: 1.25mm 1.5mm; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; font-size: 8.4pt; }
-th { font: 600 6.8pt/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
-td.eng, th.eng { width: 4mm; padding-right: 0; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+th { font: 600 6.8pt/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); vertical-align: bottom; }
+td.eng, th.eng { width: 4.5mm; padding-right: 0; }
 td.rechts, th.rechts { text-align: right; white-space: nowrap; }
-.muted-zelle { color: var(--text-muted); }
+/* Gruppenzeile in Tabellen (Etappen auf Seite 1, Themen in Prüfpunkt-Tabellen): Abstand davor, kräftigere Linie darunter */
+tr.gruppe > * { padding: 4.2mm 0 1.2mm; border-bottom: 1px solid var(--border-stark); font: 700 9.6pt/1.25 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--primary); }
+tr.gruppe .teil { float: right; font: 600 7.6pt/1.6 var(--font-body); letter-spacing: 0; color: var(--text-muted); }
+tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; }
 
-/* Seite 1 */
-.titelzeile { display: grid; grid-template-columns: 1fr 44mm; gap: 8mm; align-items: start; margin-bottom: 6mm; }
+/* ---------- Seite 1: Titel, Urteil, Bereiche, Legende, Angebot ---------- */
+.titel { margin: -1mm 0 5.5mm; }
 .ueber { display: block; font: 600 7.2pt/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 2mm; }
-.eck { margin: 3mm 0 0; display: grid; grid-template-columns: auto 1fr; gap: .6mm 4mm; font-size: 8.4pt; }
-.eck dt { color: var(--text-muted); }
-.eck dd { margin: 0; font-weight: 600; }
-.lead { margin-top: 3.5mm; font-size: 10pt; }
-.gesamt { text-align: center; }
-.gesamt .zahl { font: 700 34pt/1 var(--font-head); display: block; margin: 1mm 0 1mm; }
-.gesamt .von { font-size: 8pt; color: var(--text-muted); display: block; margin-bottom: 2mm; }
-.uebersicht td { vertical-align: top; }
-.uebersicht td.name { width: 54mm; font-weight: 600; }
-.uebersicht td.zahl { width: 10mm; text-align: right; }
-.uebersicht td.stufe { width: 26mm; }
-.uebersicht td.text { color: var(--text-muted); }
-.uebersicht tr.phase td { padding-top: 2mm; border-bottom: none; }
-.legende { display: grid; grid-template-columns: 1fr; gap: .3mm; margin-top: 2mm; padding: 1.6mm 3.5mm; font-size: 6.8pt; line-height: 1.35; color: var(--text-muted); background: var(--bg-body); border-radius: var(--radius); break-inside: avoid; }
-.leg-eintrag { display: grid; grid-template-columns: 20mm 1fr; align-items: start; }
-.legende .status { font-size: 6.8pt; font-weight: 400; color: var(--text-muted); }
-.legende .status::before { width: 1.6mm; height: 1.6mm; margin-top: calc((1lh - 1.6mm) / 2); }
-.legende .status { align-items: flex-start; }
-.inhalt ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 10mm; }
-.inhalt li { break-inside: avoid; }
-.inhalt a { display: grid; grid-template-columns: 7mm 1fr auto; gap: 1.5mm; padding: 1.1mm 0; border-bottom: 1px solid var(--border); font-size: 8.4pt; }
-.inhalt .i-seite { color: var(--text-muted); }
+.seiten-inhalt .eck { margin: 2.2mm 0 0; font-size: 8.6pt; color: var(--text-muted); max-width: none; }
+.urteil { display: grid; grid-template-columns: 38mm 1fr; gap: 7mm; align-items: start; padding: 5mm 6mm 5.4mm; margin-bottom: 6mm; }
+.urteil .label { margin-bottom: 1.5mm; }
+.u-zeile { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 2.2mm; white-space: nowrap; }
+.u-zahl { font: 700 38pt/.82 var(--font-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.u-wert .status { font-size: 10pt; }
+.lead { margin: 0; font-size: 10pt; line-height: 1.45; }
 
-/* Aufgaben */
-.aufgaben { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-.aufgabe { display: flex; flex-direction: column; }
-.aufgabe .a-kopf { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5mm; }
-.aufgabe .nr { font: 700 13pt/1 var(--font-head); color: var(--secondary); }
-.aufgabe h4 { margin: 0 0 1.2mm; }
-.aufgabe p { font-size: 8.2pt; color: var(--text-muted); line-height: 1.35; flex: 1; }
-.umsetzung { font-size: 7.8pt; font-weight: 600; color: var(--text-muted); }
+/* Bereichstabelle: jede Etappe ein Block. Kräftigere Linie über der Etappe, feine Linien zwischen ihren Bereichen. */
+.uebersicht { margin-bottom: 0; }
+.uebersicht thead th { border-bottom: none; padding-bottom: 1.2mm; }
+.uebersicht td { padding-top: 1.15mm; padding-bottom: 1.15mm; line-height: 1.3; vertical-align: baseline; }
+.uebersicht tr.etappe th { padding: 2.2mm 0 0; border-top: 1px solid var(--border-stark); border-bottom: none; font-weight: 700; font-size: 7pt; color: var(--primary); }
+.uebersicht tbody > tr:last-child > td { border-bottom: none; padding-bottom: 1.8mm; }
+.uebersicht tbody:last-of-type > tr:last-child > td { border-bottom: 1px solid var(--border-stark); }
+.uebersicht td.name { width: 49mm; font-size: 8.8pt; font-weight: 600; }
+.uebersicht td.zahl { width: 11mm; text-align: right; }
+.uebersicht .wert { position: relative; }
+.uebersicht td.stufe { width: 28mm; }
+.uebersicht td.stufe, .uebersicht thead th:nth-child(3) { padding-left: 3mm; }
+.uebersicht td.text { color: var(--text-muted); }
+.stern { position: absolute; left: 100%; top: -.6mm; margin-left: .3mm; font: 600 7.6pt/1 var(--font-body); color: var(--text-muted); }
+
+.legende { display: flex; gap: var(--a4); margin: 0; padding-top: 2.6mm; font-size: 7.4pt; line-height: 1.35; color: var(--text-muted); }
+.leg-eintrag { display: grid; grid-template-columns: auto; gap: .3mm; }
+.leg-kopf { display: flex; align-items: center; gap: 2mm; }
+.legende .status { font-size: 7.8pt; }
+.leg-eintrag > span { padding-left: 3.4mm; }
+.seiten-inhalt > .anmerkungen { margin: 2.6mm 0 0; font-size: 7.4pt; line-height: 1.45; color: var(--text-muted); max-width: none; }
+.anmerkungen span + span { margin-left: 1.5mm; }
+.anmerkungen b { font-weight: 600; color: var(--primary); }
+
+/* Angebotskasten Seite 1: oben Aussage und Wege, unten Knopf und Telefon */
+.angebot-kurz { grid-template-columns: minmax(0, 1fr) 80mm; gap: 3mm 7mm; align-items: center; margin-top: 6mm; padding: 4.6mm 6mm 5mm; }
+.ak-wege { grid-column: 2; grid-row: 1; align-self: start; margin: 0; }
+.ak-wege td { padding: 1.8mm 0; font-size: 8.6pt; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.ak-wege td.rechts { padding-left: 4mm; font-weight: 600; }
+.ak-wege tr:first-child td { padding-top: .4mm; }
+.ak-wege tr:last-child td { border-bottom: none; }
+.cta-aktion { display: contents; font-size: 8.4pt; color: #d6dde5; white-space: nowrap; }
+.cta-aktion .knopf { grid-column: 1; grid-row: 2; justify-self: start; }
+.cta-aktion span { grid-column: 2; grid-row: 2; }
+
+/* ---------- Aufgaben ---------- */
+.aufgaben { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.aufgabe { padding: 4mm 4.5mm; }
+.aufgabe h4 { margin: 0 0 1.4mm; }
+.aufgabe p { font-size: 8.2pt; color: var(--text-muted); line-height: 1.38; margin: 0; }
 .cb { display: inline-block; width: 4mm; height: 4mm; border: 1.3px solid var(--primary); border-radius: 1mm; background: #fff; position: relative; vertical-align: middle; flex: none; overflow: hidden; }
 .marker { position: absolute; left: 0; top: 0; font: 400 1.5pt/1 var(--font-body); color: #fff; white-space: nowrap; }
-.datum { display: inline-block; width: 22mm; height: 4.2mm; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; vertical-align: bottom; }
-.checkliste td { padding: 1.2mm 1.5mm; vertical-align: middle; }
-.checkliste td.bereich-zelle { width: 32mm; color: var(--text-muted); font-size: 7.8pt; }
-.checkliste td.umsetzung-zelle { width: 38mm; color: var(--text-muted); font-size: 7.8pt; white-space: nowrap; }
-.wahl { display: inline-flex; align-items: center; gap: 1.2mm; margin-right: 3mm; }
-.checkliste td.datum-zelle { width: 25mm; }
+.datum { display: inline-block; width: 22mm; height: 4.2mm; border-bottom: 1px solid var(--border-stark); position: relative; overflow: hidden; vertical-align: bottom; }
+.checkliste td { padding-top: 1.1mm; padding-bottom: 1.1mm; line-height: 1.3; vertical-align: middle; }
 .checkliste td:first-child { width: 7mm; }
+.checkliste td.bereich-zelle { width: 39mm; color: var(--text-muted); font-size: 7.8pt; }
+.checkliste td.umsetzung-zelle { width: 37mm; color: var(--text-muted); font-size: 7.8pt; white-space: nowrap; }
+.checkliste td.datum-zelle { width: 23mm; }
+.wahl { display: inline-flex; align-items: center; gap: 1.2mm; margin-right: 3mm; }
+.wahl:last-child { margin-right: 0; }
 
-/* Bereiche */
-.bereich { margin-bottom: 6mm; break-inside: avoid; }
-.bereich-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; margin-bottom: 1.5mm; }
-.bereich-kopf h3 { margin: 0; }
-.bereich-kopf .bewertung { display: flex; align-items: baseline; gap: 3mm; white-space: nowrap; }
-.kern { font-weight: 600; margin-bottom: 2.5mm; }
-.punkte td:nth-child(2) { width: 46mm; font-weight: 600; }
-.punkte td:last-child { width: 10mm; text-align: right; color: var(--text-muted); white-space: nowrap; }
-.punkte td { padding-top: 0.9mm; padding-bottom: 0.9mm; }
-.punkte tr.gruppe td { border-bottom: none; padding: 0; }
-.punkte tr.gruppe h4 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1mm; border-bottom: 1px solid var(--border); }
-.punkte tr.gruppe .teil { font: 600 7.6pt var(--font-body); color: var(--text-muted); }
-.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 2.5mm; font-size: 8.6pt; }
-.zwei > div > :last-child { margin-bottom: 0; }
-.tiefe { margin-top: 2.5mm; font-size: 7.6pt; color: var(--text-muted); }
-.tiefe a, .link { color: var(--secondary); font-weight: 600; }
-
-/* KI */
-.ki td:first-child { width: 40%; }
-.ki td .nr { font-weight: 700; color: var(--secondary); margin-right: 1.2mm; }
-.ki td .status { font-size: 7.8pt; }
-.zitat { margin: 0 0 2mm; padding: 2.6mm 4mm; }
-.zitat blockquote { margin: 0 0 1mm; font-style: italic; }
-.zitat figcaption { font-size: 8pt; color: var(--text-muted); }
-
-/* Anhang */
-.belege { column-count: 2; column-gap: 8mm; font-size: 7pt; line-height: 1.28; }
-.beleg-block { break-inside: auto; margin-bottom: 2.2mm; }
-.beleg-block h4 { break-after: avoid; } .beleg-block li { break-inside: avoid; }
-.beleg-block h4 { margin: 0 0 1mm; font-size: 8.4pt; padding-bottom: .8mm; border-bottom: 1px solid var(--border); }
-.beleg-block ul { list-style: none; margin: 0; padding: 0; }
-.beleg-block li { display: flex; gap: 1.6mm; padding: .35mm 0; }
-.beleg-block li .punkt { width: 1.6mm; height: 1.6mm; flex: none; margin-top: calc((1lh - 1.6mm) / 2); }
-.beleg-block li span { color: var(--text-muted); }
-#k-anhang table th, #k-anhang table td { padding: .7mm 1.2mm; font-size: 6.8pt; line-height: 1.25; }
-
-/* Angebot */
-.angebot-titel { font-size: 20pt; margin: 0 0 3mm; }
-.angebot-lead { font-size: 10pt; max-width: 150mm; }
-.angebot-absender { font-size: 8.4pt; color: var(--text-muted); margin-bottom: 5mm; }
-.wege { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 2mm; }
-.weg h3 { margin: 0 0 2mm; }
-.weg .liste { margin-top: 2mm; }
-.preis { margin-top: 2mm; font: 700 10.5pt var(--font-head); }
-.angebot-schluss { margin-top: 3mm; font-size: 8.6pt; color: var(--text-muted); text-align: center; }
-/* Fazit je Bereich: direkt unter dem Kernsatz, vor den Details */
-.fazit { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; background: var(--bg-body); border-radius: var(--radius); padding: 2.6mm 4mm; margin: 0 0 3mm; break-inside: avoid; }
+/* ---------- Bereiche: Urteil-Kasten, Prüfpunkte, Verweis ---------- */
+.bereich { margin-bottom: 7mm; break-inside: avoid; }
+.bereich:last-child { margin-bottom: 0; }
+.fazit { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 6mm; padding: 3.4mm 5mm 3.8mm; margin: 0 0 3mm; break-inside: avoid; }
 .fazit p { margin: 0; font-size: 9pt; line-height: 1.4; }
+.f-urteil { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 7mm; margin-bottom: .6mm; }
+.f-wert { display: flex; align-items: baseline; gap: 1.6mm; white-space: nowrap; }
+.f-wert .wert { font-size: 17pt; line-height: .9; }
+.f-wert .status { margin-left: 2.4mm; font-size: 9.4pt; }
+.f-wert .vorlaeufig { margin-left: 1mm; }
+.fazit .kern { font-size: 9.6pt; font-weight: 600; }
 .fazit-empfehlung p { font-weight: 600; }
 .fazit-heute, .fazit-vorschlag { background: #fff; border-radius: calc(var(--radius) - 2px); padding: 2mm 3mm; }
 .fazit-heute p { color: var(--text-muted); }
 .fazit-vorschlag p { font-weight: 600; }
-.tabelle-label { margin-bottom: 1mm; }
-.angebot-empfehlung { margin-top: 2mm; font-size: 9.2pt; color: var(--primary); text-align: center; }
-
-/* 360°-Wertung: Website-Wert, Deckel, Website-Marke, entfallene Punkte, Eindruck-Kasten */
-.website-wert { margin-top: 2mm; padding-top: 2.5mm; display: flex; flex-direction: column; align-items: center; gap: .6mm; background: #fff; border-radius: calc(var(--radius) - 2px); padding: 2mm; }
-.website-wert .ww-zahl { font: 700 18pt/1 var(--font-head); }
-.website-wert .von { margin-bottom: 1mm; }
-.gesamt .deckel { font-size: 6.6pt; color: var(--text-muted); margin: .8mm 0 0; line-height: 1.2; }
-.gesamt:has(.deckel) .zahl { font-size: 30pt; margin: .5mm 0; }
-.w-marke { display: inline-block; margin-left: 1.5mm; font: 600 6.4pt var(--font-body); color: var(--text-muted); background: var(--bg-body); border-radius: 2mm; padding: .2mm 1.4mm; vertical-align: middle; }
+.tabelle-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; margin-bottom: 2.5mm; }
+.tabelle-kopf .label { margin: 0; }
+.punkte { margin-bottom: 0; }
+.punkte td { padding-top: .9mm; padding-bottom: .9mm; }
+.punkte thead th { padding-top: .4mm; }
+.punkte td:nth-child(2) { width: 46mm; font-weight: 600; }
+.punkte td:last-child { width: 12mm; text-align: right; color: var(--text-muted); white-space: nowrap; }
 .punkte tr.entfaellt td { color: var(--text-muted); }
-.punkt.entfaellt, .punkt.nicht_pruefbar { background: var(--border); }
-.eindruck { margin-top: 3mm; }
+.punkte tr.gruppe > * { padding-top: 3mm; }
+.tiefe { font-size: 7.6pt; line-height: 1.2; color: var(--text-muted); }
+
+/* Unser Eindruck: helle Fläche wie jede Hervorhebung */
+.eindruck { margin-top: 3.5mm; padding: 3.4mm 5mm 3.6mm; }
 .eindruck-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; margin-bottom: 1.5mm; }
 .eindruck-kopf h3 { margin: 0; }
-.eindruck-kopf .hinweis { font-size: 7.4pt; color: var(--text-muted); }
+.eindruck-kopf .hinweis { font-size: 7.6pt; color: var(--text-muted); }
 .eindruck p { margin: 0 0 1.5mm; }
+.eindruck .forschung-kopf { margin: 2mm 0 1mm; }
+.eindruck .forschung .studie { display: block; color: var(--text-muted); font-size: 7.6pt; margin-top: .4mm; }
 
-/* Übersicht mit 12 Bereichen: kompaktere Zeilen */
-.uebersicht td { padding-top: .7mm; padding-bottom: .7mm; }
-.uebersicht tr.phase td { padding-top: 1.6mm; }
-.inhalt a { padding: .75mm 0; }
-.eintraege-liste td { padding-top: .8mm; padding-bottom: .8mm; }
-.eindruck .forschung-kopf { margin: 2.5mm 0 1mm; font-size: 9pt; }
-.eindruck .forschung .studie { display: block; color: var(--text-muted); font-size: 8pt; margin-top: .4mm; }
-.quellen-kopf { margin: 3mm 0 1mm; font-size: 8.6pt; }
-.quellen { margin: 0; padding-left: 4.5mm; font-size: 7.4pt; color: var(--text-muted); line-height: 1.35; }
+/* KI und Einträge */
+.ki td:first-child { width: 40%; }
+.ki td .nr { font-weight: 700; color: var(--secondary); margin-right: 1.2mm; }
+.ki td .status, .eintraege-liste td .status { font-size: 7.8pt; }
+.eintraege-liste td { padding-top: .9mm; padding-bottom: .9mm; }
+.eintraege-liste td:first-child { width: 46mm; }
+.eintraege-liste td:nth-child(2) { width: 26mm; }
+.zitat { margin: 0 0 2mm; padding: 2.6mm 5mm; }
+.zitat blockquote { margin: 0 0 1mm; font-style: italic; }
+.zitat figcaption { font-size: 7.6pt; color: var(--text-muted); }
+
+/* ---------- Methode ---------- */
+.methode { margin-bottom: 0; }
+.methode td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+.methode td:first-child { width: 32mm; font-weight: 600; }
+.methode .fach { font-size: 7.6pt; }
+.methode .status + .status { margin-left: 2mm; }
+
+/* ---------- Anhang ---------- */
+.belege { column-count: 2; column-gap: 6mm; font-size: 7pt; line-height: 1.28; }
+.beleg-block { break-inside: auto; margin-bottom: 2.4mm; }
+.beleg-block h4 { break-after: avoid; margin: 0 0 1mm; font-size: 8.4pt; padding-bottom: .8mm; border-bottom: 1px solid var(--border); }
+.beleg-block ul { list-style: none; margin: 0; padding: 0; }
+.beleg-block li { display: flex; gap: 1.6mm; padding: .28mm 0; break-inside: avoid; }
+.beleg-block li .punkt { width: 1.6mm; height: 1.6mm; flex: none; margin-top: calc((1lh - 1.6mm) / 2); }
+.beleg-block li span { color: var(--text-muted); }
+.protokoll th, .protokoll td { font-size: 7.8pt; }
+.protokoll td:first-child { width: 9mm; }
+.quellen-kopf { margin: 4mm 0 1mm; font-size: 8.4pt; }
+.quellen { margin: 0; padding-left: 4.5mm; font-size: 7.4pt; color: var(--text-muted); line-height: 1.35; max-width: var(--mass); }
 .quellen li { margin-bottom: .6mm; }
-.inhalt h3 { margin-top: 3.5mm; }
+
+/* ---------- Angebot ---------- */
+.angebot-lead { font-size: 10.2pt; margin: 3mm 0 2mm; }
+.angebot-absender { font-size: 8.4pt; color: var(--text-muted); margin-bottom: var(--a3); }
+#k-angebot h4 { margin-top: 5.5mm; margin-bottom: 1.5mm; }
+.angebot-titel { font-size: 24pt; line-height: 1.08; letter-spacing: -.015em; }
+.vergleich td:first-child { width: 64mm; }
+.vergleich .klein { font-weight: 400; }
+.wege { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 5mm 0 0; }
+.weg { padding: 4.2mm 5mm 4.5mm; }
+.weg > :last-child { margin-bottom: 0; }
+.weg p { font-size: 9pt; }
+.weg .box-titel { font-size: 11pt; }
+.weg .liste { margin-top: 2mm; font-size: 9pt; }
+.preis { margin-top: 2mm; font: 700 10.5pt var(--font-head); }
+.angebot-schluss { margin-top: 4mm; font-size: 8.4pt; color: var(--text-muted); }
+.angebot-empfehlung { font-size: 8.4pt; color: var(--text-muted); }
+
+/* Seite 1: Website-Wert und Gesamtwert gleichrangig nebeneinander, Gesamtbild darunter */
+.urteil.zwei { grid-template-columns: 1fr 1fr; gap: 10mm; }
+.urteil:not(.zwei) { grid-template-columns: 1fr; }
+.u-erkl { margin: 2mm 0 0; font-size: 8.4pt; line-height: 1.4; color: var(--text-muted); max-width: 72mm; }
+.urteil { margin-bottom: 4.5mm; }
+.seiten-inhalt > .lead { margin: 0 0 6mm; max-width: 150mm; }
+
+.urteil.zwei { padding: 4mm 6mm; }
+.urteil .u-zeile { margin-bottom: 0; gap: 2.5mm; }
+.urteil .u-zeile .status { margin-left: 2mm; font-size: 10pt; }
+.u-erkl { margin-top: 1.5mm; max-width: none; }
+.seiten-inhalt > .lead { max-width: none; margin-bottom: 5mm; }
+.uebersicht td { padding-top: .75mm; padding-bottom: .75mm; }
+.uebersicht tr.etappe th { padding-top: 1.8mm; }
+.seiten-inhalt > .lead { font-size: 9.6pt; line-height: 1.4; margin-bottom: 4mm; }
+.titel { margin-bottom: 4.5mm; }
+.angebot-kurz { margin-top: 4.5mm; padding: 4mm 6mm 4.4mm; }
+.urteil.zwei { padding: 3.6mm 6mm; margin-bottom: 4mm; }
+
+/* Fundstellen: klickbare Links unter einem Prüfergebnis */
+.fundstellen { display: block; margin-top: .6mm; font-size: 7.2pt; line-height: 1.35; color: var(--text-muted); }
+.fundstellen a { color: var(--secondary); text-decoration: none; white-space: nowrap; }
+/* Kontakt im dunklen Kasten: Name, Telefon, E-Mail sichtbar */
+.cta-rechts.kontakt { display: flex; flex-direction: column; gap: .6mm; font-size: 9pt; color: #fff; text-align: left; }
+.cta-rechts.kontakt a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.angebot-text { max-width: 150mm; font-size: 10pt; line-height: 1.5; margin: 0 0 4mm; }
+
+/* Kurzbericht: alle Bereiche kurz gefasst */
+.kf-einl { margin: 0 0 4mm; max-width: none; }
+.kf-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.kf { padding: 3.5mm 4.5mm; break-inside: avoid; }
+.kf-kopf { display: flex; align-items: center; gap: 2.5mm; flex-wrap: wrap; margin-bottom: 1.8mm; }
+.kf-kopf h3 { font: 700 10.5pt/1.25 var(--font-head); margin: 0; flex: 1 1 100%; }
+.kf-wert { font-size: 7.6pt; color: var(--text-muted); }
+.kf-wert b { font: 700 13pt/1 var(--font-head); color: var(--primary); margin-right: .6mm; }
+.kf p { margin: 0 0 2mm; font-size: 8.6pt; line-height: 1.45; }
+.kf-empf p { margin: 0; }
+
+/* Bewertung: Urteilszeile frei, darunter zwei getrennte Karten (Daniel 08.12.) */
+.fazit.box { background: none; padding: 0; gap: 2.4mm 4mm; }
+.f-urteil { margin-bottom: 0; padding: 0 .5mm; }
+.fazit-bedeutung, .fazit-empfehlung, .fazit-heute, .fazit-vorschlag { background: var(--bg-body); border-radius: var(--radius); padding: 2.5mm 4mm; }
+.kf-hinweis { margin: 4mm 0 0; font-size: 8.6pt; line-height: 1.45; max-width: none; }
+.fazit { margin-bottom: 4mm; }
+.tabelle-fuss { margin: 1.2mm 0 0; font-size: 7.2pt; color: var(--text-muted); text-align: right; max-width: none; }

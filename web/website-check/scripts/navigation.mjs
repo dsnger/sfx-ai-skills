@@ -3,11 +3,12 @@
 // Regel: Jede Strukturseite (Über uns, Team, Leistungen, Wissen …) hat einen Einstieg im Menü, bei Unterseiten über ein
 // Untermenü (Dropdown) der Elternseite. Dünne Unterseiten besser in die Elternseite aufnehmen.
 //
-// 1. Menü: alle Links in header, nav, [role=navigation] und footer der Startseite, auch eingeklappte Untermenüs (DOM).
+// 1. Menü: alle Links in header, nav und [role=navigation] der Startseite, auch eingeklappte Untermenüs (DOM).
+//    Links in der Fußzeile (footer) zählen getrennt: Wer eine Seite nur unten findet, sucht sie oben vergeblich.
 // 2. Seiten: aus der Sitemap (robots.txt, /sitemap.xml, /sitemap_index.xml, /wp-sitemap.xml). Bei WordPress nur die
 //    Seiten-Sitemaps (page), nicht Beiträge, Produkte, Kategorien oder Autoren.
 // 3. Für Seiten, die nicht im Menü stehen: Links im Inhalt der Startseite und aller Menüseiten suchen.
-// Ergebnis je Seite: menue | nur_inhalt | ohne_weg. Ausgenommen sind Rechtstexte, Archive und Sammlungen
+// Ergebnis je Seite: menue | nur_fusszeile | nur_inhalt | ohne_weg. Ausgenommen sind Rechtstexte, Archive und Sammlungen
 // (Elternpfad mit mehr als 8 Unterseiten, etwa einzelne Produkte oder Termine). Funde von Hand bestätigen.
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
@@ -53,21 +54,23 @@ seiten = seiten.filter((u) => !sammlungen.includes(eltern(u))).slice(0, MAX)
 const linksAuf = async (url) => {
   await p.goto(url, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1500)
   return p.evaluate(() => {
-    const nav = 'header, nav, [role=navigation], footer'
+    const fuss = (a) => a.closest('footer, [role=contentinfo]')
+    const nav = (a) => !fuss(a) && a.closest('header, nav, [role=navigation]')
     const alle = [...document.querySelectorAll('a[href]')]
-    return { menue: alle.filter((a) => a.closest(nav)).map((a) => a.href), inhalt: alle.filter((a) => !a.closest(nav)).map((a) => a.href) }
+    return { menue: alle.filter(nav).map((a) => a.href), fusszeile: alle.filter(fuss).map((a) => a.href), inhalt: alle.filter((a) => !nav(a) && !fuss(a)).map((a) => a.href) }
   })
 }
 const s0 = await linksAuf(start)
 const menue = new Set(s0.menue.map((u) => norm(u)).filter((u) => u && eigen(u)))
+const fusszeile = new Set(s0.fusszeile.map((u) => norm(u)).filter((u) => u && eigen(u)))
 const inhalt = new Set(s0.inhalt.map((u) => norm(u)).filter(Boolean))
 for (const m of [...menue].filter((u) => !AUSSCHLUSS.test(u + '/')).slice(0, 25)) {
   try { const l = await linksAuf(m); for (const u of l.inhalt) inhalt.add(norm(u, m)) } catch {}
 }
-const ergebnis = seiten.map((u) => ({ url: u, weg: menue.has(u) ? 'menue' : inhalt.has(u) ? 'nur_inhalt' : 'ohne_weg', eltern: eltern(u) }))
+const ergebnis = seiten.map((u) => ({ url: u, weg: menue.has(u) ? 'menue' : fusszeile.has(u) ? 'nur_fusszeile' : inhalt.has(u) ? 'nur_inhalt' : 'ohne_weg', eltern: eltern(u) }))
 const zahl = (w) => ergebnis.filter((e) => e.weg === w).length
 fs.writeFileSync(out, JSON.stringify({ start: startN, gemessen: new Date().toISOString(), sitemaps: [...gelesen], sammlungen, menue_links: menue.size, seiten: ergebnis }, null, 1))
-console.log(`${ergebnis.length} Seiten aus der Sitemap: ${zahl('menue')} im Menü, ${zahl('nur_inhalt')} nur über Links im Text, ${zahl('ohne_weg')} ohne Weg von Start- oder Menüseiten`)
+console.log(`${ergebnis.length} Seiten aus der Sitemap: ${zahl('menue')} im Menü, ${zahl('nur_fusszeile')} nur in der Fußzeile, ${zahl('nur_inhalt')} nur über Links im Text, ${zahl('ohne_weg')} ohne Weg von Start- oder Menüseiten`)
 for (const e of ergebnis.filter((e) => e.weg !== 'menue')) console.log(`  ${e.weg.padEnd(10)} ${e.url}`)
 if (!seitenSet.size) console.log('Keine Sitemap gefunden: Seiten über Crawl (OpenSEO-Audit) abgleichen.')
 await b.close()

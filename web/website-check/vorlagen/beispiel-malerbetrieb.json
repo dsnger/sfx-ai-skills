@@ -29,7 +29,8 @@
    "adresse": "Musterstraße 1, 12345 Musterstadt",
    "web": "musteragentur.example"
   },
-  "ziel_aktion": "anfragen"
+  "ziel_aktion": "anfragen",
+  "beispiel": true
  },
  "gesamtbild": "Bei Google und in der Karte finden Sie Kunden in Musterstadt auf der ersten Seite, mit 4,8 Sternen. Auf dem Handy ist Ihr Anfrageformular aber kaum zu bedienen.",
  "aufgaben": [
@@ -301,9 +302,27 @@
      "stufe": "gut",
      "ergebnis": "Korrekt: stimmen mit Ihrem Impressum überein.",
      "beleg": "Abgleich mit Impressum"
+    },
+    {
+     "name": "Fotos",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
+    },
+    {
+     "name": "Leistungen im Profil",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
+    },
+    {
+     "name": "Beiträge",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
     }
    ],
-   "bedeutung": "In der Karte sieht man Sie früh. Ohne Zeiten weiß niemand, wann Sie erreichbar sind.",
+   "bedeutung": "Ohne Zeiten weiß niemand, wann Sie erreichbar sind.",
    "empfehlung": "Bürozeiten eintragen."
   },
   {
@@ -319,13 +338,13 @@
      "beleg": "Google-Profil"
     },
     {
-     "name": "Handwerkskammer",
+     "name": "Branchenverzeichnisse",
      "stufe": "gut",
      "ergebnis": "Korrekt: stimmt mit Ihrem Impressum überein.",
      "beleg": "Betriebssuche der Kammer, 04.12.2026"
     },
     {
-     "name": "Branchenbücher",
+     "name": "Allgemeine Verzeichnisse",
      "stufe": "ausbaufaehig",
      "ergebnis": "Veraltet: Gelbe Seiten nennt noch die alte Adresse „Altweg 5“.",
      "beleg": "Abfrage E1, 04.12.2026"
@@ -369,6 +388,12 @@
      "stufe": "gut",
      "ergebnis": "Offen: Ihre robots.txt sperrt keinen KI-Suchdienst.",
      "beleg": "robots.txt"
+    },
+    {
+     "name": "Preise korrekt",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: Der Betrieb nennt keine Preise, die KI-Antworten wurden dazu nicht ausgewertet.",
+     "beleg": "Festlegung vor dem Check"
     }
    ],
    "bedeutung": "Wer per KI nach einem Maler fragt, hört oft von Ihnen. Die alte Adresse aus dem Branchenbuch taucht dabei wieder auf.",
@@ -427,6 +452,12 @@
      "stufe": "ausbaufaehig",
      "ergebnis": "Kaum sichtbar: nur ein Link zum Google-Profil in der Fußzeile.",
      "beleg": "Startseite"
+    },
+    {
+     "name": "Andere Plattformen",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
     }
    ],
    "bedeutung": "Interessenten sehen zufriedene Kunden, aber erst bei Google.",
@@ -449,6 +480,18 @@
      "stufe": "ausbaufaehig",
      "ergebnis": "Fehlend: Ihr Instagram-Profil ist auf der Website nicht verlinkt.",
      "beleg": "Crawl von 24 Seiten"
+    },
+    {
+     "name": "Letzter Beitrag",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
+    },
+    {
+     "name": "Kontaktdaten im Profil",
+     "stufe": "nicht_pruefbar",
+     "ergebnis": "Nicht geprüft: nicht erhoben.",
+     "beleg": "Festlegung vor dem Check"
     }
    ],
    "bedeutung": "Ihre Projektbilder auf Instagram sieht nur, wer Sie dort sucht.",
@@ -678,6 +721,7 @@
    "Die Telefonleiste auf dem Handy nimmt viel Platz."
   ]
  },
+ "modernisierung": null,
  "neue_website_gruende": [],
  "ki": {
   "datum": "04.12.2026",
