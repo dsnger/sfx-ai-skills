@@ -262,6 +262,14 @@ def pruefen(a):
             r.f("einschaetzung", "„text“ fehlt: ein belegter Satz, warum dieser Weg für diese Website naheliegt")
     elif zeigt_angebot:
         r.f("einschaetzung", "fehlt: Die Angebotsseite braucht eine belegte Einschätzung (weg: reparieren, umziehen oder neu, dazu ein Satz mit Grund)")
+    al = d.get("alter")
+    if al is not None:
+        if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):
+            r.f("alter", "braucht seit im Format JJJJ-MM (erste Archivkopie einer heute noch geladenen Datei)")
+        else:
+            for k in ("was", "quelle"):
+                if not str(al.get(k) or "").strip():
+                    r.f("alter", f"„{k}“ fehlt: was ist so alt (z. B. Theme, Bibliothek) und woher stammt das Datum")
     prof = d.get("absender_profil")
     if not prof:
         r.w("absender_profil", "nicht gesetzt, der Renderer nimmt „neutral“")

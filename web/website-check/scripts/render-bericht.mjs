@@ -121,7 +121,10 @@ const gedeckelt = d.bereiche.some((b) => b.stufe === 'dringend') && Math.round(g
 const gesamt = gedeckelt ? 74 : Math.round(gesamtRoh)
 const gesamtStufe = stufeAus(gesamt)
 const wertVon = (id) => d.bereiche.find((b) => b.id === id)?.wert
-export const neueWebsite = websiteWert != null && (websiteWert < 60 || ((wertVon('eindruck') ?? 100) < 75 && (wertVon('abschluss') ?? 100) < 75))
+// Alter der Technik (d.alter.seit = „JJJJ-MM“, erste Archivkopie einer heute noch geladenen Datei): Untergrenze in Jahren zum Prüfdatum.
+const pruefDatum = (() => { const t = String(d.meta.datum_bericht || d.meta.datum_check || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})(?!.*\d{4})/); return t ? new Date(+t[3], +t[2] - 1, +t[1]) : new Date() })()
+export const alterJahre = (() => { const t = String(d.alter?.seit || '').match(/^(\d{4})-(\d{2})$/); if (!t) return null; return Math.floor(((pruefDatum.getFullYear() - +t[1]) * 12 + pruefDatum.getMonth() + 1 - +t[2]) / 12) })()
+export const neueWebsite = websiteWert != null && (websiteWert < 60 || ((wertVon('eindruck') ?? 100) < 75 && (wertVon('abschluss') ?? 100) < 75) || (alterJahre != null && alterJahre >= 5))
 
 /* ---------- Helfer ---------- */
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -451,6 +454,10 @@ if (angebot && d.angebot_zeigen !== false && ei?.weg) {
     if (args.includes('--versand')) process.exitCode = 1
   }
 }
+if (angebot && d.angebot_zeigen !== false && ei?.text && alterJahre != null && alterJahre >= 5 && !String(ei.text).includes(String(d.alter.seit).slice(0, 4))) {
+  console.error(`ACHTUNG: Die Technik ist mindestens ${alterJahre} Jahre alt (seit ${d.alter.seit}). Die Einschätzung sollte das mit Jahr nennen.`)
+  if (args.includes('--versand')) process.exitCode = 1
+}
 const einschaetzungBox = () => !ei?.weg ? '' : `<div class="box einschaetzung"><span class="label">${esc(angebot.einschaetzung_label || 'Unsere Einschätzung für Ihre Website')}</span><p class="box-titel">${esc(angebot.einschaetzung_titel?.[ei.weg] || EINSCHAETZUNG_TITEL[ei.weg])}</p><p>${esc(ei.text)}</p></div>`
 const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', `
   <h2 class="angebot-titel">${esc(angebot.titel)}</h2>
@@ -477,7 +484,7 @@ await writeFile(outBase + '.html', html)
   for (const f of schriften) await copyFile(f.datei, resolve(dirname(outBase), 'assets/fonts', f.name))
   if (logoDatei && (await exists(logoDatei))) await copyFile(logoDatei, resolve(dirname(outBase), 'assets', logoName))
 }
-console.log(`HTML: ${outBase}.html  (Gesamtwert ${gesamt}${gedeckelt ? ' gedeckelt' : ''}, Website ${websiteWert}, neue Website ${neueWebsite}, ${d.bereiche.map((b) => `${b.id} ${b.wert}`).join(', ')})`)
+console.log(`HTML: ${outBase}.html  (Gesamtwert ${gesamt}${gedeckelt ? ' gedeckelt' : ''}, Website ${websiteWert}, neue Website ${neueWebsite}${alterJahre != null ? `, Technik mind. ${alterJahre} Jahre` : ''}, ${d.bereiche.map((b) => `${b.id} ${b.wert}`).join(', ')})`)
 
 try {
   const require = createRequire(import.meta.url)
