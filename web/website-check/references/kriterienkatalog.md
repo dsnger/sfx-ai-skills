@@ -187,6 +187,8 @@ Inhalte hinter der Cookie-Zustimmung in beiden Zuständen messen. Ein Widget, da
 | Letzter Beitrag ⛔ | jünger als 1 Monat (Saison) bzw. 2 Monate | 1 bis 6 Monate | älter als 6 Monate, Profil wirkt verlassen |
 | Kontaktdaten im Profil | wie Impressum | fehlen | abweichend |
 
+Messung automatisch (Ablauf, Schritt 3): Instagram und TikTok über die OpenSEO-Parser, YouTube über den RSS-Feed. Gewertet wird der aktivste Kanal; ruht ein verlinkter Kanal länger als 6 Monate, höchstens 1,5 Punkte beim letzten Beitrag.
+
 ## Inhalt und Preise (W)
 
 | Prüfpunkt | Gut | Ausbaufähig | Dringend |
