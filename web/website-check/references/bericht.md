@@ -28,12 +28,25 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 
 Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern.
 
-## Kurzbericht und Weg zum Angebot
+## Langbericht und Kurzbericht
 
-- `--kurz` erzeugt aus demselben Datenblatt einen Kurzbericht (`…-kurz.pdf`): Übersicht, Aufgabenliste, KI-Seite, Angebotsseite (mit Angebot 4 Seiten, neutral 3). Verweise auf Belege und Protokoll lauten dort „im ausführlichen Bericht“. Der Langbericht bleibt vollständig.
-- Seite 1 erklärt beide Werte direkt am Kasten („Ihr Gesamtwert: Website, Google, Bewertungen, KI“, „Davon Ihre Website: Texte, Technik, Buchung“). Die Erklärung gehört nicht nur ins Methodenkapitel.
-- Hat der Absender ein Angebot, endet die Übersicht mit einem Angebotskasten (`angebot.kurz`): beide Wege mit „ab“-Preis (`wege[].preis_ab`, leer = `ohne_preis`) und ein Knopf, der eine vorbereitete E-Mail öffnet (an `absender.email_angebot`, sonst `absender.email`). Ziel: Preis anfragen ohne Termin. Ein Telefon-Hinweis ist Zusatz, kein Muss.
-- Seite 1 hat drei klar getrennte Segmente: Kopf mit Werten, Tabelle mit Fußnoten (Skala, Marke „Website“, „vorläufig“, „Unterbrochen“), Angebotskasten. Kein Inhaltsverzeichnis auf Seite 1: Die Bereichsnamen in der Tabelle springen zum Kapitel, das PDF hat Lesezeichen. Vorläufige Bereiche tragen die Marke „vorläufig“ direkt in ihrer Zeile.
+Jeder Check wird als Lang- und als Kurzbericht ausgeliefert, beide aus demselben Datenblatt.
+
+- Langbericht: alle Kapitel mit Prüfpunkt-Tabellen, Methode („So haben wir geprüft“), Belegen und Abfrageprotokoll.
+- Kurzbericht (`--kurz`, Datei `…-kurz.pdf`): Übersicht, Aufgabenliste, „Ihre Website kurz gefasst“ und „Ihr Auftritt im Netz kurz gefasst“ (je Bereich ein gleich gebauter Kasten mit Wert, Stufe, Bedeutung und Empfehlung), dann die Angebotsseite. Mit Angebot 5 Seiten, neutral 4. Methode, Belege und Protokoll fehlen; beide Kurzfassungsseiten verweisen auf den ausführlichen Bericht.
+
+## Seite 1 und Weg zum Angebot
+
+- Seite 1 zeigt Website-Wert und Gesamtwert gleichrangig nebeneinander, jeweils mit einem Satz, was dazu zählt. Die Erklärung gehört nicht nur ins Methodenkapitel.
+- Hat der Absender ein Angebot, endet die Übersicht mit einem dunklen Kasten (`angebot.kurz`): ein Satz, dass wir auf Wunsch ein Angebot erstellen (Umsetzung der Aufgaben oder neue Website), rechts Name, Telefon und E-Mail (E-Mail öffnet eine vorbereitete Nachricht an `absender.email_angebot`, sonst `absender.email`). Keine Entscheidungswege, keine Preise, keine Knöpfe mit Sprung innerhalb des PDFs als Hauptweg.
+- Auch der Kasten unter der Aufgabenliste (`angebot.hinweis_aufgaben`) nennt den Kontakt direkt.
+- Die Angebotsseite steht vor „So haben wir geprüft“. Sie bleibt schlicht: Einleitung, ein bis zwei Absätze (`angebot.absaetze`), Kontaktkasten (`cta_titel`, `cta_text`). Keine Wege-Karten, kein Vergleich, keine Zeitangaben zum Gespräch und keine Selbstverständlichkeiten (etwa dass der Bericht dem Kunden gehört).
+- Seite 1 hat drei klar getrennte Segmente: Kopf mit Werten, Tabelle mit Fußnoten (Skala, Website-Bereiche, „vorläufig“, „Unterbrochen“), Angebotskasten. Kein Inhaltsverzeichnis auf Seite 1: Die Bereichsnamen in der Tabelle springen zum Kapitel, das PDF hat Lesezeichen.
+
+## Bereichsseiten
+
+- Oben eine freie Urteilszeile (Wert, Stufe, Kernsatz), darunter zwei getrennte Karten „Was das für Sie bedeutet“ und „Unsere Empfehlung“.
+- Danach direkt die Prüfpunkt-Tabelle, ohne eigene Überschrift. Der Verweis auf die Belege steht klein als Fußnote unter der Tabelle.
 
 ## Fundstellen
 
@@ -93,4 +106,4 @@ Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst
 
 - Per E-Mail an die Adresse aus der Anfrage, als PDF. Kein Versand an Dritte, kein Absender- oder Partnerbezug im Dateinamen.
 - Der Bericht gehört dem Kunden. Ein Angebot gibt es nur auf Wunsch; die Angebotsseite ist zurückhaltend und als freiwillig gekennzeichnet.
-- Gespräch (30 Minuten, auf Wunsch): Gesamtbild in zwei Minuten, drei Aufgaben, KI-Antworten gemeinsam ansehen, was der Kunde selbst macht und wo Hilfe sinnvoll ist, Angebot nur auf Nachfrage.
+- Gespräch auf Wunsch: Gesamtbild, drei Aufgaben, KI-Antworten gemeinsam ansehen, was der Kunde selbst macht und wo Hilfe sinnvoll ist, Angebot nur auf Nachfrage. Im Bericht keine Dauer und kein „kostenlos“ nennen.

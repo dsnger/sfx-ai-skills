@@ -84,7 +84,7 @@ python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
 python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json
 node scripts/render-bericht.mjs        <kundenordner>/check-daten.json            # verweigert bei Fehlern
 node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand  # vor dem Versand, auch Warnungen blockieren
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand --kurz  # zusätzlich der Kurzbericht
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand --kurz  # immer zusätzlich der Kurzbericht
 ```
 
 Die Ausgabe nennt Gesamtwert, Website-Wert, Deckel, Empfehlung „Neue Website“ und die Werte je Bereich. Seitenzahl prüfen; bei „ACHTUNG“ Text kürzen. PDF und HTML selbst ansehen.

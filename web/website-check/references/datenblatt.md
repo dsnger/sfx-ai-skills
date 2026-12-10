@@ -26,8 +26,8 @@ Einzige Quelle für den Bericht. Angelegt mit `scripts/datenblatt.py neu`, gefü
 | `umfeld` | wer bei den Standard-Suchen vorn steht |
 | `aufgaben` | `{top, titel, warum, wer: selbst|hilfe, bereich}`; genau 3 mit `top: true`, `warum` nur dort nötig |
 | `eindruck` | `{text, punkte[], forschung[{befund, studie}]}`, ohne Punkte |
-| `modernisierung` | Pflicht, wenn die Empfehlung „Neue Website“ greift: `reparieren`, `umziehen`, `neu` (je ein belegter Satz, was dieser Weg für genau diese Website bedeutet) und `fazit` (Einschätzung mit Grund). Die Angebotsseite zeigt den Vergleich vor den Angeboten |
-| `neue_website_gruende` | Nur noch Ersatz, wenn `modernisierung` fehlt: 3 bis 5 belegte Gründe |
+| `modernisierung` | Wenn die Empfehlung „Neue Website“ greift: `reparieren`, `umziehen`, `neu` (je ein belegter Satz, was dieser Weg für genau diese Website bedeutet) und `fazit` (Einschätzung mit Grund). Optional und nur zur internen Einschätzung: Der Bericht zeigt den Vergleich nicht |
+| `neue_website_gruende` | Optional, intern: 3 bis 5 belegte Gründe |
 
 ## Bereiche
 
