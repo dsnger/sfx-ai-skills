@@ -69,6 +69,12 @@ Dazu: OpenSEO `run_site_audit` (bis 100 Seiten), `get_audit_issues`, `get_audit_
 
 Einträge gegen das Impressum, Verzeichnisse laut Branchenprofil plus allgemeine. Google-Treffer zu den Verzeichnissen auswerten, nach Inhaber- und Firmenname suchen. Jede Abweichung mit Screenshot oder gespeichertem HTML belegen.
 
+Alles automatisch, ohne Login und ohne Handarbeit des Auftraggebers:
+
+- Google-Profil: `get_business_profile`, `get_business_reviews` (Antworten des Inhabers wörtlich speichern), `get_business_updates` für das Datum des neuesten Beitrags.
+- Social-Media-Profile: Links aus dem Quelltext der Startseite. Instagram über OpenSEO `scrape_page` mit `parser: "instagram-profile"` (Bio, Links, Beitragszahl, neueste Beiträge mit Datum; angepinnte Beiträge `is_pinned` beim neuesten Beitrag überspringen). TikTok über `parser: "tiktok-profile"`. YouTube über den RSS-Feed `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` im Browser. Ergebnis als `belege/social-<datum>.json`.
+- Was so nicht abrufbar ist (etwa Facebook- oder LinkedIn-Beiträge hinter Anmeldung), steht unter `nicht_geprueft`, nie als Bitte an den Auftraggeber.
+
 ### 4. KI-Läufe 2 und 3, Auswertung
 
 Mit mindestens 2 Stunden Abstand. `get_ai_visibility_results` je Lauf, `export_ai_visibility_data` als JSON. Auswertung je Frage und Dienst mit Wortlaut aller Läufe (`ki/auswertung.json`), Zitate mit `observationId`.
