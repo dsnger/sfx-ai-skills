@@ -466,7 +466,7 @@ const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', 
   ${einschaetzungBox()}
   <div class="cta"><div><p class="cta-titel">${esc(angebot.cta_titel)}</p><p>${esc(angebot.cta_text)}</p></div>${kontaktBlock()}</div>
   ${angebot.kleingedrucktes ? `<p class="angebot-schluss">${esc(angebot.kleingedrucktes)}</p>` : ''}
-  ${angebot.weiterempfehlung ? `<p class="angebot-empfehlung">${esc(angebot.weiterempfehlung)}</p>` : ''}
+  ${angebot.weiterempfehlung ? `<p class="angebot-empfehlung">${esc(angebot.weiterempfehlung)}${angebot.weiterempfehlung_link ? `<br><a href="${esc(angebot.weiterempfehlung_link)}">${esc(angebot.weiterempfehlung_link_text || String(angebot.weiterempfehlung_link).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : ''}</p>` : ''}
 `, { band: false })
 
 const html = `<!doctype html>

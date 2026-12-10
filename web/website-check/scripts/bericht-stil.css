@@ -270,7 +270,8 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 .weg .liste { margin-top: 2mm; font-size: 9pt; }
 .preis { margin-top: 2mm; font: 700 10.5pt var(--font-head); }
 .angebot-schluss { margin-top: 4mm; font-size: 8.4pt; color: var(--text-muted); }
-.angebot-empfehlung { font-size: 8.4pt; color: var(--text-muted); }
+.angebot-empfehlung { margin-top: 7mm; font-size: 8.4pt; color: var(--text-muted); }
+.angebot-empfehlung a { color: inherit; text-decoration: underline; }
 
 /* Seite 1: Website-Wert und Gesamtwert gleichrangig nebeneinander, Gesamtbild darunter */
 .urteil.zwei { grid-template-columns: 1fr 1fr; gap: 10mm; }
