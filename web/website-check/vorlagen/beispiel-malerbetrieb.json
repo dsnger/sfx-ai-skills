@@ -922,5 +922,24 @@
    "ergebnis": "Formular auf dem Handy nicht nutzbar",
    "datei": "website/"
   }
- ]
+ ],
+ "system": {
+  "name": "WordPress",
+  "beschreibung": null,
+  "id": "wordpress",
+  "art": "cms",
+  "version": "6.9",
+  "sicher": true,
+  "merkmale": [
+   "Generator-Tag „WordPress 6.9“",
+   "Pfad /wp-content/ (64× im Quelltext)",
+   "Pfad /wp-includes/ (3× im Quelltext)"
+  ],
+  "zusatz": [],
+  "technik": [
+   "Server: nginx"
+  ],
+  "beleg": "Abruf der Startseite mit Server-Kopfzeilen, 04.12.2026: Generator-Tag „WordPress 6.9“; Pfad /wp-content/; Pfad /wp-includes/",
+  "datum": "04.12.2026"
+ }
 }

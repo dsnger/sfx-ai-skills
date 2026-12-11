@@ -234,6 +234,21 @@ def texte(d):
         yield f"KI-Zitat {z.get('dienst')} {z.get('frage')}", z.get("kommentar", "")
 
 
+def system_zugang(sy, cfg):
+    """betreut | mit_zugang | nicht | None (Absender ohne angebot.systeme). Einträge: System-id oder Art; id vor Art."""
+    if not cfg:
+        return None
+    if isinstance(cfg, list):
+        cfg = {"betreut": cfg, "sonst": "nicht", "unbekannt": "nicht"}
+    if not sy or not sy.get("sicher"):
+        return cfg.get("unbekannt") or "nicht"
+    for schluessel in (sy.get("id"), sy.get("art")):
+        for k in ("betreut", "mit_zugang", "nicht"):
+            if str(schluessel or "").lower() in [str(x).lower() for x in cfg.get(k) or []]:
+                return k
+    return cfg.get("sonst") or "nicht"
+
+
 def pruefen(a):
     d = lade(a.datei)
     r = Bericht()
@@ -264,6 +279,30 @@ def pruefen(a):
             r.f("einschaetzung", "„text“ fehlt: ein belegter Satz, warum dieser Weg für diese Website naheliegt")
     elif zeigt_angebot:
         r.f("einschaetzung", "fehlt: Die Angebotsseite braucht eine belegte Einschätzung (weg: reparieren, umziehen oder neu, dazu ein Satz mit Grund)")
+    # System der Website (CMS, Baukasten, Shop …): Pflicht, automatisch mit scripts/system.py. Steuert das Angebot.
+    sy = d.get("system")
+    if not isinstance(sy, dict):
+        r.f("system", "fehlt: python3 scripts/system.py <url> --aus <kundenordner>/belege --datenblatt <datei> (bei Sperre --browser oder --html)")
+    else:
+        if sy.get("sicher") and not str(sy.get("name") or "").strip():
+            r.f("system", "„sicher“ ohne „name“")
+        if not sy.get("sicher") and sy.get("name"):
+            r.f("system", "„name“ nur, wenn sicher erkannt (mindestens zwei Merkmale oder Generator-Tag eines Desktop-Editors); sonst null und „vermutung“")
+        if sy.get("sicher") and not sy.get("merkmale"):
+            r.f("system", "„merkmale“ fehlen: woran das System erkannt wurde")
+        if not str(sy.get("beleg") or "").strip():
+            r.f("system", "„beleg“ fehlt (Quelle und Datum)")
+        if sy.get("id") and sy.get("id") != "wordpress":
+            for b in d.get("bereiche", []):
+                for p in b.get("pruefpunkte", []):
+                    if p.get("name") == "Benutzernamen öffentlich" and p.get("stufe") not in ("entfaellt", "nicht_pruefbar"):
+                        r.w(b["id"], f"„Benutzernamen öffentlich“ gilt nur für WordPress, System ist {sy['name']}: entfaellt")
+        # Angebot nach System: Stufe „nicht“ ohne eigene Ersatztexte zeigt die Standardtexte (Absender pflegen).
+        cfg = (lade(prof_datei).get("angebot") or {}) if prof_datei else {}
+        zugang = system_zugang(sy, cfg.get("systeme"))
+        ersatz = {"nicht": "nicht_betreut", "mit_zugang": "mit_zugang"}.get(zugang)
+        if zeigt_angebot and ersatz and not ((cfg.get(ersatz) or {}).get("einleitung") or "").strip():
+            r.w("system", f"Stufe „{zugang}“, aber angebot.{ersatz}.einleitung im Absender fehlt: Die Angebotstexte passen nicht zum System")
     al = d.get("alter")
     if al is not None:
         if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):

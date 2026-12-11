@@ -54,7 +54,7 @@ Creates `check-daten.json` from `vorlagen/check-daten.vorlage.json` with the 12 
 
 ## Step 2: Measure (two calendar days)
 
-Follow `references/ablauf.md`. In short: OpenSEO project per customer (tracker paused right after saving), searches and map on day 1 and day 2, at least 3 AI runs ≥ 2 h apart with exported raw answers, site audit and Lighthouse via OpenSEO, the website scripts in `scripts/` (page selection, readability, layout at 320–1920 px, axe, keyboard, tel/mailto, motion), W3C validator, headers, robots.txt, sitemap, consent and CMS version via the German browser, profile, reviews, directories, social media. Look at every screenshot yourself, phone and desktop. Store every raw result under `<kundenordner>/belege/` or `ki/`.
+Follow `references/ablauf.md`. In short: detect the website's system first (`scripts/system.py`: CMS, site builder, shop, desktop editor, with evidence; via the German browser with `--js`/`--browser` if the domain is blocked here), OpenSEO project per customer (tracker paused right after saving), searches and map on day 1 and day 2, at least 3 AI runs ≥ 2 h apart with exported raw answers, site audit and Lighthouse via OpenSEO, the website scripts in `scripts/` (page selection, readability, layout at 320–1920 px, axe, keyboard, tel/mailto, motion), W3C validator, headers, robots.txt, sitemap, consent and CMS version via the German browser, profile, reviews, directories, social media. Look at every screenshot yourself, phone and desktop. Store every raw result under `<kundenordner>/belege/` or `ki/`.
 
 ## Step 3: Score and write
 
@@ -96,6 +96,7 @@ Drastically reduced; same content always looks the same; one status element (dot
 | `scripts/datenblatt.py` | `neu`, `ergaenzen`, `pruefen` (stdlib only) |
 | `scripts/render-bericht.mjs`, `bericht-stil.css`, `formular.py` | report HTML/PDF, styles, PDF form fields and page check |
 | `scripts/vorpruefung.mjs` | local pre-flight |
+| `scripts/system.py` | detects the website's system (CMS, builder, shop, editor) with evidence, writes `system` into the data sheet |
 | `scripts/hauptseiten.mjs`, `eindruck_auswerten.py`, `layout.mjs`, `messen.mjs`, `fokus.mjs`, `ohne-banner.mjs`, `karten.mjs`, `navigation.mjs`, `gliederung.py` | website measurements |
 | `profile/allgemein.json`, `absender/neutral.json` | neutral branch and sender profile |
 | `absender/vorlage.json` | empty schema for a branded sender (copy into the data folder) |
@@ -117,4 +118,5 @@ Drastically reduced; same content always looks the same; one status element (dot
 | Card with linked headline and a "Details" button that does nothing | Either the whole card is the link (pointer everywhere) or only the headline, then no button; a dead button is urgent |
 | Sub-page (e.g. team, knowledge articles) only in the sitemap | Every structural page needs a way in from the menu, sub-pages via a dropdown of their parent |
 | Logo underlines or changes color on hover | The logo never changes on hover, even when it is text |
+| Offering "Reparieren" for any website | The sender rates systems by accessibility (`angebot.systeme`: `betreut`, `mit_zugang` = needs repository or raw files, `nicht`); for `nicht` the offer texts come from `angebot.nicht_betreut` (e.g. advising the current provider; a move only as an option) |
 | "Fanden wir nicht" after a glance | Full-text search on all linked pages first |

@@ -28,6 +28,9 @@
 // Gesamtwert = je zur Hälfte Website und Umfeld; ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
 // Dann zeigt die Angebotsseite zuerst den Vergleich Reparieren, Umziehen, Neu bauen (Feld modernisierung).
+// System (Feld system, scripts/system.py): Fakt im Technik-Kapitel ohne Punkte. Der Absender ordnet Systeme in angebot.systeme
+// als betreut, mit_zugang oder nicht ein; bei „nicht“ gelten die Texte aus angebot.nicht_betreut und „reparieren“ ist nicht möglich,
+// bei „mit_zugang“ die Texte aus angebot.mit_zugang (Reparieren nur mit Repository oder Rohdateien).
 //
 // PDF über Playwright (Chromium), falls installiert. Sonst HTML mit Chrome drucken:
 //   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
@@ -83,7 +86,29 @@ const brancheDatei = d.branchenprofil ? await finde('profile', d.branchenprofil)
 const branche = brancheDatei ? JSON.parse(await readFile(brancheDatei, 'utf8')) : {}
 for (const [k, v] of Object.entries({ ...(branche.meta || {}), ...(profil.meta || {}) })) if (d.meta[k] == null || d.meta[k] === '') d.meta[k] = v
 if (d.marke == null) d.marke = profil.marke !== false
-const angebot = profil.angebot?.titel ? profil.angebot : null // leere Vorlage = keine Angebotsseite
+// System der Website (Feld system, aus scripts/system.py) und Zugänglichkeit für den Absender (angebot.systeme):
+//   {"betreut": [...], "mit_zugang": [...], "nicht": [...], "sonst": "nicht", "unbekannt": "mit_zugang"}
+// Einträge sind System-ids (wordpress, typo3 …) oder Arten (cms, baukasten, shop, framework, editor); die id gilt vor der Art.
+// betreut = Reparieren möglich. mit_zugang = Reparieren nur mit Repository oder Rohdateien (Texte aus angebot.mit_zugang).
+// nicht = wir setzen im System nicht selbst um (Texte aus angebot.nicht_betreut, etwa Beratung des bisherigen Dienstleisters). Eine reine Liste gilt als betreut, Rest nicht.
+const sys = d.system || null
+const sysCfg = (() => { const c = profil.angebot?.systeme; if (!c || (Array.isArray(c) && !c.length)) return null; return Array.isArray(c) ? { betreut: c, sonst: 'nicht', unbekannt: 'nicht' } : c })()
+const klein = (l) => (l || []).map((x) => String(x).toLowerCase())
+const systemZugang = !sysCfg ? null : !sys?.sicher ? (sysCfg.unbekannt || 'nicht')
+  : (() => { for (const schluessel of [sys.id, sys.art]) for (const k of ['betreut', 'mit_zugang', 'nicht']) if (klein(sysCfg[k]).includes(String(schluessel || '').toLowerCase())) return k; return sysCfg.sonst || 'nicht' })()
+const systemBetreut = systemZugang == null ? null : systemZugang !== 'nicht'
+const systemName = sys?.sicher ? sys.name : null
+const ersetzeSystem = (v) => typeof v === 'string' ? v.replaceAll('{system}', systemName || 'einem System, das von außen nicht sicher erkennbar ist').replaceAll('{systeme}', profil.angebot?.systeme_name || klein(sysCfg?.betreut).join(', '))
+  : Array.isArray(v) ? v.map(ersetzeSystem) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ersetzeSystem(x)])) : v
+// Leere Felder (aus der Vorlage) überschreiben nichts.
+const gefuellt = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && (typeof v !== 'object' || (Array.isArray(v) ? v.length : Object.values(v).some(Boolean)))).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? gefuellt(v) : v]))
+const ersatzSchluessel = systemZugang === 'nicht' ? 'nicht_betreut' : systemZugang === 'mit_zugang' ? 'mit_zugang' : null
+const nb = ersatzSchluessel ? gefuellt(profil.angebot?.[ersatzSchluessel]) : {}
+if (ersatzSchluessel && !Object.keys(nb).length) console.warn(`WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
+const angebot = !profil.angebot?.titel ? null // leere Vorlage = keine Angebotsseite
+  : ersetzeSystem(Object.keys(nb).length
+    ? { ...profil.angebot, ...nb, kurz: { ...(profil.angebot.kurz || {}), ...(nb.kurz || {}) }, hinweis_aufgaben: { ...(profil.angebot.hinweis_aufgaben || {}), ...(nb.hinweis_aufgaben || {}) } }
+    : profil.angebot)
 if (!angebot) d.angebot_zeigen = false
 
 /* ---------- Bewertung ---------- */
@@ -381,7 +406,12 @@ const bereichKarte = (b) => `
     ${K[anhangVon(b)] ? `<p class="tabelle-fuss">Belege und Details: <a href="#beleg-${b.id}">Kapitel ${pad(K[anhangVon(b)].nr)}, ${esc(b.name)}</a></p>` : ''}
   </article>`
 const eindruckKasten = () => d.eindruck ? `<aside class="eindruck box"><div class="eindruck-kopf"><h3>Unser Eindruck</h3><span class="hinweis">Einschätzung eines geübten Nutzers, ohne Punkte</span></div><p>${esc(d.eindruck.text)}</p>${d.eindruck.punkte?.length ? `<ul class="liste">${d.eindruck.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${d.eindruck.forschung?.length ? `<h4 class="forschung-kopf">Gemessen und eingeordnet</h4><ul class="liste forschung">${d.eindruck.forschung.map((x) => `<li><span>${esc(x.befund)}</span> <span class="studie">${esc(x.studie)}</span></li>`).join('')}</ul>` : ''}</aside>` : ''
-const extra = { ki: kiAntworten, eintraege: eintragListe, eindruck: eindruckKasten }
+// System der Website als Fakt im Technik-Kapitel, ohne Punkte: Name, Art, Version, woran erkannt.
+const SYSTEM_ART = { cms: 'Content-Management-System (CMS)', baukasten: 'Homepage-Baukasten (Website-Builder)', shop: 'Shopsystem', framework: 'Web-Framework', editor: 'Desktop-Editor, erzeugt statische HTML-Seiten' }
+const systemFakt = () => !sys ? '' : `<p class="system-fakt"><b>System Ihrer Website:</b> ${sys.sicher
+  ? `${esc(sys.name)}${sys.version ? ' ' + esc(sys.version) : ''}, ${esc(SYSTEM_ART[sys.art] || sys.beschreibung || '')}${sys.zusatz?.length ? ` mit ${sys.zusatz.map(esc).join(', ')}` : ''}. Erkannt an: ${(sys.merkmale || []).slice(0, 2).map((x) => esc(x.replace(/ \(\d+× im Quelltext\)/, ''))).join(', ')}.`
+  : 'nicht sicher erkennbar, der Quelltext nennt kein eindeutiges Merkmal.'} <span class="klein">Ohne Punkte.</span></p>`
+const extra = { ki: kiAntworten, eintraege: eintragListe, eindruck: eindruckKasten, technik: systemFakt }
 const sBereiche = KAPITEL.filter((k) => k.bs).map((k) => seite(k.key, k.bs.map((b) => bereichKarte(b) + (extra[b.id] ? extra[b.id]() : '')).join(''))).join('')
 
 /* ---------- Kurzbericht: alle Bereiche kurz gefasst ---------- */
@@ -445,10 +475,12 @@ function vergleichHtml() {
 }
 // Einschätzung für diese Website (Pflicht bei Angebotsseite): Reparieren, Umziehen oder Neu bauen, mit einem belegten Satz.
 // Die Regel „Neue Website“ gibt die Richtung vor. Wer abweicht, begründet es in einschaetzung.grund_abweichung.
-const EINSCHAETZUNG_TITEL = { reparieren: 'Reparieren und optimieren lohnt sich', umziehen: 'Ein Umzug auf eine neue Gestaltung ist naheliegender', neu: 'Eine neue Website ist naheliegender' }
+const EINSCHAETZUNG_TITEL = { reparieren: 'Reparieren und optimieren lohnt sich', umziehen: systemBetreut === false ? 'Ein Umzug in ein neues System ist naheliegender' : 'Ein Umzug auf eine neue Gestaltung ist naheliegender', neu: 'Eine neue Website ist naheliegender' }
 const ei = d.einschaetzung
 if (angebot && d.angebot_zeigen !== false && ei?.weg) {
-  const passt = neueWebsite ? ei.weg !== 'reparieren' : ei.weg === 'reparieren'
+  // Nicht betreutes System: Jeder Weg ist möglich (Optimieren im bestehenden System mit dem bisherigen Dienstleister,
+  // Umzug oder Neubau); die Texte dazu kommen aus angebot.nicht_betreut, auch einschaetzung_titel.
+  const passt = systemBetreut === false ? true : neueWebsite ? ei.weg !== 'reparieren' : ei.weg === 'reparieren'
   if (!passt && !String(ei.grund_abweichung || '').trim()) {
     console.error(`ACHTUNG: Einschätzung „${ei.weg}“ widerspricht der Regel „Neue Website“ (${neueWebsite ? 'greift' : 'greift nicht'}). Weg anpassen oder einschaetzung.grund_abweichung begründen.`)
     if (args.includes('--versand')) process.exitCode = 1

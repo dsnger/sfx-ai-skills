@@ -47,7 +47,20 @@ Siehe SKILL.md, Schritt 0. Dann Art der Website festlegen (Ziel-Aktion, Angebots
 
 ### 2. Website messen
 
-Im Arbeitsordner mit installiertem `playwright` und `axe-core`:
+Zuerst das **System der Website** (CMS, Baukasten, Shop, Desktop-Editor), denn es steuert, welche Prüfpunkte gelten und welches Angebot möglich ist:
+
+```bash
+python3 scripts/system.py https://www.example.com --aus <kundenordner>/belege --datenblatt <kundenordner>/check-daten.json
+```
+
+Das Skript liest nur die öffentliche Startseite: Generator-Tag, typische Pfade (`/wp-content/`, `/typo3conf/`, `/typo3temp/`, `/_assets/<Prüfsumme>/`, `/media/jui/` …), Server-Kopfzeilen (`X-Powered-By`, `Link: api.w.org`, `X-Drupal-Cache` …) und Cookie-Namen (`fe_typo_user`, `wordpress_` …). „Sicher“ nur mit zwei unabhängigen Merkmalen, davon eins stark (bei Desktop-Editoren wie Freeway reicht das Generator-Tag, weil es das einzige Merkmal ist). Sonst steht `name: null` und „nicht sicher erkennbar“ im Bericht, mit `vermutung` nur intern. Rohbeleg: `belege/system-<datum>.json`.
+
+Ist die Domain aus der Arbeitsumgebung gesperrt, nichts an der Umgebung ändern, sondern:
+
+1. **Browser mit deutscher IP** (ohnehin für die Consent-Messung offen): Startseite öffnen, `python3 scripts/system.py --js` ausgeben und das Skript im Browser ausführen (etwa `javascript_tool`). Es holt Quelltext und Kopfzeilen derselben Adresse und liefert nur die Zeilen mit Merkmalen. Rückgabe unverändert als `belege/system-browser-<datum>.json` speichern, dann `system.py <url> --browser <datei> --aus … --datenblatt …`.
+2. **OpenSEO** `scrape_page` mit `includeHtml: true` (gerenderter Quelltext, ohne Kopfzeilen): HTML speichern, dann `system.py <url> --html <datei> --quelle "OpenSEO scrape_page" …`.
+
+Danach im Arbeitsordner mit installiertem `playwright` und `axe-core`:
 
 ```bash
 node scripts/hauptseiten.mjs https://www.example.com <kundenordner>/belege/hauptseiten.json [--angebot wort1,wort2] # Seitenauswahl, Lesbarkeit, Gliederung
