@@ -339,7 +339,7 @@ const kiSumme = () => {
   const off = d.ki.fragen.filter(kiOffen), nam = d.ki.fragen.filter((f, i) => !kiOffen(f, i))
   const z = (fs, ok) => [fs.reduce((s, f) => s + d.ki.dienste.filter((x) => ok.includes(f.ergebnisse[x])).length, 0), fs.length * d.ki.dienste.length]
   const [og, on] = z(off, ['genannt', 'richtig']), [nr, nn] = z(nam, ['richtig'])
-  return (on || nn) ? `${on ? `<b>Offene Fragen: ${og} von ${on} Antworten nennen Sie.</b> ` : ''}${nn ? `<b>Fragen mit Ihrem Namen: ${nr} von ${nn} richtig.</b> ` : ''}` : ''
+  return (on || nn) ? `${on ? `<b>Offene Fragen: in ${og} von ${on} Feldern in allen Läufen genannt.</b> ` : ''}${nn ? `<b>Fragen mit Ihrem Namen: ${nr} von ${nn} Feldern in allen Läufen richtig.</b> ` : ''}` : ''
 }
 const kiAntworten = () => `
   <h3>Die Antworten im Einzelnen</h3>
@@ -409,7 +409,7 @@ const sMethode = seite('methode', `
     <li>Google-Platzierungen: zwei Abfragen an zwei Tagen, Standort ${esc(m.ort)}, Handy, Deutsch. Bei Abweichung nennen wir beide Plätze und werten den schlechteren. Ihre eigene Suche kann abweichen.</li>
     <li>KI-Antworten haben wir automatisch und mehrfach abgefragt, Perplexity über die Schnittstelle, die anderen Dienste so, wie Endkunden sie sehen. Es zählt nur, was in allen Läufen gleich war. Antworten ändern sich laufend.</li>
     <li>Auf Ihrer Website prüfen wir die Startseite, die doppelt zählt, und bis zu 12 Hauptseiten aus Menü und Angebot. Jeder Mangel kostet Punkte, je nach Anteil der betroffenen Seiten in halben Punkten.</li>
-    <li>Jede Aussage verweist auf eine Abfrage im Protokoll (${kapNr('protokoll')}). Rohdaten senden wir Ihnen auf Wunsch.</li>
+    <li>Jede Aussage zu Platzierungen und KI-Antworten verweist auf eine Abfrage im Protokoll (${kapNr('protokoll')}). Rohdaten senden wir Ihnen auf Wunsch.</li>
   </ul></section><section>
   <h3>Was wir nicht geprüft haben</h3>
   <ul class="liste">${d.nicht_geprueft.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section></div>
@@ -417,7 +417,7 @@ const sMethode = seite('methode', `
     <div><p class="cta-titel">Fragen zum Bericht?</p><p>${esc(m.gespraech || 'Fragen Sie uns oder sprechen Sie uns an. Gerne beraten wir Sie zu Optimierungsmaßnahmen.')}</p></div>
     <div class="cta-rechts">${[`<b>${esc(a.name)}</b>`, a.telefon ? `<span>${esc(a.telefon)}</span>` : '', a.email ? `<span>${esc(a.email)}</span>` : ''].filter(Boolean).join('')}</div>
   </div>
-  <p class="klein" style="margin-top:3mm">Der Bericht gehört Ihnen, auch wenn Sie nichts weiter beauftragen. ${esc(m.weitergabe || 'Wir geben ihn an niemanden weiter.')} Vorabeinschätzung ohne Gewähr, nur aus öffentlich abrufbaren Daten.</p>
+  <p class="klein" style="margin-top:3mm">${esc(m.weitergabe || 'Wir geben diesen Bericht an niemanden weiter.')} Vorabeinschätzung ohne Gewähr, nur aus öffentlich abrufbaren Daten.</p>
 `)
 
 /* ---------- 10-11 Anhang ---------- */
