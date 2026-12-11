@@ -417,7 +417,7 @@ const sMethode = seite('methode', `
     <div><p class="cta-titel">Fragen zum Bericht?</p><p>${esc(m.gespraech || 'Fragen Sie uns oder sprechen Sie uns an. Gerne beraten wir Sie zu Optimierungsmaßnahmen.')}</p></div>
     <div class="cta-rechts">${[`<b>${esc(a.name)}</b>`, a.telefon ? `<span>${esc(a.telefon)}</span>` : '', a.email ? `<span>${esc(a.email)}</span>` : ''].filter(Boolean).join('')}</div>
   </div>
-  <p class="klein" style="margin-top:3mm">Der Bericht gehört Ihnen, auch wenn Sie nichts weiter beauftragen. ${esc(m.weitergabe || 'Wir geben ihn an niemanden weiter.')} Vorabeinschätzung ohne Gewähr, nur aus öffentlich abrufbaren Daten.</p>
+  <p class="klein" style="margin-top:3mm">${esc(m.weitergabe || 'Wir geben diesen Bericht an niemanden weiter.')} Vorabeinschätzung ohne Gewähr, nur aus öffentlich abrufbaren Daten.</p>
 `)
 
 /* ---------- 10-11 Anhang ---------- */
