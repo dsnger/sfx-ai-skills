@@ -314,12 +314,6 @@
      "stufe": "nicht_pruefbar",
      "ergebnis": "Nicht geprüft: nicht erhoben.",
      "beleg": "Festlegung vor dem Check"
-    },
-    {
-     "name": "Beiträge",
-     "stufe": "nicht_pruefbar",
-     "ergebnis": "Nicht geprüft: nicht erhoben.",
-     "beleg": "Festlegung vor dem Check"
     }
    ],
    "bedeutung": "Ohne Zeiten weiß niemand, wann Sie erreichbar sind.",
@@ -690,6 +684,14 @@
      "ergebnis": "Sicher: gültiges Zertifikat, http:// leitet auf https:// weiter.",
      "beleg": "Aufruf mit http://",
      "h": true
+    },
+    {
+     "name": "Formulare verschlüsselt",
+     "stufe": "gut",
+     "ergebnis": "Sicher: Das Anfrageformular sendet an eine https://-Adresse (gut: alle Formulare an https://).",
+     "beleg": "Quelltext der Kontaktseite, Formular-action",
+     "ko": true,
+     "fach": "Formular-Action über HTTP"
     },
     {
      "name": "Impressum und Datenschutz",
