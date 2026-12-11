@@ -90,7 +90,7 @@ if (d.marke == null) d.marke = profil.marke !== false
 //   {"betreut": [...], "mit_zugang": [...], "nicht": [...], "sonst": "nicht", "unbekannt": "mit_zugang"}
 // Einträge sind System-ids (wordpress, typo3 …) oder Arten (cms, baukasten, shop, framework, editor); die id gilt vor der Art.
 // betreut = Reparieren möglich. mit_zugang = Reparieren nur mit Repository oder Rohdateien (Texte aus angebot.mit_zugang).
-// nicht = kein Reparieren, nur Umzug oder Neubau (Texte aus angebot.nicht_betreut). Eine reine Liste gilt als betreut, Rest nicht.
+// nicht = wir setzen im System nicht selbst um (Texte aus angebot.nicht_betreut, etwa Beratung des bisherigen Dienstleisters). Eine reine Liste gilt als betreut, Rest nicht.
 const sys = d.system || null
 const sysCfg = (() => { const c = profil.angebot?.systeme; if (!c || (Array.isArray(c) && !c.length)) return null; return Array.isArray(c) ? { betreut: c, sonst: 'nicht', unbekannt: 'nicht' } : c })()
 const klein = (l) => (l || []).map((x) => String(x).toLowerCase())
@@ -110,10 +110,6 @@ const angebot = !profil.angebot?.titel ? null // leere Vorlage = keine Angebotss
     ? { ...profil.angebot, ...nb, kurz: { ...(profil.angebot.kurz || {}), ...(nb.kurz || {}) }, hinweis_aufgaben: { ...(profil.angebot.hinweis_aufgaben || {}), ...(nb.hinweis_aufgaben || {}) } }
     : profil.angebot)
 if (!angebot) d.angebot_zeigen = false
-if (angebot && d.angebot_zeigen !== false && systemBetreut === false && d.einschaetzung?.weg === 'reparieren') {
-  console.error(`ACHTUNG: Die Website läuft mit ${systemName || 'einem nicht sicher erkannten System'}, das der Absender nicht betreut (angebot.systeme). Einschätzung „reparieren“ geht nicht: umziehen oder neu.`)
-  process.exitCode = 1
-}
 
 /* ---------- Bewertung ---------- */
 export const GEWICHTE = { google: 10, onpage: 10, profil: 10, ki: 10, eintraege: 5, bewertungen: 10, eindruck: 10, inhalt: 5, social: 5, abschluss: 10, barriere: 5, technik: 10 }
@@ -482,8 +478,9 @@ function vergleichHtml() {
 const EINSCHAETZUNG_TITEL = { reparieren: 'Reparieren und optimieren lohnt sich', umziehen: systemBetreut === false ? 'Ein Umzug in ein neues System ist naheliegender' : 'Ein Umzug auf eine neue Gestaltung ist naheliegender', neu: 'Eine neue Website ist naheliegender' }
 const ei = d.einschaetzung
 if (angebot && d.angebot_zeigen !== false && ei?.weg) {
-  // Nicht betreutes System: Umzug oder Neubau ist selbst begründet, auch wenn die Regel „Neue Website“ nicht greift.
-  const passt = neueWebsite || systemBetreut === false ? ei.weg !== 'reparieren' : ei.weg === 'reparieren'
+  // Nicht betreutes System: Jeder Weg ist möglich (Optimieren im bestehenden System mit dem bisherigen Dienstleister,
+  // Umzug oder Neubau); die Texte dazu kommen aus angebot.nicht_betreut, auch einschaetzung_titel.
+  const passt = systemBetreut === false ? true : neueWebsite ? ei.weg !== 'reparieren' : ei.weg === 'reparieren'
   if (!passt && !String(ei.grund_abweichung || '').trim()) {
     console.error(`ACHTUNG: Einschätzung „${ei.weg}“ widerspricht der Regel „Neue Website“ (${neueWebsite ? 'greift' : 'greift nicht'}). Weg anpassen oder einschaetzung.grund_abweichung begründen.`)
     if (args.includes('--versand')) process.exitCode = 1

@@ -295,11 +295,12 @@ def pruefen(a):
                 for p in b.get("pruefpunkte", []):
                     if p.get("name") == "Benutzernamen öffentlich" and p.get("stufe") not in ("entfaellt", "nicht_pruefbar"):
                         r.w(b["id"], f"„Benutzernamen öffentlich“ gilt nur für WordPress, System ist {sy['name']}: entfaellt")
-        # Angebot nach System: Reparieren nur bei einem System, das der Absender betreut oder mit Zugang bearbeiten kann.
-        zugang = system_zugang(sy, (lade(prof_datei).get("angebot") or {}).get("systeme") if prof_datei else None)
-        if zeigt_angebot and zugang == "nicht" and isinstance(ei, dict) and ei.get("weg") == "reparieren":
-            wer = sy.get("name") if sy.get("sicher") else "einem nicht sicher erkannten System"
-            r.f("einschaetzung", f"„reparieren“ geht nicht: Die Website läuft mit {wer}, das der Absender nicht betreut (angebot.systeme). weg umziehen oder neu")
+        # Angebot nach System: Stufe „nicht“ ohne eigene Ersatztexte zeigt die Standardtexte (Absender pflegen).
+        cfg = (lade(prof_datei).get("angebot") or {}) if prof_datei else {}
+        zugang = system_zugang(sy, cfg.get("systeme"))
+        ersatz = {"nicht": "nicht_betreut", "mit_zugang": "mit_zugang"}.get(zugang)
+        if zeigt_angebot and ersatz and not ((cfg.get(ersatz) or {}).get("einleitung") or "").strip():
+            r.w("system", f"Stufe „{zugang}“, aber angebot.{ersatz}.einleitung im Absender fehlt: Die Angebotstexte passen nicht zum System")
     al = d.get("alter")
     if al is not None:
         if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):

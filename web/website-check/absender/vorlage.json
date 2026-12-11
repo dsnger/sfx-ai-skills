@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Leere Vorlage für einen Absender mit Marke. Kopie mit eigener id (z. B. agentur.json) in den Daten-Ordner des Auftraggebers legen (<ordner>/absender/), nicht in den Skill. Aufruf mit --daten <ordner> oder WEBSITE_CHECK_DATEN. Pfade (logo, schriften[].datei) relativ zu dieser Datei. Telefon und E-Mail können in <id>.local.json daneben stehen. Nur die Felder unten wirken: Aufbau, Kapitel und Texte des Berichts bleiben für jeden Absender gleich. angebot.kurz: Kasten auf Seite 1 (titel, text mit {anzahl} = Zahl der Aufgaben, knopf, telefon_text, ohne_preis). Der Knopf öffnet eine vorbereitete E-Mail an absender.email_angebot oder absender.email. wege[].kurz und wege[].preis_ab (leer = ohne_preis). angebot.systeme ordnet Systeme ein: betreut (Reparieren möglich), mit_zugang (Reparieren nur mit Repository oder Rohdateien), nicht (nur Umzug oder Neubau). Einträge sind System-ids oder Arten aus scripts/system.py (wordpress, typo3 … bzw. cms, baukasten, shop, framework, editor), die id gilt vor der Art; sonst = Stufe für alle übrigen, unbekannt = Stufe für nicht sicher erkannte Systeme. Leer = keine Einschränkung. Ersatztexte je Stufe in angebot.mit_zugang und angebot.nicht_betreut (einleitung, absaetze, kurz.text, hinweis_aufgaben.text; Platzhalter {system} und {systeme}).",
+  "_hinweis": "Leere Vorlage für einen Absender mit Marke. Kopie mit eigener id (z. B. agentur.json) in den Daten-Ordner des Auftraggebers legen (<ordner>/absender/), nicht in den Skill. Aufruf mit --daten <ordner> oder WEBSITE_CHECK_DATEN. Pfade (logo, schriften[].datei) relativ zu dieser Datei. Telefon und E-Mail können in <id>.local.json daneben stehen. Nur die Felder unten wirken: Aufbau, Kapitel und Texte des Berichts bleiben für jeden Absender gleich. angebot.kurz: Kasten auf Seite 1 (titel, text mit {anzahl} = Zahl der Aufgaben, knopf, telefon_text, ohne_preis). Der Knopf öffnet eine vorbereitete E-Mail an absender.email_angebot oder absender.email. wege[].kurz und wege[].preis_ab (leer = ohne_preis). angebot.systeme ordnet Systeme ein: betreut (Reparieren möglich), mit_zugang (Reparieren nur mit Repository oder Rohdateien), nicht (nur Umzug oder Neubau). Einträge sind System-ids oder Arten aus scripts/system.py (wordpress, typo3 … bzw. cms, baukasten, shop, framework, editor), die id gilt vor der Art; sonst = Stufe für alle übrigen, unbekannt = Stufe für nicht sicher erkannte Systeme. Leer = keine Einschränkung. Ersatztexte je Stufe in angebot.mit_zugang und angebot.nicht_betreut (einleitung, absaetze, kurz.text, hinweis_aufgaben.text, einschaetzung_titel; Platzhalter {system} und {systeme}).",
   "marke": true,
   "logo": "",
   "absender": {
@@ -109,6 +109,11 @@
       },
       "hinweis_aufgaben": {
         "text": ""
+      },
+      "einschaetzung_titel": {
+        "reparieren": "",
+        "umziehen": "",
+        "neu": ""
       }
     }
   }
