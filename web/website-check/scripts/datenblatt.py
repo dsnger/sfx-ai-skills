@@ -41,7 +41,7 @@ FACH = {
     "Vergrößern erlaubt": "Viewport-Zoom", "Tippziele": "Target Size, WCAG 2.5.8", "Bedienung mit Tastatur": "Fokus-Indikator, WCAG 2.4.7",
     "Bewegte Inhalte": "Pause-Funktion, WCAG 2.2.2", "Ladezeit auf dem Handy": "Largest Contentful Paint (LCP)",
     "Verrutschen beim Laden": "Cumulative Layout Shift (CLS)", "Sauberer Code": "HTML-Validierung (W3C)", "System aktuell": "CMS-Version",
-    "Benutzernamen öffentlich": "User Enumeration, WP-REST-API", "Sicherheits-Header": "HTTP Security Headers",
+    "Benutzernamen öffentlich": "User Enumeration, WP-REST-API", "Sicherheits-Header": "HTTP Security Headers", "Formulare verschlüsselt": "Formular-Action über HTTP",
     "Dienste vor der Einwilligung": "Consent Management", "Zugang für KI-Suchdienste": "robots.txt",
     "Verschlüsselung (HTTPS)": "TLS-Zertifikat, Weiterleitung", "Lesbarkeit des Fließtexts": "Zeilenhöhe, Zeilenlänge, WCAG 1.4.8 (AAA)",
 }
@@ -174,6 +174,8 @@ def ergaenzen(a):
         for p in b["pruefpunkte"]:
             if p["name"] == "Sicherheits-Kopfzeilen":
                 p["name"] = "Sicherheits-Header"
+            if b["id"] == "technik" and p["name"] == "Formulare verschlüsselt":
+                p["ko"] = True
             if "fach" not in p:
                 f = FACH.get(p["name"]) or next((v for k, v in FACH_PREFIX.items() if p["name"].startswith(k)), None)
                 if f:
@@ -317,6 +319,14 @@ def pruefen(a):
                     r.f(wo, f"punkte {pk}: nur 0 bis 2 in halben Schritten")
                 elif stufe_aus_punkten(pk) != st:
                     r.f(wo, f"Stufe „{st}“ passt nicht zu {pk} Punkten (wäre „{stufe_aus_punkten(pk)}“). „ergaenzen“ setzt sie")
+            # Gewichtung (Kriterienkatalog): Profil-Beiträge ohne Wertung, Bewertungsantworten höchstens ausbaufähig,
+            # Formular an http:// ist ein K.-o.-Punkt.
+            if b["id"] == "profil" and p.get("name") == "Beiträge" and st in ("gut", "ausbaufaehig", "dringend"):
+                r.f(wo, "Beiträge im Profil werden nicht gewertet: Prüfpunkt entfernen oder als entfaellt führen")
+            if b["id"] == "bewertungen" and p.get("name") == "Antworten" and (st == "dringend" or (pk is not None and pk < 1)):
+                r.f(wo, "Antworten auf Bewertungen sind höchstens ausbaufähig (mindestens 1 Punkt)")
+            if b["id"] == "technik" and p.get("name") == "Formulare verschlüsselt" and not p.get("ko"):
+                r.f(wo, "Formulare verschlüsselt ist ein K.-o.-Punkt: \"ko\": true setzen")
             if p.get("blocker"):
                 if st != "dringend":
                     r.f(wo, "blocker nur bei dringend: die Aufgabe scheitert. Erschwert = ohne blocker werten")

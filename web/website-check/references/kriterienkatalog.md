@@ -135,9 +135,8 @@ Entfällt, wenn der Anbieter nur online arbeitet.
 | Kontaktdaten und Website-Link ⛔ | identisch mit Impressum, Link auf Startseite | Formatabweichung, Link auf Unterseite | abweichende Nummer/Adresse, kaputter Link |
 | Fotos | eigene Fotos jünger als 12 Monate | nur alte oder wenige | keine eigenen |
 | Leistungen im Profil | Hauptangebote eingetragen | teilweise | keine |
-| Beiträge | jünger als 3 Monate | 3 bis 12 Monate | keine oder älter |
 
-Was das Werkzeug nicht liefert (Alter der Fotos, Beiträge), steht unter „nicht geprüft“, nicht als „gut“.
+Was das Werkzeug nicht liefert (Alter der Fotos), steht unter „nicht geprüft“, nicht als „gut“. Beiträge im Profil werden nicht geprüft und nicht gewertet: Sie spielen für Platzierung und Kunden kaum eine Rolle.
 
 ## Einträge im Netz
 
@@ -169,7 +168,7 @@ Fünf Fragen laut Profil (K1 bis K5), fünf Dienste (ChatGPT, Google KI-Übersic
 | Anzahl (Google) | ab 20 | 10 bis 19 | unter 10 |
 | Durchschnitt | ab 4,5 | 4,0 bis 4,4 | unter 4,0 |
 | Aktualität | neueste jünger als 3 Monate | 3 bis 12 Monate | älter |
-| Antworten | 8 von 10 letzten beantwortet | 3 bis 7 | 0 bis 2 |
+| Antworten | 8 von 10 letzten beantwortet | 0 bis 7 | – (höchstens ausbaufähig) |
 | Umgang mit Kritik ⛔ | sachlich beantwortet | teilweise | unbeantwortet oder unsachlich |
 | Andere Plattformen | vorhanden und gepflegt | ungepflegt | (kein Abzug, wenn keine) |
 | Menschen sichtbar | Inhaber oder Team mit Name und Foto | nur Namen | anonym |
@@ -243,6 +242,7 @@ Hinweis im Bericht, wo Online-Buchung oder Shop: „Seit 28.06.2025 gilt das Bar
 | Sicherheits-Header | Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options | alle 3 | 1 bis 2 | keine (höchstens ausbaufähig) |
 | Dienste vor der Einwilligung | Browser mit deutscher IP, 8 s ohne Klick, Netzwerk und Cookies | nichts an Dritte | Skript geladen, sendet nichts | Daten an Dritte vor Zustimmung (auch cookielose Pings, Consent Mode v2 Advanced, YouTube-/Kalender-iFrames). Immer „Nur ein Hinweis, keine Rechtsberatung.“ |
 | Verschlüsselung (HTTPS) (H) | http:// und ohne www | erfüllt | doppelt erreichbar | Zertifikatsfehler ⛔ |
+| Formulare verschlüsselt ⛔ | `action` aller Formulare im Quelltext, auch eingebettete Newsletter- und Kontaktformulare | alle an https:// | – | ein Formular mit Personendaten sendet an http:// ⛔. Entfällt ohne Formular |
 | Impressum und Datenschutz (H) | Fußzeile | erfüllt | – | fehlen |
 | Kaputte Links (H) | Crawl | erfüllt | einzelne | viele oder in der Navigation |
 
