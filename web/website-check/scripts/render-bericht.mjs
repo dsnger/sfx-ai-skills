@@ -28,9 +28,9 @@
 // Gesamtwert = je zur Hälfte Website und Umfeld; ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
 // Dann zeigt die Angebotsseite zuerst den Vergleich Reparieren, Umziehen, Neu bauen (Feld modernisierung).
-// System (Feld system, scripts/system.py): Fakt im Technik-Kapitel ohne Punkte. Nennt der Absender angebot.systeme und
-// läuft die Website mit einem anderen oder nicht sicher erkannten System, gelten die Texte aus angebot.nicht_betreut
-// und „reparieren“ ist nicht möglich.
+// System (Feld system, scripts/system.py): Fakt im Technik-Kapitel ohne Punkte. Der Absender ordnet Systeme in angebot.systeme
+// als betreut, mit_zugang oder nicht ein; bei „nicht“ gelten die Texte aus angebot.nicht_betreut und „reparieren“ ist nicht möglich,
+// bei „mit_zugang“ die Texte aus angebot.mit_zugang (Reparieren nur mit Repository oder Rohdateien).
 //
 // PDF über Playwright (Chromium), falls installiert. Sonst HTML mit Chrome drucken:
 //   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
@@ -86,25 +86,32 @@ const brancheDatei = d.branchenprofil ? await finde('profile', d.branchenprofil)
 const branche = brancheDatei ? JSON.parse(await readFile(brancheDatei, 'utf8')) : {}
 for (const [k, v] of Object.entries({ ...(branche.meta || {}), ...(profil.meta || {}) })) if (d.meta[k] == null || d.meta[k] === '') d.meta[k] = v
 if (d.marke == null) d.marke = profil.marke !== false
-// System der Website (Feld system, aus scripts/system.py). Betreut der Absender nur bestimmte Systeme (angebot.systeme),
-// gilt für alle anderen und für nicht sicher erkannte Systeme angebot.nicht_betreut: Texte ohne „Reparieren“, nur Umzug oder Neubau.
+// System der Website (Feld system, aus scripts/system.py) und Zugänglichkeit für den Absender (angebot.systeme):
+//   {"betreut": [...], "mit_zugang": [...], "nicht": [...], "sonst": "nicht", "unbekannt": "mit_zugang"}
+// Einträge sind System-ids (wordpress, typo3 …) oder Arten (cms, baukasten, shop, framework, editor); die id gilt vor der Art.
+// betreut = Reparieren möglich. mit_zugang = Reparieren nur mit Repository oder Rohdateien (Texte aus angebot.mit_zugang).
+// nicht = kein Reparieren, nur Umzug oder Neubau (Texte aus angebot.nicht_betreut). Eine reine Liste gilt als betreut, Rest nicht.
 const sys = d.system || null
-const betreut = (profil.angebot?.systeme || []).map((x) => String(x).toLowerCase())
-const systemBetreut = !betreut.length ? null : !!(sys?.sicher && (betreut.includes(String(sys.id || '').toLowerCase()) || betreut.includes(String(sys.name || '').toLowerCase())))
+const sysCfg = (() => { const c = profil.angebot?.systeme; if (!c || (Array.isArray(c) && !c.length)) return null; return Array.isArray(c) ? { betreut: c, sonst: 'nicht', unbekannt: 'nicht' } : c })()
+const klein = (l) => (l || []).map((x) => String(x).toLowerCase())
+const systemZugang = !sysCfg ? null : !sys?.sicher ? (sysCfg.unbekannt || 'nicht')
+  : (() => { for (const schluessel of [sys.id, sys.art]) for (const k of ['betreut', 'mit_zugang', 'nicht']) if (klein(sysCfg[k]).includes(String(schluessel || '').toLowerCase())) return k; return sysCfg.sonst || 'nicht' })()
+const systemBetreut = systemZugang == null ? null : systemZugang !== 'nicht'
 const systemName = sys?.sicher ? sys.name : null
-const ersetzeSystem = (v) => typeof v === 'string' ? v.replaceAll('{system}', systemName || 'einem System, das von außen nicht sicher erkennbar ist').replaceAll('{systeme}', profil.angebot?.systeme_name || (profil.angebot?.systeme || []).join(', '))
+const ersetzeSystem = (v) => typeof v === 'string' ? v.replaceAll('{system}', systemName || 'einem System, das von außen nicht sicher erkennbar ist').replaceAll('{systeme}', profil.angebot?.systeme_name || klein(sysCfg?.betreut).join(', '))
   : Array.isArray(v) ? v.map(ersetzeSystem) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ersetzeSystem(x)])) : v
-// Leere Felder in nicht_betreut (aus der Vorlage) überschreiben nichts.
+// Leere Felder (aus der Vorlage) überschreiben nichts.
 const gefuellt = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && (typeof v !== 'object' || (Array.isArray(v) ? v.length : Object.values(v).some(Boolean)))).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? gefuellt(v) : v]))
-const nb = gefuellt(profil.angebot?.nicht_betreut)
-if (systemBetreut === false && !nb.einleitung) console.warn('WARNUNG: Absender nennt angebot.systeme, aber angebot.nicht_betreut.einleitung fehlt: Die Angebotsseite zeigt die Standardtexte.')
+const ersatzSchluessel = systemZugang === 'nicht' ? 'nicht_betreut' : systemZugang === 'mit_zugang' ? 'mit_zugang' : null
+const nb = ersatzSchluessel ? gefuellt(profil.angebot?.[ersatzSchluessel]) : {}
+if (ersatzSchluessel && !Object.keys(nb).length) console.warn(`WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
 const angebot = !profil.angebot?.titel ? null // leere Vorlage = keine Angebotsseite
-  : ersetzeSystem(systemBetreut === false && nb.einleitung
+  : ersetzeSystem(Object.keys(nb).length
     ? { ...profil.angebot, ...nb, kurz: { ...(profil.angebot.kurz || {}), ...(nb.kurz || {}) }, hinweis_aufgaben: { ...(profil.angebot.hinweis_aufgaben || {}), ...(nb.hinweis_aufgaben || {}) } }
     : profil.angebot)
 if (!angebot) d.angebot_zeigen = false
 if (angebot && d.angebot_zeigen !== false && systemBetreut === false && d.einschaetzung?.weg === 'reparieren') {
-  console.error(`ACHTUNG: Die Website läuft mit ${systemName || 'einem nicht sicher erkannten System'}, der Absender betreut nur ${betreut.join(', ')}. Einschätzung „reparieren“ geht nicht: umziehen oder neu.`)
+  console.error(`ACHTUNG: Die Website läuft mit ${systemName || 'einem nicht sicher erkannten System'}, das der Absender nicht betreut (angebot.systeme). Einschätzung „reparieren“ geht nicht: umziehen oder neu.`)
   process.exitCode = 1
 }
 

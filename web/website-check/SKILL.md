@@ -118,5 +118,5 @@ Drastically reduced; same content always looks the same; one status element (dot
 | Card with linked headline and a "Details" button that does nothing | Either the whole card is the link (pointer everywhere) or only the headline, then no button; a dead button is urgent |
 | Sub-page (e.g. team, knowledge articles) only in the sitemap | Every structural page needs a way in from the menu, sub-pages via a dropdown of their parent |
 | Logo underlines or changes color on hover | The logo never changes on hover, even when it is text |
-| Offering "Reparieren" for any website | Only for systems the sender supports (`angebot.systeme`) and only when `system` is detected for sure; otherwise move or rebuild (`angebot.nicht_betreut`) |
+| Offering "Reparieren" for any website | The sender rates systems by accessibility (`angebot.systeme`: `betreut`, `mit_zugang` = needs repository or raw files, `nicht`); for `nicht` only move or rebuild (`angebot.nicht_betreut`) |
 | "Fanden wir nicht" after a glance | Full-text search on all linked pages first |

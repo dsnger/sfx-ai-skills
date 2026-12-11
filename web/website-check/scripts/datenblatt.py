@@ -232,6 +232,21 @@ def texte(d):
         yield f"KI-Zitat {z.get('dienst')} {z.get('frage')}", z.get("kommentar", "")
 
 
+def system_zugang(sy, cfg):
+    """betreut | mit_zugang | nicht | None (Absender ohne angebot.systeme). Einträge: System-id oder Art; id vor Art."""
+    if not cfg:
+        return None
+    if isinstance(cfg, list):
+        cfg = {"betreut": cfg, "sonst": "nicht", "unbekannt": "nicht"}
+    if not sy or not sy.get("sicher"):
+        return cfg.get("unbekannt") or "nicht"
+    for schluessel in (sy.get("id"), sy.get("art")):
+        for k in ("betreut", "mit_zugang", "nicht"):
+            if str(schluessel or "").lower() in [str(x).lower() for x in cfg.get(k) or []]:
+                return k
+    return cfg.get("sonst") or "nicht"
+
+
 def pruefen(a):
     d = lade(a.datei)
     r = Bericht()
@@ -280,13 +295,11 @@ def pruefen(a):
                 for p in b.get("pruefpunkte", []):
                     if p.get("name") == "Benutzernamen öffentlich" and p.get("stufe") not in ("entfaellt", "nicht_pruefbar"):
                         r.w(b["id"], f"„Benutzernamen öffentlich“ gilt nur für WordPress, System ist {sy['name']}: entfaellt")
-        # Angebot nach System: Reparieren nur bei einem System, das der Absender betreut (angebot.systeme).
-        betreut = [str(x).lower() for x in ((lade(prof_datei).get("angebot") or {}).get("systeme") or [])] if prof_datei else []
-        if zeigt_angebot and betreut and isinstance(ei, dict) and ei.get("weg") == "reparieren":
-            if not sy.get("sicher"):
-                r.f("einschaetzung", f"„reparieren“ geht nur bei einem betreuten System ({', '.join(betreut)}), das System ist aber nicht sicher erkannt: weg umziehen oder neu")
-            elif str(sy.get("id") or "").lower() not in betreut and str(sy.get("name") or "").lower() not in betreut:
-                r.f("einschaetzung", f"„reparieren“ geht nur bei einem betreuten System ({', '.join(betreut)}), diese Website läuft mit {sy['name']}: weg umziehen oder neu")
+        # Angebot nach System: Reparieren nur bei einem System, das der Absender betreut oder mit Zugang bearbeiten kann.
+        zugang = system_zugang(sy, (lade(prof_datei).get("angebot") or {}).get("systeme") if prof_datei else None)
+        if zeigt_angebot and zugang == "nicht" and isinstance(ei, dict) and ei.get("weg") == "reparieren":
+            wer = sy.get("name") if sy.get("sicher") else "einem nicht sicher erkannten System"
+            r.f("einschaetzung", f"„reparieren“ geht nicht: Die Website läuft mit {wer}, das der Absender nicht betreut (angebot.systeme). weg umziehen oder neu")
     al = d.get("alter")
     if al is not None:
         if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):
