@@ -320,3 +320,5 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 .kf-hinweis { margin: 4mm 0 0; font-size: 8.6pt; line-height: 1.45; max-width: none; }
 .fazit { margin-bottom: 4mm; }
 .tabelle-fuss { margin: 1.2mm 0 0; font-size: 7.2pt; color: var(--text-muted); text-align: right; max-width: none; }
+/* System der Website: Fakt unter der Technik-Tabelle, ohne Punkte */
+.system-fakt { margin: 2.5mm 0 0; font-size: 8.6pt; line-height: 1.45; }

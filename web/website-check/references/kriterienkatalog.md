@@ -53,6 +53,7 @@ Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereic
 - **Website-Wert:** gewichteter Mittelwert der sechs W-Bereiche, steht auf Seite 1 neben dem Gesamtwert.
 - **Gesamtwert:** je zur Hälfte Website-Wert und Umfeld. Steht ein Bereich auf „dringend“, höchstens 74 (Deckel).
 - **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75, oder die Technik ist nachweislich mindestens 5 Jahre alt (Feld `alter`). Die 5 Jahre sind eine Branchen-Faustregel (Relaunch-Takt meist 3 bis 5 Jahre, ausgewertete Kundenseiten im Schnitt gut 6 Jahre zwischen zwei Neugestaltungen), keine Studie; das Alter selbst kostet deshalb keine Punkte. Die Regel gibt die Richtung der Einschätzung auf der Angebotsseite vor (Feld `einschaetzung`): ein kompakter Kasten mit dem naheliegenden Weg (Reparieren, Umziehen oder Neu bauen) und einem belegten Satz. Den ausführlichen Vergleich (Feld `modernisierung`) zeigt der Bericht nicht. Was sofort Kunden kostet (etwa ein Blocker), steht in der Aufgabenliste oben.
+- **Angebot nach System:** Nennt der Absender die Systeme, die er betreut (`angebot.systeme`), ist „Reparieren“ nur bei einem davon möglich, und nur, wenn das System sicher erkannt ist. Bei allen anderen Systemen bleiben Umziehen oder Neu bauen, unabhängig von der Regel „Neue Website“; die Angebotstexte kommen dann aus `angebot.nicht_betreut`. Ohne `angebot.systeme` gilt keine Einschränkung.
 - **Unser Eindruck:** Kasten im Kapitel „Erster Eindruck“, ohne Punkte. Jeder Satz darin braucht eine klare Wertung mit Grund; ein Satz ohne Wertung (etwa „großer Cookie-Hinweis, rechtlich üblich“) fällt weg.
 
 Die Schwellen 75 und 45, die Gewichte und die Probe-Schwellen (P) prüfen wir nach den ersten zehn Checks.
@@ -247,3 +248,5 @@ Hinweis im Bericht, wo Online-Buchung oder Shop: „Seit 28.06.2025 gilt das Bar
 | Kaputte Links (H) | Crawl | erfüllt | einzelne | viele oder in der Navigation |
 
 System und Sicherheit nur von außen: öffentliche Adressen aufrufen, nichts ausprobieren.
+
+**System der Website (ohne Punkte):** `scripts/system.py` erkennt CMS, Baukasten, Shop, Framework oder Desktop-Editor mit Beleg (Feld `system`). Das System selbst kostet keine Punkte, es ist ein Fakt unter der Technik-Tabelle. Es entscheidet, welche Prüfpunkte gelten (etwa „Benutzernamen öffentlich“ nur bei WordPress) und ob „System aktuell“ prüfbar ist. Nicht sicher erkannt = „nicht sicher erkennbar“, nie geraten.

@@ -262,6 +262,31 @@ def pruefen(a):
             r.f("einschaetzung", "„text“ fehlt: ein belegter Satz, warum dieser Weg für diese Website naheliegt")
     elif zeigt_angebot:
         r.f("einschaetzung", "fehlt: Die Angebotsseite braucht eine belegte Einschätzung (weg: reparieren, umziehen oder neu, dazu ein Satz mit Grund)")
+    # System der Website (CMS, Baukasten, Shop …): Pflicht, automatisch mit scripts/system.py. Steuert das Angebot.
+    sy = d.get("system")
+    if not isinstance(sy, dict):
+        r.f("system", "fehlt: python3 scripts/system.py <url> --aus <kundenordner>/belege --datenblatt <datei> (bei Sperre --browser oder --html)")
+    else:
+        if sy.get("sicher") and not str(sy.get("name") or "").strip():
+            r.f("system", "„sicher“ ohne „name“")
+        if not sy.get("sicher") and sy.get("name"):
+            r.f("system", "„name“ nur, wenn sicher erkannt (mindestens zwei Merkmale oder Generator-Tag eines Desktop-Editors); sonst null und „vermutung“")
+        if sy.get("sicher") and not sy.get("merkmale"):
+            r.f("system", "„merkmale“ fehlen: woran das System erkannt wurde")
+        if not str(sy.get("beleg") or "").strip():
+            r.f("system", "„beleg“ fehlt (Quelle und Datum)")
+        if sy.get("id") and sy.get("id") != "wordpress":
+            for b in d.get("bereiche", []):
+                for p in b.get("pruefpunkte", []):
+                    if p.get("name") == "Benutzernamen öffentlich" and p.get("stufe") not in ("entfaellt", "nicht_pruefbar"):
+                        r.w(b["id"], f"„Benutzernamen öffentlich“ gilt nur für WordPress, System ist {sy['name']}: entfaellt")
+        # Angebot nach System: Reparieren nur bei einem System, das der Absender betreut (angebot.systeme).
+        betreut = [str(x).lower() for x in ((lade(prof_datei).get("angebot") or {}).get("systeme") or [])] if prof_datei else []
+        if zeigt_angebot and betreut and isinstance(ei, dict) and ei.get("weg") == "reparieren":
+            if not sy.get("sicher"):
+                r.f("einschaetzung", f"„reparieren“ geht nur bei einem betreuten System ({', '.join(betreut)}), das System ist aber nicht sicher erkannt: weg umziehen oder neu")
+            elif str(sy.get("id") or "").lower() not in betreut and str(sy.get("name") or "").lower() not in betreut:
+                r.f("einschaetzung", f"„reparieren“ geht nur bei einem betreuten System ({', '.join(betreut)}), diese Website läuft mit {sy['name']}: weg umziehen oder neu")
     al = d.get("alter")
     if al is not None:
         if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):
