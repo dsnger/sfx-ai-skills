@@ -331,3 +331,10 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 .urteil.drei .u-zeile { flex-wrap: wrap; row-gap: 1.2mm; }
 .urteil.drei .u-zeile .status { flex-basis: 100%; margin-left: 0; }
 .urteil.drei .u-ergibt { align-self: center; }
+/* Drei Werte: kompakter, damit Seite 1 nicht höher wird als mit zwei Werten */
+.urteil.drei { padding: 2mm; }
+.urteil.drei .u-zahl { font-size: 30pt; }
+.urteil.drei .u-zeile { row-gap: .6mm; }
+.urteil.drei .label { margin-bottom: 1mm; }
+.urteil.drei .u-erkl { margin-top: 1mm; line-height: 1.3; }
+.u-gesamt { padding: 2.2mm 3.5mm; }
