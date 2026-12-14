@@ -69,3 +69,14 @@ Ist kein solcher Browser verfügbar, beide Punkte `nicht_pruefbar`, nicht schät
 2. Satz für Satz gegen die Belege lesen, am besten durch eine zweite Person oder einen Agenten ohne Kenntnis des Entwurfs, der live nachprüft. Funde in `<kundenordner>/gegenpruefung-<datum>.md` mit Status.
 3. Jeder dringende Befund und jede Aussage „falsch“ oder „nicht genannt“ am Tag vor dem Versand ein zweites Mal abfragen. Bestätigt er sich nicht: raus oder „schwankt“.
 4. Ändert der Kunde zwischen Messung und Versand etwas, die betroffenen Punkte nachmessen (`belege/nachpruefung-<datum>/`) und den Bericht anpassen.
+
+## Screenshot bei brisanten Befunden
+
+Jeder Befund, der einen Sofort-Hinweis (`sofort`) auslöst, bekommt automatisch einen Screenshot als Beleg, ohne manuellen Schritt:
+
+- **Befund in der Google-Suche** (z. B. fremde Seiten im Index): OpenSEO `scrape_page` mit der Google-Such-URL (`https://www.google.com/search?q=<Suche>&hl=de&gl=de`) und `screenshot: "viewport"`. Die Bilddatei aus dem Tool-Ergebnis nach `belege/` kopieren und auf die Trefferliste zuschneiden (Suchfeld sichtbar lassen).
+- **Befund auf der Website selbst** (z. B. Schadcode, Formular per http, Datenleck): `scrape_page` der betroffenen Adresse mit `screenshot: "viewport"`, oder der deutsche Browser, wenn die Seite nur dort lädt.
+- Rohbild unverändert daneben ablegen (`…-roh.jpg`). In `sofort.bild_text` Suche oder Adresse wörtlich, Land, Sprache, Gerät, Datum, Uhrzeit und Werkzeug nennen.
+- `datenblatt.py pruefen` meldet einen Fehler, wenn `sofort` ohne `bild`/`bild_text` steht oder die Datei fehlt. Die Versand-Mail nennt den Screenshot als Anhang, `versand_mail.py` (falls vorhanden) listet ihn mit den PDFs.
+- Das Bild belegt den Stand zum Zeitpunkt der Aufnahme. Ist der Befund am Versandtag verschwunden, Sofort-Hinweis und Bild streichen, nicht stehen lassen.
+

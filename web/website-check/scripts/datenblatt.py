@@ -306,6 +306,17 @@ def pruefen(a):
         ersatz = {"nicht": "nicht_betreut", "mit_zugang": "mit_zugang"}.get(zugang)
         if zeigt_angebot and ersatz and not ((cfg.get(ersatz) or {}).get("einleitung") or "").strip():
             r.w("system", f"Stufe „{zugang}“, aber angebot.{ersatz}.einleitung im Absender fehlt: Die Angebotstexte passen nicht zum System")
+    so = d.get("sofort")
+    if so and so.get("text"):
+        bild = so.get("bild")
+        if not bild:
+            r.f("sofort", "Screenshot fehlt: Sofort-Hinweis braucht „bild“ (Beleg-Screenshot, siehe references/belegregeln.md)")
+        else:
+            pfad = bild if os.path.isabs(bild) else os.path.join(os.path.dirname(os.path.abspath(a.datei)), bild)
+            if not os.path.isfile(pfad):
+                r.f("sofort", f"Screenshot „{bild}“ nicht gefunden (Pfad relativ zum Datenblatt)")
+            if not so.get("bild_text"):
+                r.f("sofort", "„bild_text“ fehlt: Suche bzw. Seite, Land, Sprache, Gerät, Datum mit Uhrzeit und Werkzeug")
     al = d.get("alter")
     if al is not None:
         if not isinstance(al, dict) or not re.match(r"^\d{4}-\d{2}$", str(al.get("seit") or "")):

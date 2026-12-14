@@ -343,3 +343,11 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 .sofort { background: #FBEAE8; border-radius: var(--radius); padding: 2.6mm 5mm 2.8mm; margin: 0 0 3mm; }
 .sofort-titel { font-weight: 700; color: var(--dringend); }
 .sofort-text { margin: 0; font-size: 9.6pt; line-height: 1.4; }
+
+/* Beleg zum Sofort-Hinweis: Screenshot auf eigener Seite, ruhige Fläche, keine Akzentlinie */
+.sofort-link { white-space: nowrap; font-weight: 600; }
+.beleg-lead { margin: 0 0 4mm; font-size: 9.6pt; line-height: 1.45; max-width: none; }
+.beleg-bild { margin: 0; background: var(--bg-body); border-radius: var(--radius); padding: 3mm; }
+.beleg-bild img { display: block; width: 100%; max-height: 185mm; object-fit: contain; object-position: top left; border-radius: calc(var(--radius) - 2px); background: #fff; }
+.beleg-bild figcaption { margin-top: 2mm; font-size: 8pt; line-height: 1.4; color: var(--text-muted); }
+.beleg-selbst { margin: 4mm 0 0; font-size: 9pt; line-height: 1.45; max-width: none; }

@@ -235,6 +235,7 @@ const TITEL = { ki: 'KI-Assistenten: Was die KI über Sie sagt' }
 const KAPITEL = [
   { key: 'uebersicht', titel: 'Übersicht', themen: [] },
   { key: 'aufgaben', titel: 'Ihre Aufgabenliste', themen: [] },
+  ...(d.sofort?.text && d.sofort?.bild ? [{ key: 'sofort-beleg', titel: 'Beleg zum Sofort-Hinweis', themen: [] }] : []),
   { key: 'staerken', titel: 'Stärken und Chancen', themen: [] },
   ...PAARE.map((ids) => { const bs = ids.map((id) => byId[id]).filter(Boolean); return bs.length && { key: 'b-' + ids.join('-'), titel: TITEL[ids.join('-')] || bs.map((b) => b.name).join(' · '), etappe: phaseName[bs[0].phase], themen: [...new Set(bs.flatMap(themenVon))], bs } }).filter(Boolean),
   ...(KURZ ? [{ key: 'kurz-web', titel: 'Ihre Website kurz gefasst', themen: [] }, { key: 'kurz-netz', titel: 'Ihre Online-Präsenz kurz gefasst', themen: [] }] : []),
@@ -242,7 +243,7 @@ const KAPITEL = [
   { key: 'methode', titel: 'So haben wir geprüft', themen: [] },
   { key: 'anhang', titel: 'Anhang: Belege je Prüfpunkt', themen: [] },
   { key: 'protokoll', titel: 'Anhang: Abfrageprotokoll', themen: [] },
-].filter((k) => !(k.key === 'angebot' && d.angebot_zeigen === false)).filter((k) => !KURZ || ['uebersicht', 'aufgaben', 'kurz-web', 'kurz-netz', 'angebot'].includes(k.key))
+].filter((k) => !(k.key === 'angebot' && d.angebot_zeigen === false)).filter((k) => !KURZ || ['uebersicht', 'aufgaben', 'sofort-beleg', 'kurz-web', 'kurz-netz', 'angebot'].includes(k.key))
 KAPITEL.forEach((k, i) => (k.nr = i + 1))
 const K = Object.fromEntries(KAPITEL.map((k) => [k.key, k]))
 // Gliederung: Kapitel 04, Bereiche darin 04.1, 04.2. Kapitel mit nur einem Bereich nummerieren ihre Unterabschnitte.
@@ -315,7 +316,7 @@ const s1 = seite('uebersicht', `
     ${websiteWert != null && praesenzWert != null ? '<span class="u-ergibt" aria-hidden="true">→</span>' : ''}
     <div class="u-wert${websiteWert != null && praesenzWert != null ? ' u-gesamt' : ''}"><span class="label">${websiteWert != null && praesenzWert != null ? 'Ergibt Ihren Gesamtwert' : 'Ihr Gesamtwert'}</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null && praesenzWert != null ? `Mittelwert aus Teilwert 1 und 2${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
   </div>
-  ${d.sofort && d.sofort.text ? `<aside class="sofort" role="note"><p class="sofort-text"><strong class="sofort-titel">${esc(d.sofort.titel || 'Bitte sofort prüfen')}:</strong> ${esc(d.sofort.text)}</p></aside>` : ''}
+  ${d.sofort && d.sofort.text ? `<aside class="sofort" role="note"><p class="sofort-text"><strong class="sofort-titel">${esc(d.sofort.titel || 'Bitte sofort prüfen')}:</strong> ${esc(d.sofort.text)}${K['sofort-beleg'] ? ` <a class="sofort-link" href="#k-sofort-beleg">Screenshot als Beleg: Seite ${KAPITEL.indexOf(K['sofort-beleg']) + 1}</a>` : ''}</p></aside>` : ''}
   <p class="lead">${esc(d.gesamtbild)}</p>
   <table class="uebersicht">
     <thead><tr><th>Bereich</th><th class="rechts">Wert</th><th>Stufe</th><th>Kurz gesagt</th></tr></thead>
@@ -336,6 +337,14 @@ const rest = d.aufgaben.filter((t) => !t.top)
 const stufeRang = { dringend: 0, ausbaufaehig: 1, gut: 2, nicht_pruefbar: 3 }
 rest.sort((x, y) => (stufeRang[byId[x.bereich]?.stufe] ?? 9) - (stufeRang[byId[y.bereich]?.stufe] ?? 9))
 let dtZaehler = 0
+// Beleg zum Sofort-Hinweis: Screenshot (z. B. Google-Treffer oder betroffene Seite) auf eigener Seite direkt nach der Aufgabenliste (Seite 2 bleibt die Aufgabenliste).
+const sofortBildName = d.sofort?.bild ? 'sofort-beleg' + (String(d.sofort.bild).match(/\.(jpe?g|png|webp)$/i)?.[0] || '.jpg') : null
+const sBeleg = seite('sofort-beleg', sofortBildName ? `
+  <p class="beleg-lead">${esc(d.sofort.text)}</p>
+  <figure class="beleg-bild"><img src="assets/${sofortBildName}" alt="${esc(d.sofort.bild_text || 'Screenshot als Beleg')}"><figcaption>${esc(d.sofort.bild_text || '')}</figcaption></figure>
+  ${d.sofort.selbst_pruefen ? `<p class="beleg-selbst"><b>So prüfen Sie es selbst:</b> ${esc(d.sofort.selbst_pruefen)}</p>` : ''}
+` : '')
+
 const s2 = seite('aufgaben', `
   <p class="muted">Zum Abhaken auf Papier oder direkt im PDF. Kreuzen Sie bei jeder Aufgabe an, wer sie umsetzt.</p>
   <h3>Die drei wichtigsten Aufgaben</h3>
@@ -510,7 +519,7 @@ const html = `<!doctype html>
 <title>Website-Check ${esc(m.name)}</title>
 <style>${css}${WORTMARKE}${MARKE}</style></head>
 <body>
-${s1}${s2}${s3}${sBereiche}${sKurz}${d.angebot_zeigen === false ? '' : sAngebot}${sMethode}${sAnhang}${sProtokoll}
+${s1}${s2}${sBeleg}${s3}${sBereiche}${sKurz}${d.angebot_zeigen === false ? '' : sAngebot}${sMethode}${sAnhang}${sProtokoll}
 </body></html>`
 
 await writeFile(outBase + '.html', html)
@@ -519,6 +528,11 @@ await writeFile(outBase + '.html', html)
   await mkdir(resolve(dirname(outBase), 'assets/fonts'), { recursive: true })
   for (const f of schriften) await copyFile(f.datei, resolve(dirname(outBase), 'assets/fonts', f.name))
   if (logoDatei && (await exists(logoDatei))) await copyFile(logoDatei, resolve(dirname(outBase), 'assets', logoName))
+  if (sofortBildName) {
+    const quelle = resolve(dirname(resolve(args[0])), d.sofort.bild)
+    if (await exists(quelle)) await copyFile(quelle, resolve(dirname(outBase), 'assets', sofortBildName))
+    else console.error(`WARNUNG: Bild zum Sofort-Hinweis fehlt: ${quelle}`)
+  }
 }
 console.log(`HTML: ${outBase}.html  (Gesamtwert ${gesamt}${gedeckelt ? ' gedeckelt' : ''}, Website ${websiteWert}, Online-Präsenz ${praesenzWert}, neue Website ${neueWebsite}${alterJahre != null ? `, Technik mind. ${alterJahre} Jahre` : ''}, ${d.bereiche.map((b) => `${b.id} ${b.wert}`).join(', ')})`)
 
