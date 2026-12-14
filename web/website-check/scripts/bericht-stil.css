@@ -275,7 +275,10 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 
 /* Seite 1: Website-Wert und Gesamtwert gleichrangig nebeneinander, Gesamtbild darunter */
 .urteil.zwei { grid-template-columns: 1fr 1fr; gap: 10mm; }
-.urteil:not(.zwei) { grid-template-columns: 1fr; }
+.urteil.drei { grid-template-columns: 1fr 1fr auto 1.1fr; gap: 4mm; align-items: center; }
+.u-ergibt { font: 400 18pt/1 var(--font-body); color: var(--text-muted); }
+.u-gesamt { background: #fff; border-radius: calc(var(--radius) - 2px); padding: 3mm 4mm; }
+.urteil:not(.zwei):not(.drei) { grid-template-columns: 1fr; }
 .u-erkl { margin: 2mm 0 0; font-size: 8.4pt; line-height: 1.4; color: var(--text-muted); max-width: 72mm; }
 .urteil { margin-bottom: 4.5mm; }
 .seiten-inhalt > .lead { margin: 0 0 6mm; max-width: 150mm; }
@@ -322,3 +325,9 @@ tbody:has(> tr.gruppe) > tr:last-child > td { border-bottom-color: transparent; 
 .tabelle-fuss { margin: 1.2mm 0 0; font-size: 7.2pt; color: var(--text-muted); text-align: right; max-width: none; }
 /* System der Website: Fakt unter der Technik-Tabelle, ohne Punkte */
 .system-fakt { margin: 2.5mm 0 0; font-size: 8.6pt; line-height: 1.45; }
+.urteil.drei { padding: 2.5mm; margin-bottom: 4mm; }
+.urteil.drei > .u-wert:not(.u-gesamt) { padding-left: 3.5mm; }
+.urteil.drei { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr); align-items: stretch; }
+.urteil.drei .u-zeile { flex-wrap: wrap; row-gap: 1.2mm; }
+.urteil.drei .u-zeile .status { flex-basis: 100%; margin-left: 0; }
+.urteil.drei .u-ergibt { align-self: center; }

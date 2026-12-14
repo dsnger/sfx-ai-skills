@@ -22,7 +22,7 @@ Geprüft werden die Startseite (zählt doppelt) und bis zu 12 Hauptseiten aus Ha
 
 ## Bereiche und Gewichte
 
-Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereich, verteilt sich sein Gewicht anteilig auf die übrigen derselben Seite (Website oder Umfeld). Die Gewichte stehen in `scripts/render-bericht.mjs` (`GEWICHTE`, `WEBSITE`).
+Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereich, verteilt sich sein Gewicht anteilig auf die übrigen derselben Seite (Website oder Online-Präsenz). Die Gewichte stehen in `scripts/render-bericht.mjs` (`GEWICHTE`, `WEBSITE`).
 
 | id | Bereich | Etappe | Gewicht |
 | --- | --- | --- | --- |
@@ -50,8 +50,9 @@ Die sechs Website-Bereiche (W) tragen zusammen 50 %. Entfällt ein ganzer Bereic
 - **Abdeckung:** Jeder Prüfpunkt der Vorlage steht im Datenblatt, als geprüft, `nicht_pruefbar` (von außen nicht messbar oder nicht durchgeführt) oder `entfaellt` (passt nicht zur Website). Ist ein Kernpunkt (`"kern": true`, etwa der Durchlauf auf dem Handy) nicht geprüft oder zählen weniger als 2 Prüfpunkte, steht der Bereich als „vorläufig“ im Bericht, offene Kernpunkte zusätzlich auf Seite 1. Ein unbekannter Systemstand ist `nicht_pruefbar`.
 - **Google-Platzierungen (Rangregel):** je Suche der schlechtere von zwei Messtagen. Top 5 = 2, Platz 6 bis 10 = 1, darunter 0. Der Prüfpunkt bekommt den Mittelwert, auf halbe Punkte gerundet (`"plaetze": [10, 6, 4]` ergibt 1,5). Gleiche Rangklassen ergeben immer dieselben Punkte.
 - **KI:** Offene Fragen (ohne Namen) zeigen, ob die KI den Betrieb empfiehlt. Fragen mit Namen zeigen, ob sie richtig über ihn spricht. Der Bericht weist beide Quoten getrennt aus (`"art": "offen" | "name"` je Frage).
-- **Website-Wert:** gewichteter Mittelwert der sechs W-Bereiche, steht auf Seite 1 neben dem Gesamtwert.
-- **Gesamtwert:** je zur Hälfte Website-Wert und Umfeld. Steht ein Bereich auf „dringend“, höchstens 74 (Deckel).
+- **Website-Wert (Teilwert 1):** gewichteter Mittelwert der sechs W-Bereiche, also alles, was auf der Website selbst einstellbar ist.
+- **Online-Präsenz (Teilwert 2):** gewichteter Mittelwert der übrigen sechs Bereiche (Google-Suche, Google-Profil und Karte, Einträge, KI-Assistenten, Bewertungen, Social Media).
+- **Gesamtwert:** je zur Hälfte Website-Wert und Online-Präsenz. Steht ein Bereich auf „dringend“, höchstens 74 (Deckel).
 - **Empfehlung „Neue Website“:** Website-Wert unter 60, oder „Erster Eindruck“ und „Weg zum Abschluss“ beide unter 75, oder die Technik ist nachweislich mindestens 5 Jahre alt (Feld `alter`). Die 5 Jahre sind eine Branchen-Faustregel (Relaunch-Takt meist 3 bis 5 Jahre, ausgewertete Kundenseiten im Schnitt gut 6 Jahre zwischen zwei Neugestaltungen), keine Studie; das Alter selbst kostet deshalb keine Punkte. Die Regel gibt die Richtung der Einschätzung auf der Angebotsseite vor (Feld `einschaetzung`): ein kompakter Kasten mit dem naheliegenden Weg (Reparieren, Umziehen oder Neu bauen) und einem belegten Satz. Den ausführlichen Vergleich (Feld `modernisierung`) zeigt der Bericht nicht. Was sofort Kunden kostet (etwa ein Blocker), steht in der Aufgabenliste oben.
 - **Angebot nach System:** Der Absender ordnet Systeme nach Zugänglichkeit ein (`angebot.systeme`, je System-id oder Art): `betreut` (Reparieren möglich, etwa einfache CMS und Baukästen), `mit_zugang` (Reparieren nur mit Repository oder Rohdateien, etwa Build-Frameworks und Desktop-Editoren; Texte aus `angebot.mit_zugang`), `nicht` (wir setzen im System nicht selbst um: Texte aus `angebot.nicht_betreut`, etwa Beratung und Kontrolle der Arbeit des bisherigen Dienstleisters, Umzug nur als Möglichkeit; jeder Weg der Einschätzung ist dann zulässig, Titel über `nicht_betreut.einschaetzung_titel`). `sonst` gilt für alle übrigen Systeme, `unbekannt` für nicht sicher erkannte. Ohne `angebot.systeme` gilt keine Einschränkung.
 - **Unser Eindruck:** Kasten im Kapitel „Erster Eindruck“, ohne Punkte. Jeder Satz darin braucht eine klare Wertung mit Grund; ein Satz ohne Wertung (etwa „großer Cookie-Hinweis, rechtlich üblich“) fällt weg.

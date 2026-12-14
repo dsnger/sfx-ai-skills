@@ -24,8 +24,8 @@
 // Ein K.-o.-Prüfpunkt (ko: true) oder ein bestätigter Blocker (blocker: true, Aufgabe scheitert auf einem Hauptweg),
 // der dringend ist, begrenzt den Bereich auf höchstens 44 (= dringend).
 // Vorläufig: Ein Kernpunkt (kern: true) ist nicht prüfbar, oder weniger als 2 Prüfpunkte zählen.
-// Website-Wert = gewichteter Mittelwert der Website-Bereiche (WEBSITE), Umfeld-Wert ebenso für die übrigen.
-// Gesamtwert = je zur Hälfte Website und Umfeld; ist ein Bereich dringend, höchstens 74.
+// Website-Wert = gewichteter Mittelwert der Website-Bereiche (WEBSITE), Online-Präsenz ebenso für die übrigen.
+// Gesamtwert = je zur Hälfte Website und Online-Präsenz (Umfeld); ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
 // Dann zeigt die Angebotsseite zuerst den Vergleich Reparieren, Umziehen, Neu bauen (Feld modernisierung).
 // System (Feld system, scripts/system.py): Fakt im Technik-Kapitel ohne Punkte. Der Absender ordnet Systeme in angebot.systeme
@@ -141,6 +141,7 @@ const mittel = (bs) => { const g = bs.filter((b) => b.wert != null); const sum =
 const istWeb = (b) => WEBSITE.includes(b.id)
 const webRoh = mittel(d.bereiche.filter(istWeb)), umfeldRoh = mittel(d.bereiche.filter((b) => !istWeb(b)))
 const websiteWert = webRoh == null ? null : Math.round(webRoh)
+const praesenzWert = umfeldRoh == null ? null : Math.round(umfeldRoh)
 const gesamtRoh = webRoh == null ? umfeldRoh : umfeldRoh == null ? webRoh : (webRoh + umfeldRoh) / 2
 const gedeckelt = d.bereiche.some((b) => b.stufe === 'dringend') && Math.round(gesamtRoh) > 74
 const gesamt = gedeckelt ? 74 : Math.round(gesamtRoh)
@@ -236,7 +237,7 @@ const KAPITEL = [
   { key: 'aufgaben', titel: 'Ihre Aufgabenliste', themen: [] },
   { key: 'staerken', titel: 'Stärken und Chancen', themen: [] },
   ...PAARE.map((ids) => { const bs = ids.map((id) => byId[id]).filter(Boolean); return bs.length && { key: 'b-' + ids.join('-'), titel: TITEL[ids.join('-')] || bs.map((b) => b.name).join(' · '), etappe: phaseName[bs[0].phase], themen: [...new Set(bs.flatMap(themenVon))], bs } }).filter(Boolean),
-  ...(KURZ ? [{ key: 'kurz-web', titel: 'Ihre Website kurz gefasst', themen: [] }, { key: 'kurz-netz', titel: 'Ihr Auftritt im Netz kurz gefasst', themen: [] }] : []),
+  ...(KURZ ? [{ key: 'kurz-web', titel: 'Ihre Website kurz gefasst', themen: [] }, { key: 'kurz-netz', titel: 'Ihre Online-Präsenz kurz gefasst', themen: [] }] : []),
   { key: 'angebot', titel: 'Wenn Sie Unterstützung möchten', themen: [] },
   { key: 'methode', titel: 'So haben wir geprüft', themen: [] },
   { key: 'anhang', titel: 'Anhang: Belege je Prüfpunkt', themen: [] },
@@ -308,9 +309,11 @@ const s1 = seite('uebersicht', `
     <h1>${esc(m.name)}</h1>
     <p class="eck">${[m.website.replace(/^https?:\/\//, ''), m.ort, (m.angebote || []).join(', '), `Geprüft am ${m.datum_check} von ${m.pruefer}`].filter(Boolean).map(esc).join(' · ')}</p>
   </div>
-  <div class="urteil box${websiteWert != null ? ' zwei' : ''}">
-    ${websiteWert != null ? `<div class="u-wert"><span class="label">Ihre Website</span><div class="u-zeile"><span class="u-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div><p class="u-erkl">Was Sie mit Ihrer Website direkt verbessern.</p></div>` : ''}
-    <div class="u-wert"><span class="label">Ihr Gesamtwert</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null ? 'Website plus Google, Bewertungen, KI und Netz.' : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
+  <div class="urteil box${websiteWert != null && praesenzWert != null ? ' drei' : websiteWert != null ? ' zwei' : ''}">
+    ${websiteWert != null ? `<div class="u-wert"><span class="label">${praesenzWert != null ? 'Teilwert 1 · ' : ''}Ihre Website</span><div class="u-zeile"><span class="u-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div><p class="u-erkl">Alles, was Sie auf Ihrer Website selbst ändern können.</p></div>` : ''}
+    ${websiteWert != null && praesenzWert != null ? `<div class="u-wert"><span class="label">Teilwert 2 · Ihre Online-Präsenz</span><div class="u-zeile"><span class="u-zahl">${praesenzWert}</span><span class="von">von 100</span>${badge(stufeAus(praesenzWert))}</div><p class="u-erkl">Google, Bewertungen, KI, Einträge und Social Media.</p></div>` : ''}
+    ${websiteWert != null && praesenzWert != null ? '<span class="u-ergibt" aria-hidden="true">→</span>' : ''}
+    <div class="u-wert${websiteWert != null && praesenzWert != null ? ' u-gesamt' : ''}"><span class="label">${websiteWert != null && praesenzWert != null ? 'Ergibt Ihren Gesamtwert' : 'Ihr Gesamtwert'}</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null && praesenzWert != null ? `Mittelwert aus Teilwert 1 und 2${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
   </div>
   <p class="lead">${esc(d.gesamtbild)}</p>
   <table class="uebersicht">
@@ -431,7 +434,7 @@ const sMethode = seite('methode', `
     <tr><td>Jeder Prüfpunkt<span class="fach">2 / 1 / 0 Punkte</span></td><td>${badge('gut')} ${badge('ausbaufaehig')} ${badge('dringend')}. Was nicht zu Ihrer Website passt oder von außen nicht prüfbar war, zählt nicht mit. Selbstverständliches wie HTTPS oder ein Impressum zählt nur, wenn es fehlt.</td></tr>
     <tr><td>Jeder Bereich<span class="fach">0 bis 100</span></td><td>Anteil der Punkte. Ab 75 gut, ab 45 ausbaufähig, sonst dringend. Mit dringendem Prüfpunkt höchstens 74. K.-o.-Punkt oder unterbrochener Weg zum Abschluss: dringend.</td></tr>
     <tr><td>Website-Wert<span class="fach">0 bis 100</span></td><td>Mittelwert der sechs Website-Bereiche: ${d.bereiche.filter(istWeb).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}.</td></tr>
-    <tr><td>Gesamtwert<span class="fach">0 bis 100</span></td><td>Zur Hälfte Ihre Website, zur Hälfte Ihr Auftritt im Netz: ${d.bereiche.filter((b) => !istWeb(b)).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}. Ist ein Bereich dringend, liegt der Gesamtwert bei höchstens 74.</td></tr>
+    <tr><td>Gesamtwert<span class="fach">0 bis 100</span></td><td>Zur Hälfte Ihre Website, zur Hälfte Ihre Online-Präsenz: ${d.bereiche.filter((b) => !istWeb(b)).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}. Ist ein Bereich dringend, liegt der Gesamtwert bei höchstens 74.</td></tr>
   </table>
   <div class="zwei-spalten"><section>
   <h3>Wie verlässlich die Such- und KI-Ergebnisse sind</h3>
@@ -516,7 +519,7 @@ await writeFile(outBase + '.html', html)
   for (const f of schriften) await copyFile(f.datei, resolve(dirname(outBase), 'assets/fonts', f.name))
   if (logoDatei && (await exists(logoDatei))) await copyFile(logoDatei, resolve(dirname(outBase), 'assets', logoName))
 }
-console.log(`HTML: ${outBase}.html  (Gesamtwert ${gesamt}${gedeckelt ? ' gedeckelt' : ''}, Website ${websiteWert}, neue Website ${neueWebsite}${alterJahre != null ? `, Technik mind. ${alterJahre} Jahre` : ''}, ${d.bereiche.map((b) => `${b.id} ${b.wert}`).join(', ')})`)
+console.log(`HTML: ${outBase}.html  (Gesamtwert ${gesamt}${gedeckelt ? ' gedeckelt' : ''}, Website ${websiteWert}, Online-Präsenz ${praesenzWert}, neue Website ${neueWebsite}${alterJahre != null ? `, Technik mind. ${alterJahre} Jahre` : ''}, ${d.bereiche.map((b) => `${b.id} ${b.wert}`).join(', ')})`)
 
 try {
   const require = createRequire(import.meta.url)
