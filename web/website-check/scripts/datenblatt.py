@@ -216,6 +216,9 @@ class Bericht:
 def texte(d):
     """Alle Texte, die im Bericht erscheinen, mit Fundstelle."""
     yield "gesamtbild", d.get("gesamtbild", "")
+    if d.get("sofort"):
+        yield "sofort.titel", d["sofort"].get("titel", "")
+        yield "sofort.text", d["sofort"].get("text", "")
     yield "umfeld", d.get("umfeld", "")
     for i, s in enumerate(d.get("staerken", [])):
         yield f"staerken[{i}]", s

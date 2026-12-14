@@ -315,6 +315,7 @@ const s1 = seite('uebersicht', `
     ${websiteWert != null && praesenzWert != null ? '<span class="u-ergibt" aria-hidden="true">→</span>' : ''}
     <div class="u-wert${websiteWert != null && praesenzWert != null ? ' u-gesamt' : ''}"><span class="label">${websiteWert != null && praesenzWert != null ? 'Ergibt Ihren Gesamtwert' : 'Ihr Gesamtwert'}</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null && praesenzWert != null ? `Mittelwert aus Teilwert 1 und 2${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
   </div>
+  ${d.sofort && d.sofort.text ? `<aside class="sofort" role="note"><p class="sofort-text"><strong class="sofort-titel">${esc(d.sofort.titel || 'Bitte sofort prüfen')}:</strong> ${esc(d.sofort.text)}</p></aside>` : ''}
   <p class="lead">${esc(d.gesamtbild)}</p>
   <table class="uebersicht">
     <thead><tr><th>Bereich</th><th class="rechts">Wert</th><th>Stufe</th><th>Kurz gesagt</th></tr></thead>

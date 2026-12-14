@@ -21,6 +21,7 @@ Einzige Quelle für den Bericht. Angelegt mit `scripts/datenblatt.py neu`, gefü
 | Feld | Inhalt |
 | --- | --- |
 | `gesamtbild` | 2 bis 3 Sätze für Seite 1: was gut läuft, was zuerst zu tun ist |
+| `sofort` | Optional, nur bei akutem Sicherheitsbefund (z. B. fremde Inhalte im Google-Index, Schadcode): `{"titel": …, "text": …}`. Erscheint auf Seite 1 über dem Gesamtbild als rot getönte Fläche, Titel fett vor dem Text, in Lang- und Kurzbericht. Befund und Sofort-Schritte in 2 bis 3 Sätzen, Ursache nur nennen, wenn belegt. |
 | `staerken` | mindestens 3 Sätze, jeder mit Messwert |
 | `chancen` | mindestens 2 × `{titel, text}` |
 | `umfeld` | wer bei den Standard-Suchen vorn steht |
