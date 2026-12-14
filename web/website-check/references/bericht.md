@@ -10,7 +10,7 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 
 | Kapitel | Thema |
 | --- | --- |
-| 1. | Übersicht: Gesamtwert, Website-Wert, 12 Bereiche nach Etappen, Inhaltsverzeichnis, Legende |
+| 1. | Übersicht: Teilwerte Website und Online-Präsenz, daraus der Gesamtwert, 12 Bereiche nach Etappen, Inhaltsverzeichnis, Legende |
 | 2. | Ihre Aufgabenliste: drei wichtigste Aufgaben, Checkliste mit „Selbst“/„Mit Hilfe“ und Datum |
 | 3. | Stärken und Chancen, Ihr Umfeld bei Google |
 | 4. | Erster Eindruck der Website, mit Kasten „Unser Eindruck“ |
@@ -33,11 +33,11 @@ Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten s
 Jeder Check wird als Lang- und als Kurzbericht ausgeliefert, beide aus demselben Datenblatt.
 
 - Langbericht: alle Kapitel mit Prüfpunkt-Tabellen, Methode („So haben wir geprüft“), Belegen und Abfrageprotokoll.
-- Kurzbericht (`--kurz`, Datei `…-kurz.pdf`): Übersicht, Aufgabenliste, „Ihre Website kurz gefasst“ und „Ihr Auftritt im Netz kurz gefasst“ (je Bereich ein gleich gebauter Kasten mit Wert, Stufe, Bedeutung und Empfehlung), dann die Angebotsseite. Mit Angebot 5 Seiten, neutral 4. Methode, Belege und Protokoll fehlen; beide Kurzfassungsseiten verweisen auf den ausführlichen Bericht.
+- Kurzbericht (`--kurz`, Datei `…-kurz.pdf`): Übersicht, Aufgabenliste, „Ihre Website kurz gefasst“ und „Ihre Online-Präsenz kurz gefasst“ (je Bereich ein gleich gebauter Kasten mit Wert, Stufe, Bedeutung und Empfehlung), dann die Angebotsseite. Mit Angebot 5 Seiten, neutral 4. Methode, Belege und Protokoll fehlen; beide Kurzfassungsseiten verweisen auf den ausführlichen Bericht.
 
 ## Seite 1 und Weg zum Angebot
 
-- Seite 1 zeigt Website-Wert und Gesamtwert gleichrangig nebeneinander, jeweils mit einem Satz, was dazu zählt. Die Erklärung gehört nicht nur ins Methodenkapitel.
+- Seite 1 zeigt zwei Teilwerte nebeneinander, „Teilwert 1 · Ihre Website“ (alles, was auf der Website selbst änderbar ist) und „Teilwert 2 · Ihre Online-Präsenz“ (Google-Suche, Google-Profil, Bewertungen, KI, Einträge, Social Media), dann einen Pfeil und den Gesamtwert auf eigener weißer Fläche („Ergibt Ihren Gesamtwert“). So ist erkennbar, dass der Gesamtwert aus beiden Teilen entsteht und kein dritter Bereich ist. Die Erklärung gehört nicht nur ins Methodenkapitel.
 - Hat der Absender ein Angebot, endet die Übersicht mit einem dunklen Kasten (`angebot.kurz`): ein Satz, dass wir auf Wunsch ein Angebot erstellen (Umsetzung der Aufgaben oder neue Website), rechts Name, Telefon und E-Mail (E-Mail öffnet eine vorbereitete Nachricht an `absender.email_angebot`, sonst `absender.email`). Keine Entscheidungswege, keine Preise, keine Knöpfe mit Sprung innerhalb des PDFs als Hauptweg.
 - Auch der Kasten unter der Aufgabenliste (`angebot.hinweis_aufgaben`) nennt den Kontakt direkt.
 - Die Angebotsseite steht vor „So haben wir geprüft“. Sie bleibt schlicht: Einleitung, ein bis zwei Absätze (`angebot.absaetze`), Kontaktkasten (`cta_titel`, `cta_text`). Keine Wege-Karten, kein Vergleich, keine Zeitangaben zum Gespräch und keine Selbstverständlichkeiten (etwa dass der Bericht dem Kunden gehört). Optional schließt ein Satz zur Weiterempfehlung die Seite ab (`angebot.weiterempfehlung`), mit Abstand nach oben und auf Wunsch mit Link zur Seite des Checks (`weiterempfehlung_link`, Linktext `weiterempfehlung_link_text`, sonst die Adresse ohne https://).
