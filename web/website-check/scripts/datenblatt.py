@@ -272,8 +272,18 @@ def pruefen(a):
     # Einschätzung auf der Angebotsseite: Pflicht, sobald der Absender ein Angebot zeigt.
     prof_datei = finde("absender", d.get("absender_profil") or "neutral", getattr(a, "daten", None))
     zeigt_angebot = d.get("angebot_zeigen") is not False and bool(prof_datei and (lade(prof_datei).get("angebot") or {}).get("titel"))
+    # umfang „online“: Bericht nur über die Online-Präsenz, ohne Website-Bereiche, ohne Einschätzung und System.
+    online = d.get("umfang") == "online"
+    if d.get("umfang") not in (None, "voll", "online"):
+        r.f("umfang", "muss voll oder online sein")
+    if online:
+        for b in d.get("bereiche", []):
+            if b.get("id") in WEBSITE:
+                r.f("bereiche", f"umfang online, aber Website-Bereich „{b['id']}“ steht im Datenblatt")
     ei = d.get("einschaetzung")
-    if ei is not None and not isinstance(ei, dict):
+    if online:
+        pass
+    elif ei is not None and not isinstance(ei, dict):
         r.f("einschaetzung", "muss ein Objekt mit weg und text sein")
     elif ei:
         if ei.get("weg") not in ("reparieren", "umziehen", "neu"):
@@ -284,7 +294,9 @@ def pruefen(a):
         r.f("einschaetzung", "fehlt: Die Angebotsseite braucht eine belegte Einschätzung (weg: reparieren, umziehen oder neu, dazu ein Satz mit Grund)")
     # System der Website (CMS, Baukasten, Shop …): Pflicht, automatisch mit scripts/system.py. Steuert das Angebot.
     sy = d.get("system")
-    if not isinstance(sy, dict):
+    if online and sy is None:
+        pass
+    elif not isinstance(sy, dict):
         r.f("system", "fehlt: python3 scripts/system.py <url> --aus <kundenordner>/belege --datenblatt <datei> (bei Sperre --browser oder --html)")
     else:
         if sy.get("sicher") and not str(sy.get("name") or "").strip():
@@ -327,7 +339,7 @@ def pruefen(a):
         if i not in REIHE:
             r.f("bereiche", f"unbekannte id „{i}“ (erlaubt: {', '.join(REIHE)})")
     for i in REIHE:
-        if i not in ids:
+        if i not in ids and not (online and i in WEBSITE):
             r.w("bereiche", f"Bereich „{i}“ fehlt. Nur weglassen, wenn er ganz entfällt, und das im Bericht begründen")
 
     # Pflicht-Prüfpunkte: Jeder Prüfpunkt der Vorlage steht im Datenblatt, notfalls als entfaellt oder nicht_pruefbar.
@@ -432,11 +444,11 @@ def pruefen(a):
     ch = [c for c in d.get("chancen", []) if c.get("text", "").strip()]
     if len(ch) < 2:
         r.f("chancen", f"{len(ch)} statt mindestens 2 Chancen")
-    if vorschlaege < 3:
-        r.w("vorschlag", f"{vorschlaege} Vorher/Nachher-Vorschläge, Ziel sind mindestens 3 mit echtem Text des Kunden")
+    if vorschlaege < (2 if online else 3):
+        r.w("vorschlag", f"{vorschlaege} Vorher/Nachher-Vorschläge, Ziel sind mindestens {2 if online else 3} mit echtem Text des Kunden")
     if not d.get("gesamtbild"):
         r.f("gesamtbild", "leer")
-    if not (d.get("eindruck") or {}).get("text"):
+    if not online and not (d.get("eindruck") or {}).get("text"):
         r.w("eindruck", "Kasten „Unser Eindruck“ ist leer")
 
     # Aufgaben

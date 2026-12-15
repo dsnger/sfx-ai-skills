@@ -102,9 +102,11 @@ const ersetzeSystem = (v) => typeof v === 'string' ? v.replaceAll('{system}', sy
   : Array.isArray(v) ? v.map(ersetzeSystem) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ersetzeSystem(x)])) : v
 // Leere Felder (aus der Vorlage) überschreiben nichts.
 const gefuellt = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && (typeof v !== 'object' || (Array.isArray(v) ? v.length : Object.values(v).some(Boolean)))).map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? gefuellt(v) : v]))
-const ersatzSchluessel = systemZugang === 'nicht' ? 'nicht_betreut' : systemZugang === 'mit_zugang' ? 'mit_zugang' : null
+// umfang „online“: Bericht nur über die Online-Präsenz; Angebotstexte aus angebot.online (gleich aufgebaut wie nicht_betreut).
+const nurOnline = d.umfang === 'online'
+const ersatzSchluessel = nurOnline ? 'online' : systemZugang === 'nicht' ? 'nicht_betreut' : systemZugang === 'mit_zugang' ? 'mit_zugang' : null
 const nb = ersatzSchluessel ? gefuellt(profil.angebot?.[ersatzSchluessel]) : {}
-if (ersatzSchluessel && !Object.keys(nb).length) console.warn(`WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
+if (ersatzSchluessel && !Object.keys(nb).length) console.warn(nurOnline ? 'WARNUNG: umfang online, aber angebot.online im Absender ist leer: Die Angebotstexte sprechen von der Website.' : `WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
 const angebot = !profil.angebot?.titel ? null // leere Vorlage = keine Angebotsseite
   : ersetzeSystem(Object.keys(nb).length
     ? { ...profil.angebot, ...nb, kurz: { ...(profil.angebot.kurz || {}), ...(nb.kurz || {}) }, hinweis_aufgaben: { ...(profil.angebot.hinweis_aufgaben || {}), ...(nb.hinweis_aufgaben || {}) } }
@@ -163,6 +165,7 @@ const phaseName = Object.fromEntries(PHASEN)
 const KI = { genannt: ['genannt', 'ok'], richtig: ['richtig', 'ok'], teilweise: ['teilweise', 'warn'], nicht_genannt: ['nicht genannt', 'grau'], unbekannt: ['weiß es nicht', 'grau'], fehler: ['falsch', 'bad'], schwankend: ['schwankt', 'grau'] }
 const EINTRAG = { referenz: ['Referenz', 'grau'], identisch: ['stimmt', 'ok'], abweichend: ['weicht ab', 'bad'], fehlt: ['fehlt', 'warn'] }
 const m = d.meta, a = m.absender
+const programm = m.programm || 'Website-Check'
 const nrVon = Object.fromEntries(d.bereiche.map((b, i) => [b.id, i + 1]))
 
 const ohneMarke = d.marke === false
@@ -237,7 +240,7 @@ const KAPITEL = [
   { key: 'aufgaben', titel: 'Ihre Aufgabenliste', themen: [] },
   { key: 'staerken', titel: 'Stärken und Chancen', themen: [] },
   ...PAARE.map((ids) => { const bs = ids.map((id) => byId[id]).filter(Boolean); return bs.length && { key: 'b-' + ids.join('-'), titel: TITEL[ids.join('-')] || bs.map((b) => b.name).join(' · '), etappe: phaseName[bs[0].phase], themen: [...new Set(bs.flatMap(themenVon))], bs } }).filter(Boolean),
-  ...(KURZ ? [{ key: 'kurz-web', titel: 'Ihre Website kurz gefasst', themen: [] }, { key: 'kurz-netz', titel: 'Ihre Online-Präsenz kurz gefasst', themen: [] }] : []),
+  ...(KURZ ? [...(d.bereiche.some((b) => WEBSITE.includes(b.id)) ? [{ key: 'kurz-web', titel: 'Ihre Website kurz gefasst', themen: [] }] : []), { key: 'kurz-netz', titel: 'Ihre Online-Präsenz kurz gefasst', themen: [] }] : []),
   { key: 'angebot', titel: 'Wenn Sie Unterstützung möchten', themen: [] },
   { key: 'methode', titel: 'So haben wir geprüft', themen: [] },
   { key: 'anhang', titel: 'Anhang: Belege je Prüfpunkt', themen: [] },
@@ -258,7 +261,7 @@ const seite = (key, inhalt, { band = true } = {}) => {
   // Jede Abschnittsüberschrift (h3) eines Kapitels bekommt ihre Nummer: 04.1, 04.2 …
   if (band) { let n = 0; inhalt = inhalt.replace(/<h3(?![^>]*ohne-nr)([^>]*)>/g, (_, attr) => `<h3${attr}>${glNr(`${pad(k.nr)}.${++n}`)}`) }
   return `<section class="seite" id="k-${key}">
-  <header class="kopf"><a href="#k-uebersicht" class="logo-link">${logo}</a><div class="kopf-meta">Website-Check ${esc(m.name)}<br><b>Kapitel ${k.nr}</b> · ${esc(k.titel)}</div></header>
+  <header class="kopf"><a href="#k-uebersicht" class="logo-link">${logo}</a><div class="kopf-meta">${esc(programm)} ${esc(m.name)}<br><b>Kapitel ${k.nr}</b> · ${esc(k.titel)}</div></header>
   <div class="seiten-inhalt">${band ? `<div class="kapitel"><span class="k-nr">${k.nr}.</span><h2>${esc(k.titel)}</h2></div>` : ''}
   ${inhalt}</div>
   <footer class="fuss"><span>${[a.firma, a.web].filter(Boolean).map(esc).join(' · ')} · Stand ${esc(m.datum_bericht || m.datum_check)}</span><span>${key === 'uebersicht' ? '' : '<a class="zum-inhalt" href="#k-uebersicht">Zum Inhalt</a> · '}Seite ${KAPITEL.indexOf(k) + 1}</span></footer>
@@ -277,8 +280,8 @@ const offenListe = d.bereiche.flatMap((b) => b.pruefpunkte.filter((p) => p.kern 
 const angebotMail = () => {
   const an = a.email_angebot || a.email
   if (!an) return ''
-  const betreff = `Angebot zum Website-Check ${m.name}`
-  const text = [`Guten Tag${a.name ? ' ' + a.name : ''},`, '', `bitte schicken Sie mir ein Angebot zu meinem Website-Check (${m.website.replace(/^https?:\/\//, '')}, geprüft am ${m.datum_check}).`, '', 'Viele Grüße', ''].join('\n')
+  const betreff = `Angebot zum ${programm} ${m.name}`
+  const text = [`Guten Tag${a.name ? ' ' + a.name : ''},`, '', `bitte schicken Sie mir ein Angebot zu meinem ${programm} (${m.website.replace(/^https?:\/\//, '')}, geprüft am ${m.datum_check}).`, '', 'Viele Grüße', ''].join('\n')
   return `mailto:${an}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`
 }
 const kontaktBlock = () => `<div class="cta-rechts kontakt">${[a.name ? `<b>${esc(a.name)}</b>` : '', a.telefon ? `<span>${esc(a.telefon)}</span>` : '', a.email ? `<a href="${esc(angebotMail())}">${esc(a.email)}</a>` : ''].filter(Boolean).join('')}</div>`
@@ -305,7 +308,7 @@ const anmerkungen = [
 ].filter(Boolean)
 const s1 = seite('uebersicht', `
   <div class="titel">
-    <div class="ueber">${esc(m.programm || 'Website-Check')}</div>
+    <div class="ueber">${esc(programm)}</div>
     <h1>${esc(m.name)}</h1>
     <p class="eck">${[m.website.replace(/^https?:\/\//, ''), m.ort, (m.angebote || []).join(', '), `Geprüft am ${m.datum_check} von ${m.pruefer}`].filter(Boolean).map(esc).join(' · ')}</p>
   </div>
@@ -313,7 +316,7 @@ const s1 = seite('uebersicht', `
     ${websiteWert != null ? `<div class="u-wert"><span class="label">${praesenzWert != null ? 'Teilwert 1 · ' : ''}Ihre Website</span><div class="u-zeile"><span class="u-zahl">${websiteWert}</span><span class="von">von 100</span>${badge(stufeAus(websiteWert))}</div><p class="u-erkl">Alles, was Sie auf Ihrer Website selbst ändern können.</p></div>` : ''}
     ${websiteWert != null && praesenzWert != null ? `<div class="u-wert"><span class="label">Teilwert 2 · Ihre Online-Präsenz</span><div class="u-zeile"><span class="u-zahl">${praesenzWert}</span><span class="von">von 100</span>${badge(stufeAus(praesenzWert))}</div><p class="u-erkl">Google, Bewertungen, KI, Einträge und Social Media.</p></div>` : ''}
     ${websiteWert != null && praesenzWert != null ? '<span class="u-ergibt" aria-hidden="true">→</span>' : ''}
-    <div class="u-wert${websiteWert != null && praesenzWert != null ? ' u-gesamt' : ''}"><span class="label">${websiteWert != null && praesenzWert != null ? 'Ergibt Ihren Gesamtwert' : 'Ihr Gesamtwert'}</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null && praesenzWert != null ? `Mittelwert aus Teilwert 1 und 2${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
+    <div class="u-wert${websiteWert != null && praesenzWert != null ? ' u-gesamt' : ''}"><span class="label">${websiteWert != null && praesenzWert != null ? 'Ergibt Ihren Gesamtwert' : websiteWert == null ? 'Ihre Online-Präsenz' : 'Ihr Gesamtwert'}</span><div class="u-zeile"><span class="u-zahl">${gesamt}</span><span class="von">von 100</span>${badge(gesamtStufe)}</div><p class="u-erkl">${websiteWert != null && praesenzWert != null ? `Mittelwert aus Teilwert 1 und 2${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : websiteWert == null ? `Google, Bewertungen, KI, Einträge und Social Media${gedeckelt ? ', höchstens 74, weil ein Bereich dringend ist' : ''}.` : 'Website, Google, Bewertungen, KI und Netz.'}</p></div>
   </div>
   ${d.sofort && d.sofort.text ? `<aside class="sofort" role="note"><p class="sofort-text"><strong class="sofort-titel">${esc(d.sofort.titel || 'Bitte sofort prüfen')}:</strong> ${esc(d.sofort.text)}</p></aside>` : ''}
   <p class="lead">${esc(d.gesamtbild)}</p>
@@ -425,7 +428,7 @@ const kurzKarte = (b) => `<article class="kf box"><div class="kf-kopf"><h3>${esc
 const kurzHinweis = `<p class="kf-hinweis box"><b>Dies ist die Kurzfassung.</b> Alle Prüfpunkte mit Ergebnis, Fundstellen und Belegen stehen im ausführlichen Bericht, den Sie als eigene PDF-Datei erhalten.</p>`
 const kurzSeite = (key, bs, einl) => seite(key, `<p class="kf-einl">${einl}</p><div class="kf-raster">${bs.map(kurzKarte).join('')}</div>${kurzHinweis}`)
 const sKurz = KURZ ? kurzSeite('kurz-web', kurzReihenfolge.filter(istWeb), `Website-Wert <b>${websiteWert ?? '–'} von 100</b>. Die sechs Bereiche, die Sie mit Ihrer Website direkt verbessern.`)
-  + kurzSeite('kurz-netz', kurzReihenfolge.filter((b) => !istWeb(b)), `Wie Kunden Sie außerhalb Ihrer Website finden: bei Google, in Bewertungen, Verzeichnissen und KI-Assistenten. Zusammen mit Ihrer Website ergibt das den Gesamtwert von <b>${gesamt} von 100</b>.`) : ''
+  + kurzSeite('kurz-netz', kurzReihenfolge.filter((b) => !istWeb(b)), `Wie Kunden Sie außerhalb Ihrer Website finden: bei Google, in Bewertungen, Verzeichnissen und KI-Assistenten. ${websiteWert == null ? `Ihre Online-Präsenz: <b>${gesamt} von 100</b>.` : `Zusammen mit Ihrer Website ergibt das den Gesamtwert von <b>${gesamt} von 100</b>.`}`) : ''
 
 /* ---------- 9 Methode ---------- */
 const sMethode = seite('methode', `
@@ -434,15 +437,15 @@ const sMethode = seite('methode', `
   <table class="methode">
     <tr><td>Jeder Prüfpunkt<span class="fach">2 / 1 / 0 Punkte</span></td><td>${badge('gut')} ${badge('ausbaufaehig')} ${badge('dringend')}. Was nicht zu Ihrer Website passt oder von außen nicht prüfbar war, zählt nicht mit. Selbstverständliches wie HTTPS oder ein Impressum zählt nur, wenn es fehlt.</td></tr>
     <tr><td>Jeder Bereich<span class="fach">0 bis 100</span></td><td>Anteil der Punkte. Ab 75 gut, ab 45 ausbaufähig, sonst dringend. Mit dringendem Prüfpunkt höchstens 74. K.-o.-Punkt oder unterbrochener Weg zum Abschluss: dringend.</td></tr>
-    <tr><td>Website-Wert<span class="fach">0 bis 100</span></td><td>Mittelwert der sechs Website-Bereiche: ${d.bereiche.filter(istWeb).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}.</td></tr>
-    <tr><td>Gesamtwert<span class="fach">0 bis 100</span></td><td>Zur Hälfte Ihre Website, zur Hälfte Ihre Online-Präsenz: ${d.bereiche.filter((b) => !istWeb(b)).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}. Ist ein Bereich dringend, liegt der Gesamtwert bei höchstens 74.</td></tr>
+    ${websiteWert == null ? '' : `<tr><td>Website-Wert<span class="fach">0 bis 100</span></td><td>Mittelwert der sechs Website-Bereiche: ${d.bereiche.filter(istWeb).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}.</td></tr>`}
+    <tr><td>${websiteWert == null ? 'Online-Präsenz' : 'Gesamtwert'}<span class="fach">0 bis 100</span></td><td>${websiteWert == null ? 'Gewichteter Mittelwert der Bereiche außerhalb Ihrer Website' : 'Zur Hälfte Ihre Website, zur Hälfte Ihre Online-Präsenz'}: ${d.bereiche.filter((b) => !istWeb(b)).map((b) => `${esc(b.name)} ${GEWICHTE[b.id] ?? 5} %`).join(', ')}. Ist ein Bereich dringend, liegt der ${websiteWert == null ? 'Wert' : 'Gesamtwert'} bei höchstens 74.</td></tr>
   </table>
   <div class="zwei-spalten"><section>
   <h3>Wie verlässlich die Such- und KI-Ergebnisse sind</h3>
   <ul class="liste">
     <li>Google-Platzierungen: zwei Abfragen an zwei Tagen, Standort ${esc(m.ort)}, Handy, Deutsch. Bei Abweichung nennen wir beide Plätze und werten den schlechteren. Ihre eigene Suche kann abweichen.</li>
     <li>KI-Antworten haben wir automatisch und mehrfach abgefragt, Perplexity über die Schnittstelle, die anderen Dienste so, wie Endkunden sie sehen. Es zählt nur, was in allen Läufen gleich war. Antworten ändern sich laufend.</li>
-    <li>Auf Ihrer Website prüfen wir die Startseite, die doppelt zählt, und bis zu 12 Hauptseiten aus Menü und Angebot. Jeder Mangel kostet Punkte, je nach Anteil der betroffenen Seiten in halben Punkten.</li>
+    ${websiteWert == null ? '' : '<li>Auf Ihrer Website prüfen wir die Startseite, die doppelt zählt, und bis zu 12 Hauptseiten aus Menü und Angebot. Jeder Mangel kostet Punkte, je nach Anteil der betroffenen Seiten in halben Punkten.</li>'}
     <li>Jede Aussage zu Platzierungen und KI-Antworten verweist auf eine Abfrage im Protokoll (${kapNr('protokoll')}). Rohdaten senden wir Ihnen auf Wunsch.</li>
   </ul></section><section>
   <h3>Was wir nicht geprüft haben</h3>
@@ -507,7 +510,7 @@ const sAngebot = d.angebot_zeigen === false || !angebot ? '' : seite('angebot', 
 
 const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Website-Check ${esc(m.name)}</title>
+<title>${esc(programm)} ${esc(m.name)}</title>
 <style>${css}${WORTMARKE}${MARKE}</style></head>
 <body>
 ${s1}${s2}${s3}${sBereiche}${sKurz}${d.angebot_zeigen === false ? '' : sAngebot}${sMethode}${sAnhang}${sProtokoll}
