@@ -271,6 +271,8 @@ def pruefen(a):
                     r.f("modernisierung", f"„{k}“ fehlt: jeder Weg braucht einen belegten Satz zu dieser Website")
     # Einschätzung auf der Angebotsseite: Pflicht, sobald der Absender ein Angebot zeigt.
     prof_datei = finde("absender", d.get("absender_profil") or "neutral", getattr(a, "daten", None))
+    br_datei = finde("profile", d["branchenprofil"], getattr(a, "daten", None)) if d.get("branchenprofil") else None
+    standort_online = bool(br_datei and lade(br_datei).get("standort") == "online")
     zeigt_angebot = d.get("angebot_zeigen") is not False and bool(prof_datei and (lade(prof_datei).get("angebot") or {}).get("titel"))
     # umfang „online“: Bericht nur über die Online-Präsenz, ohne Website-Bereiche, ohne Einschätzung und System.
     online = d.get("umfang") == "online"
@@ -434,7 +436,9 @@ def pruefen(a):
                 r.w(wo, "WCAG 1.4.8 ist Stufe AAA: „angelehnt an“ schreiben")
             if p.get("name") == "System aktuell" and st == "gut" and "wordpress.org" not in p.get("beleg", "").lower() and "hersteller" not in p.get("beleg", "").lower():
                 r.w(wo, "„aktuell“ nur mit Abgleich beim Hersteller (z. B. api.wordpress.org) im Beleg")
-        if gezaehlt == 0:
+        # Branchenprofil ohne Standort vor Ort (standort „online“): Google-Profil entfällt ganz, das ist gewollt.
+        if gezaehlt == 0 and not (b["id"] == "profil" and standort_online
+                                  and all(p.get("stufe") == "entfaellt" for p in b["pruefpunkte"])):
             r.w(b["id"], "kein zählender Prüfpunkt, der Bereich bekommt keinen Wert")
 
     # Individueller Teil (Definition of Done)
