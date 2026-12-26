@@ -65,7 +65,7 @@ Ist kein solcher Browser verfügbar, beide Punkte `nicht_pruefbar`, nicht schät
 
 ## 7. Gegenprüfung vor Versand
 
-1. `python3 scripts/datenblatt.py pruefen <datei> --streng` ohne Fehler und Warnungen (oder jede Warnung begründet).
+1. `python3 scripts/datenblatt.py pruefen <datei> --streng [--daten <ordner>]` ohne Fehler und ohne Warnungen. `--versand` blockiert auch bei Warnungen; eine Begründung hebt das nicht auf.
 2. Satz für Satz gegen die Belege lesen, am besten durch eine zweite Person oder einen Agenten ohne Kenntnis des Entwurfs, der live nachprüft. Funde in `<kundenordner>/gegenpruefung-<datum>.md` mit Status.
 3. Jeder dringende Befund und jede Aussage „falsch“ oder „nicht genannt“ am Tag vor dem Versand ein zweites Mal abfragen. Bestätigt er sich nicht: raus oder „schwankt“.
 4. Ändert der Kunde zwischen Messung und Versand etwas, die betroffenen Punkte nachmessen (`belege/nachpruefung-<datum>/`) und den Bericht anpassen.

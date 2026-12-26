@@ -10,7 +10,7 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 
 | Kapitel | Thema |
 | --- | --- |
-| 1. | Übersicht: Teilwerte Website und Online-Präsenz, daraus der Gesamtwert, 12 Bereiche nach Etappen, Inhaltsverzeichnis, Legende |
+| 1. | Übersicht: Teilwerte Website und Online-Präsenz, daraus der Gesamtwert, 12 Bereiche nach Etappen, Legende |
 | 2. | Ihre Aufgabenliste: drei wichtigste Aufgaben, Checkliste mit „Selbst“/„Mit Hilfe“ und Datum |
 | 3. | Stärken und Chancen, Ihr Umfeld bei Google |
 | 4. | Erster Eindruck der Website, mit Kasten „Unser Eindruck“ |
@@ -21,10 +21,10 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 | 9. | Inhalt und Preise · Weg zum Abschluss |
 | 10. | Barrierefreiheit |
 | 11. | Technik und Sicherheit |
-| 12. | So haben wir geprüft (Wertung, Verlässlichkeit, nicht geprüft, Gespräch) |
-| 13. | Anhang: Belege je Prüfpunkt |
-| 14. | Anhang: Abfrageprotokoll, Studien |
-| 15. | Anschlussangebot (nur mit Absender-Profil, das ein Angebot hat) |
+| 12. | Anschlussangebot (nur mit Absender-Profil, das ein Angebot hat; sonst rücken die folgenden Kapitel um eins vor) |
+| 13. | So haben wir geprüft (Wertung, Verlässlichkeit, nicht geprüft, Gespräch) |
+| 14. | Anhang: Belege je Prüfpunkt |
+| 15. | Anhang: Abfrageprotokoll, Studien |
 
 Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern.
 
@@ -71,7 +71,7 @@ Branchenbegriffe auf Seite 1 und in den Texten („Ort und Angebot“, „Ihr Be
 - Drastisch reduziert, nicht bunt. Farbe: dunkler Text, Akzentfarbe nur für Nummern und Links, Ampelfarben nur für Bewertungen.
 - Ein Status-Baustein für jede Bewertung und jeden Status (Stufe, KI-Antwort, Eintrag): farbiger Punkt plus Wort. Prüfpunkte nur mit dem Punkt. Keine Chips, Balken oder Badges als Schmuck.
 - **Nie farbige Randstreifen** (border-left, border-top, border-bottom, auch nicht als Pseudo-Element), in keinem Layout. Erlaubt: feine graue Trennlinien in Tabellen, Kopf- und Fußzeile. Akzente über Flächen, Symbole, Zahlen.
-- Eine helle Fläche für Hervorgehobenes (drei Aufgaben, Vorher/Nachher, Zitate, Angebotswege). Eine dunkle Fläche nur für Gesprächs- und Angebotshinweise.
+- Eine helle Fläche für Hervorgehobenes (drei Aufgaben, Vorher/Nachher, Zitate). Eine dunkle Fläche nur für Gesprächs- und Angebotshinweise.
 - Gliederung klassisch ohne führende Null: Kapitel 4., Abschnitte 4.1, 4.2. Keine zweite Nummerierung, keine Symbole vor Überschriften. Prüfkriterien-Gruppen als echte Zwischenüberschriften.
 - Symbole und Punkte vor Text sitzen mittig auf der ersten Textzeile, auch bei Umbruch (`align-items: flex-start` und `margin-top: calc((1lh - Symbolhöhe) / 2)`).
 - Keine doppelten Themen-Kapitel.
@@ -79,7 +79,7 @@ Branchenbegriffe auf Seite 1 und in den Texten („Ort und Angebot“, „Ihr Be
 
 ## PDF
 
-Interaktiv: Inhaltsverzeichnis, Bereichsnamen und Aufgaben springen zum Kapitel, Logo und „Zum Inhalt“ in jeder Fußzeile zurück zu Seite 1, Lesezeichen je Kapitel, ausfüllbare Kästchen und Datumsfelder (`formular.py`, braucht pymupdf).
+Interaktiv: Bereichsnamen und Aufgaben springen zum Kapitel, Logo und „Zum Inhalt“ in jeder Fußzeile zurück zu Seite 1, Lesezeichen je Kapitel, ausfüllbare Kästchen und Datumsfelder (`formular.py`, braucht pymupdf).
 
 ## Inhalt: standardisiert, aber individuell
 
@@ -103,7 +103,7 @@ Nichts vorgeben, was der Kunde entscheidet: Wer eine Aufgabe umsetzt, kreuzt er 
 
 ## Sprache
 
-Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst, kein Fachwort ohne Erklärung, nicht schlechtreden, nicht loben ohne Beleg, keine Superlative. Siehe auch `belegregeln.md`, Abschnitt 6.
+Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst, kein Fachwort ohne Erklärung, nicht schlechtreden, nicht loben ohne Beleg, keine Superlative. Strenger als dort: keine Gedankenstriche, wörtliche Zitate bleiben unverändert. Siehe auch `belegregeln.md`, Abschnitt 6.
 
 ## Versand
 

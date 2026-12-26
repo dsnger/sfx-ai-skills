@@ -37,7 +37,7 @@ Pick the type from the request; if unclear, ask once.
 - **Recommendations from the data:** each points to the finding behind it (a page with many impressions and few clicks, a topic just below page one). Content, technical next steps and ongoing operation are separate groups.
 - **Open points separate** from what is done, with who handles them if known.
 - **Sender and recipient** as given; in white label work only the sender's name appears.
-- **Wording follows `copy-rules`** (German texts: people act, short sentences, no hype, no patronizing, no em or en dashes) and, for recommendations, the reader logic of `sales-page-copy` if available.
+- **Wording follows `copy-rules`** (German texts: people act, short sentences, no hype, no patronizing) and, for recommendations, the reader logic of `sales-page-copy` if available. Stricter than both: no em or en dashes in a report.
 - Tables for anything compared, charts for trends over time.
 
 ## Structure (leave out what doesn't apply)

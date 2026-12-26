@@ -65,20 +65,20 @@ Danach im Arbeitsordner mit installiertem `playwright` und `axe-core`:
 ```bash
 node scripts/hauptseiten.mjs https://www.example.com <kundenordner>/belege/hauptseiten.json [--angebot wort1,wort2] # Seitenauswahl, Lesbarkeit, Gliederung
 python3 scripts/eindruck_auswerten.py <kundenordner>/belege/hauptseiten.json            # Anteile und Punkte
-node scripts/layout.mjs https://www.example.com <kundenordner>/belege/layout                    # 320 bis 1920 px, Bildschärfe, erster Bildschirm
+node scripts/layout.mjs https://www.example.com <kundenordner>/belege/layout                    # 390 und 1440 px, seitliches Scrollen bei 320 px, Bildschärfe, erster Bildschirm
 node scripts/messen.mjs kunde <kundenordner>/belege https://www.example.com https://www.example.com/angebot   # Handy/Computer, axe, Tastatur, tel/mailto, Bewegung
 node scripts/fokus.mjs https://www.example.com <kundenordner>/belege/fokus.png 8                # Fokus sichtbar?
 node scripts/ohne-banner.mjs https://www.example.com <kundenordner>/belege/handy-ohne-banner.png
 node scripts/karten.mjs <kundenordner>/belege/karten.json https://www.example.com https://www.example.com/angebot   # Karten, Schein-Buttons, Logo-Hover
 node scripts/navigation.mjs https://www.example.com <kundenordner>/belege/navigation.json   # Seiten ohne Weg über das Menü
-python3 scripts/gliederung.py <kundenordner> <kundenordner>/belege/gliederung.json      # alle Sitemap-Seiten (requests, bs4)
+python3 scripts/gliederung.py <kundenordner>/belege <kundenordner>/belege/gliederung.json      # alle Seiten aus belege/*sitemap*.xml (requests, bs4)
 ```
 
-Dazu: OpenSEO `run_site_audit` (bis 100 Seiten), `get_audit_issues`, `get_audit_lighthouse`; W3C-Prüfer (vnu.jar oder validator.w3.org/nu, JSON speichern); Server-Header (`curl -sI`), `action` aller Formulare im Quelltext (http:// = K.-o.), robots.txt, Sitemap, `/wp-json/wp/v2/users` bei WordPress. Consent und Systemversion über den Browser mit deutscher IP (Belegregeln, Abschnitt 5). Screenshots selbst ansehen, Ziel-Aktion auf dem Handy bis vor dem Absenden durchspielen.
+Dazu: OpenSEO `run_site_audit` (bis 100 Seiten), `get_audit_issues`, `get_audit_lighthouse`; W3C-Prüfer (vnu.jar oder validator.w3.org/nu, JSON speichern); Server-Header (`curl -sI`), `action` aller Formulare im Quelltext (http:// = K.-o.), robots.txt, Sitemap (vor `gliederung.py` als `belege/sitemap.xml` speichern, sonst misst das Skript keine Seite), `/wp-json/wp/v2/users` bei WordPress. Consent und Systemversion über den Browser mit deutscher IP (Belegregeln, Abschnitt 5). Screenshots selbst ansehen, Ziel-Aktion auf dem Handy bis vor dem Absenden durchspielen.
 
 **Alter der Technik** (für die Einschätzung auf der Angebotsseite): Im Quelltext der Startseite eine Datei wählen, die die Seite heute noch lädt und die für die Gestaltung steht (Theme-Ordner wie `wp-content/themes/<name>/`, Pagebuilder, eine alte Bibliothek wie `jquery-1.12.4.min.js`). Dann über OpenSEO `scrape_page` die CDX-Schnittstelle des Internet Archive abrufen: `https://web.archive.org/cdx/search/cdx?url=<domain>/<pfad>&matchType=prefix&fl=timestamp&collapse=timestamp:6`. Die früheste Zeile ist die erste Kopie. Das ergibt eine Untergrenze („seit mindestens“), nie ein Baujahr. Ins Datenblatt als `alter` (`seit`, `was`, `quelle`), Rohantwort unter `belege/`. Meldet das Archiv „Temporarily Offline“, später einmal wiederholen; ohne Ergebnis bleibt `alter` leer und der Bericht nennt kein Alter.
 
-`scripts/website-audit` aus dem Skill `website-audit` (`site-audit.mjs`) kann den Crawl ergänzen.
+`site-audit.mjs` aus dem Skill `website-audit` (liegt direkt in dessen Ordner) kann den Crawl ergänzen.
 
 ### 3. Profil, Bewertungen, Einträge, Social Media
 
@@ -86,7 +86,7 @@ Einträge gegen das Impressum, Verzeichnisse laut Branchenprofil plus allgemeine
 
 Alles automatisch, ohne Login und ohne Handarbeit des Auftraggebers:
 
-- Google-Profil: `get_business_profile`, `get_business_reviews` (Antworten des Inhabers wörtlich speichern), `get_business_updates` für das Datum des neuesten Beitrags.
+- Google-Profil: `get_business_profile`, `get_business_reviews` (Antworten des Inhabers wörtlich speichern).
 - Social-Media-Profile: Links aus dem Quelltext der Startseite. Instagram über OpenSEO `scrape_page` mit `parser: "instagram-profile"` (Bio, Links, Beitragszahl, neueste Beiträge mit Datum; angepinnte Beiträge `is_pinned` beim neuesten Beitrag überspringen). TikTok über `parser: "tiktok-profile"`. YouTube über den RSS-Feed `https://www.youtube.com/feeds/videos.xml?channel_id=<id>` im Browser. Ergebnis als `belege/social-<datum>.json`.
 - Was so nicht abrufbar ist (etwa Facebook- oder LinkedIn-Beiträge hinter Anmeldung), steht unter `nicht_geprueft`, nie als Bitte an den Auftraggeber.
 
@@ -102,10 +102,10 @@ R1 bis R4 und M1 wiederholen. Abweichungen mit beiden Werten und Datum ins Proto
 
 ```bash
 python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
-python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json            # verweigert bei Fehlern
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand  # vor dem Versand, auch Warnungen blockieren
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand --kurz  # immer zusätzlich der Kurzbericht
+python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json [--daten <ordner>]
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>]  # verweigert bei Fehlern
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>] --versand  # vor dem Versand, auch Warnungen blockieren
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>] --versand --kurz  # immer zusätzlich der Kurzbericht
 ```
 
 Die Ausgabe nennt Gesamtwert, Website-Wert, Deckel, Empfehlung „Neue Website“ und die Werte je Bereich. Seitenzahl prüfen; bei „ACHTUNG“ Text kürzen. PDF und HTML selbst ansehen.

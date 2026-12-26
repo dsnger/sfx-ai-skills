@@ -1,4 +1,4 @@
-# gliederung.py <kundenordner> <ausgabe.json>: alle Seiten aus den Sitemaps, längster Textabschnitt ohne Zwischenüberschrift je Seite
+# gliederung.py <ordner mit sitemap.xml, meist kundenordner/belege> <ausgabe.json>: alle Seiten aus den Sitemaps, längster Textabschnitt ohne Zwischenüberschrift je Seite
 import sys, re, glob, json, requests
 from bs4 import BeautifulSoup, NavigableString
 ordner, aus = sys.argv[1], sys.argv[2]

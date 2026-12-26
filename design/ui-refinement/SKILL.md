@@ -1,6 +1,6 @@
 ---
 name: ui-refinement
-description: Finds and fixes the detail-level UI and UX mistakes on product pages, landing pages and app screens (overlay contrast, imagery, alignment, color, type, labels, badges, trust signals, icon sets, dividers, spacing, redundant labels, primary action, click and hover behavior) and suggests UX upgrades like sticky actions and presets. Use this skill whenever a screen needs polish, feels cluttered or "almost right", a product or detail page is being designed or reviewed, or the user asks what is wrong with a UI, even if they don't say "refinement".
+description: Finds and fixes the detail-level UI and UX mistakes on product pages, landing pages and app screens (overlay contrast, imagery, alignment, color, type, labels, badges, trust signals, icon sets, dividers, spacing, redundant labels, primary action, click and hover behavior) and suggests UX upgrades like sticky actions and presets. Use this skill whenever a screen needs polish, feels cluttered or "almost right", a product or detail page is being designed or reviewed, or the user asks what is wrong with a UI, even if they don't say "refinement". For a complete review across all aspects use design-quality, which contains this skill.
 ---
 
 # UI Refinement
@@ -79,7 +79,7 @@ At most one closing sentence: the biggest lever.
 
 ## Fix: steps
 
-Work as a separate CSS layer (plus minimal markup changes where unavoidable) on top of the original so it stays comparable. Order: alignment and spacing (3, 12) first because everything else sits on them, then type (5, 7, 8, 6), then color and icons (4, 10, 11, 1), then information order and action (9, 13, 14, 15, 16), then upgrades if agreed. Audit again and report before/after.
+Work in a copy so it stays comparable: change the tokens, components or variants of an existing design system; only without one add a separate CSS layer on top of the original. Markup changes only where unavoidable. Order: alignment and spacing (3, 12) first because everything else sits on them, then type (5, 7, 8, 6), then color and icons (4, 10, 11, 1), then information order and action (9, 13, 14, 15, 16), then upgrades if agreed. Audit again and report before/after.
 
 ## Output
 

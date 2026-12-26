@@ -386,12 +386,12 @@ def pruefen(a):
                     r.f(wo, f"punkte {pk}: nur 0 bis 2 in halben Schritten")
                 elif stufe_aus_punkten(pk) != st:
                     r.f(wo, f"Stufe „{st}“ passt nicht zu {pk} Punkten (wäre „{stufe_aus_punkten(pk)}“). „ergaenzen“ setzt sie")
-            # Gewichtung (Kriterienkatalog): Profil-Beiträge ohne Wertung, Bewertungsantworten höchstens ausbaufähig,
+            # Gewichtung (Kriterienkatalog): Profil-Beiträge ohne Wertung, Bewertungsantworten und Bewertungen auf der Website höchstens ausbaufähig,
             # Formular an http:// ist ein K.-o.-Punkt.
             if b["id"] == "profil" and p.get("name") == "Beiträge" and st in ("gut", "ausbaufaehig", "dringend"):
                 r.f(wo, "Beiträge im Profil werden nicht gewertet: Prüfpunkt entfernen oder als entfaellt führen")
-            if b["id"] == "bewertungen" and p.get("name") == "Antworten" and (st == "dringend" or (pk is not None and pk < 1)):
-                r.f(wo, "Antworten auf Bewertungen sind höchstens ausbaufähig (mindestens 1 Punkt)")
+            if b["id"] == "bewertungen" and p.get("name") in ("Antworten", "Bewertungen auf der Website") and (st == "dringend" or (pk is not None and pk < 1)):
+                r.f(wo, f"„{p['name']}“ ist höchstens ausbaufähig (mindestens 1 Punkt)")
             if b["id"] == "technik" and p.get("name") == "Formulare verschlüsselt" and not p.get("ko"):
                 r.f(wo, "Formulare verschlüsselt ist ein K.-o.-Punkt: \"ko\": true setzen")
             if p.get("blocker"):

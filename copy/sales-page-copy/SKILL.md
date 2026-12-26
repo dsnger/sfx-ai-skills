@@ -23,8 +23,8 @@ Required companions:
 3. **Build the reader chain.** The page type decides the chain (see [references/page-types.md](references/page-types.md)). Write the concept as a table: stage, question on arrival, what the stage must achieve, thought afterwards. The default chain below fits offer pages; other page types follow their own chain.
    *Done when:* the headings alone tell the argument and every stage connects to the previous one.
 
-4. **Write.** Two or three variants per unit, keep the best. Never adopt the client's wording. Then run the `copy-rules` sentence checker and resolve every hit.
-   *Done when:* the checker is clean and every rule in `copy-rules` has been checked once.
+4. **Write.** Two or three variants per unit, keep the best. Never copy the client's example sentences; text they have already seen or approved keeps its vocabulary. Then run the `copy-rules` sentence checker and fix every hit or keep it on purpose with a reason.
+   *Done when:* every hit is fixed or kept on purpose with a reason, and every rule in `copy-rules` has been checked once.
 
 5. **Review rounds.** Run the `copy-review-panel` (personas, sales psychology expert, client reviewer, brand and campaign reviewer, second AI or senior copywriter). Adopt hints that support the rules or the checklist; reject with reasons hints that contradict client requirements. Then a new round.
    *Done when:* the client reviewer names no spot that would annoy the client and no persona drops out at a solvable spot. Never hand in the first version.
@@ -72,7 +72,7 @@ For presentations, the same chain applies per slide group: one statement per sli
 
 ## If the page is also designed
 
-Design serves the reader chain: structure and text first, then form. On criticism of a section, first check whether it sits in the right place and carries material, only then adjust visuals. Never two identically built sections in a row; a heading with one sentence is not a section. For the visual work use the design skills (`ui-principles`, `ui-refinement`, `layout-refinement`).
+Design serves the reader chain: structure and text first, then form. On criticism of a section, first check whether it sits in the right place and carries material, only then adjust visuals. Never two identically built sections in a row; a heading with one sentence is not a section. For the visual work use `design-quality`; for one aspect only, the matching single skill (`ui-principles`, `ui-refinement`, `layout-refinement`, `ux-psychology`).
 
 ## Practice notes
 

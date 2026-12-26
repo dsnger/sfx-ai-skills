@@ -27,7 +27,7 @@
 // Website-Wert = gewichteter Mittelwert der Website-Bereiche (WEBSITE), Online-Präsenz ebenso für die übrigen.
 // Gesamtwert = je zur Hälfte Website und Online-Präsenz (Umfeld); ist ein Bereich dringend, höchstens 74.
 // Empfehlung „Neue Website“: Website-Wert unter 60 oder Erster Eindruck und Abschluss beide unter 75.
-// Dann zeigt die Angebotsseite zuerst den Vergleich Reparieren, Umziehen, Neu bauen (Feld modernisierung).
+// Sie bestimmt die Richtung der Einschätzung auf der Angebotsseite (Feld einschaetzung). Den Vergleich (Feld modernisierung) zeigt der Bericht nicht.
 // System (Feld system, scripts/system.py): Fakt im Technik-Kapitel ohne Punkte. Der Absender ordnet Systeme in angebot.systeme
 // als betreut, mit_zugang oder nicht ein; bei „nicht“ gelten die Texte aus angebot.nicht_betreut und „reparieren“ ist nicht möglich,
 // bei „mit_zugang“ die Texte aus angebot.mit_zugang (Reparieren nur mit Repository oder Rohdateien).
