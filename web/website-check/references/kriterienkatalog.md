@@ -175,7 +175,7 @@ Fünf Fragen laut Profil (K1 bis K5), fünf Dienste (ChatGPT, Google KI-Übersic
 | Andere Plattformen | vorhanden und gepflegt | ungepflegt | (kein Abzug, wenn keine) |
 | Menschen sichtbar | Inhaber oder Team mit Name und Foto | nur Namen | anonym |
 | Mitgliedschaften, Siegel, Zulassungen (laut Profil) | gut sichtbar | nur im Impressum | nicht erwähnt. Entfällt, wenn es keine gibt |
-| Bewertungen auf der Website | Zitate oder Sterne mit Quelle | nur ein Link | keine (Vorschlag in Prüfung: höchstens ausbaufähig) |
+| Bewertungen auf der Website | Zitate oder Sterne mit Quelle | nur ein Link oder keine | – (höchstens ausbaufähig) |
 
 Inhalte hinter der Cookie-Zustimmung in beiden Zuständen messen. Ein Widget, das zu Recht auf die Zustimmung wartet, nicht ankreiden: Lösung nennen (Sterne als Text mit Link). Abzug nur, wenn ohne Zustimmung gar nichts zu sehen ist.
 

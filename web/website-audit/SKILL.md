@@ -58,7 +58,7 @@ On request (or when SEO is explicitly the goal) additionally run `/marketing:seo
 
 **White label:** no sender, no agency colors, neutral HTML (system font, black/grey).
 
-**Language:** apply `copy-rules` completely (draft → check with its sentence checker → final version), not just individual rules. Again after every later text change. Typical remaining hits: series of closing punchlines, passive without an actor, unsupported comparisons ("das haben viele nicht").
+**Language:** apply `copy-rules` completely (draft → check with its sentence checker → final version), not just individual rules. Stricter than there: no em or en dashes in the client report. Again after every later text change. Typical remaining hits: series of closing punchlines, passive without an actor, unsupported comparisons ("das haben viele nicht").
 
 **PDF:**
 ```bash

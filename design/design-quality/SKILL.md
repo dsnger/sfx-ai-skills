@@ -1,11 +1,13 @@
 ---
 name: design-quality
-description: 'Audits, refines, improves and fixes websites, landing pages, mockups, app screens, product pages, posters, presentations, print, forms, sign-up and onboarding flows, upgrade dialogs, paywalls and pricing in one run of four scored blocks: ui-principles, ui-refinement, layout-refinement and ux-psychology. It contains those four skills, so do not load them as well; for one aspect only, use the single skill. Use whenever a page looks AI-generated or generic, a screen needs polish, feels cluttered or "almost right", a layout feels off, busy, unbalanced or hard to scan, a site feels cheap or untrustworthy, a flow converts poorly, users drop off, a product or detail page, form, onboarding, sign-up, upgrade or checkout is designed or reviewed, a UI check, design review, visual polish or composition review is requested, or someone asks what is wrong with a UI or about UX psychology, conversion, "premium feel" or "why don''t users finish this", even if no principle, technique or "refinement" is named.'
+description: 'Audits, improves and fixes websites, landing pages, mockups, app screens, product pages, posters, presentations, print, forms, sign-up and onboarding flows, upgrade dialogs, paywalls and pricing in four blocks: ui-principles, ui-refinement, layout-refinement and ux-psychology. It contains those four, so do not load them as well; for one aspect only, use the single skill. Building new app screens, forms or dialogs: app-ui-system. Use whenever a page looks AI-generated or generic, a screen needs polish, feels cluttered or "almost right", a layout feels off, busy, unbalanced or hard to scan, a site feels cheap or untrustworthy, a flow converts poorly, users drop off, a product or detail page, form, onboarding, sign-up, upgrade or checkout is designed or reviewed, a UI check, design review, visual polish or composition review is requested, or someone asks what is wrong with a UI or about UX psychology, conversion, "premium feel" or "why don''t users finish this", even if no principle or technique is named.'
 ---
 
 # Design Quality
 
 Run all four blocks one after another and finish each block completely before starting the next; in fix mode and with no mode given, follow "Flow" below.
+
+New app screens are built with `app-ui-system`, if available; this skill then audits or improves the result.
 
 If the context was compacted during the run, read this file again before continuing: only its beginning is carried over, and the later blocks, the accessibility floor and the self-check are missing.
 
@@ -89,7 +91,7 @@ Calibration examples: a calm product homepage with one headline and one button (
 
 1. Look at the page: desktop and mobile screenshots, plus read the HTML/CSS. For scroll animations, judge the end states, not intermediate frames.
 2. Check for real rendering defects too: elements overlapping on mobile, full-width bands not reaching the edge (e.g. default body margin), clipped text, empty grid columns. These count under principle 6.
-3. If available, run `npx impeccable detect <file or url>` and map the findings to the principles (glows and gradients to 4, kickers and icon tiles to 1, contrast to 3/4, radius and shadows to 6). If the tool is missing, continue without it.
+3. If available, run `npx --yes impeccable@4.13.21 detect <file or url>` (version checked, do not switch to `@latest`) and map the findings to the principles (glows and gradients to 4, filler kickers and icon tiles to 1, contrast to 3/4, radius and shadows to 6). It flags every kicker; one that informs is no finding. If the tool is missing, continue without it.
 4. Answer each of the 7 check questions with Yes or No and concrete evidence (selector, text, value).
 5. Output the report.
 

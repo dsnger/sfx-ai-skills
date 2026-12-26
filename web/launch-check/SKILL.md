@@ -64,6 +64,7 @@ One row per finding, sorted by severity:
 - **Status:** passed, failed, warning, not checked.
 - **Severity:** blocker (must be fixed before or right after go-live), important (fix soon), minor.
 - Passed checks are listed briefly at the end in one block, not as rows.
+- No em or en dashes in the texts.
 - End with one line: ready to go live yes or no, and the blockers left.
 
 ## Output

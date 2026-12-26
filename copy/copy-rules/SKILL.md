@@ -22,14 +22,14 @@ When unsure, ask which kind it is. Everything below applies to both kinds unless
 
 1. Before writing: read the project's own text rules and briefing, if any, and decide the text type.
 2. Write the text following the rules below. For each unit (heading, paragraph, button) draft two or three variants and keep the best. When writing new copy or reworking a draft, also read `references/lift-techniques.md` for ways to lift plain lines.
-3. If `scripts/check_sentences.py` is available (it ships with this skill in the sfx-ai-skills repo), run `python3 scripts/check_sentences.py <file>` (HTML or Markdown). Add project nouns that must never act, e.g. `--things "Dashboard|Portal"`. Resolve every hit or consciously keep it. Without the script, check sentence length, things as subject, "nicht … sondern", dashes and short punchlines by hand.
+3. If `scripts/check_sentences.py` is available (it ships with this skill in the sfx-ai-skills repo), run `python3 scripts/check_sentences.py <file>` (HTML or Markdown). Add project nouns that must never act, e.g. `--things "Dashboard|Portal"`. Fix every hit or keep it on purpose with a reason. Without the script, check sentence length, things as subject, "nicht … sondern", dashes and short punchlines by hand.
 4. Check every rule below once more by hand. The script only catches mechanical patterns.
 
 ## Before and while writing
 
 - **Diagnose first, in one line with evidence.** Which situation is this? Then change only as much as the situation allows.
   - *Blank or generic:* a one-line ask or interchangeable company speak. Build the argument from briefing and facts; freedom in the angle, never in the facts.
-  - *Real voice present:* the draft has an angle or a recognizable voice, even if rough. Anything the client has already seen or approved counts as their voice automatically. Keep the argument, the emphasis and the client's vocabulary; fix only buried statements, vague lines, rule violations and structure. Don't add sections nobody asked for. The result is a change list (old → new → reason), not a new text.
+  - *Real voice present:* the draft has an angle or a recognizable voice, even if rough. Anything the client has already seen or approved counts as their voice automatically. Keep the argument, the emphasis and the client's vocabulary; fix only buried statements, vague lines, rule violations and structure. Don't add sections nobody asked for. Whether the result is a change list or the complete text: see "Output".
   - *Point edit:* "fix this heading". Change only that, plus the minimum around it, and return the rest untouched.
 - **Three questions per line.** Can the reader picture it? Is it concrete enough to be true or false (not vague)? Could a competitor write the exact same sentence, or does it add nothing others don't already say? Three passes: keep it. Two: sharpen the weak spot. One or none: rewrite from the facts or mark `[NEED: …]`. In persuasive texts a concrete but unproven claim passes the second question; it gets a proof question, not a rewrite.
 - **Check whether more cases belong in.** When a line says what the reader gets, check whether it gets better by naming the other main situations the offer solves, not only the first that comes to mind (e.g. readers who are not found and readers who are found but not convinced). When there are many, look for a middle way instead of all or one: the two or three that matter most to the reader, or a wording that covers them together. Judge by what makes the line stronger.
@@ -74,7 +74,7 @@ When unsure, ask which kind it is. Everything below applies to both kinds unless
 - **Describe processes as they really run.** No "Sie wählen das Design" if there is one targeted draft. Step headings must never mislead.
 - **Price headings with value, never as a cost question.** "Ihre Rundum-sorglos-Website zum festen Preis", not "Was zahlen Sie heute …?". Comparison questions at most small, below the prices.
 - **Anticipation sentences must hold for every reader.** Not too specific, not abstract. Each names an experience of the owner or their customers: find quickly, feel welcome, appear likeable and competent, want to book, book effortlessly.
-- **Never adopt the client's wording.** Their examples set the direction, not the words.
+- **Never copy the client's example sentences.** Their examples set the direction, not the words. Text they have already seen or approved keeps its vocabulary (see "Diagnose first").
 - **Numbers only with source and year**, linked in the text. Mark US data as such. Missing facts become `[NEED]` or a question to the client, never invented.
 
 ## Banned patterns (typical AI tells)
@@ -85,10 +85,10 @@ When unsure, ask which kind it is. Everything below applies to both kinds unless
 - "nicht X, sondern Y"
 - Staccato punchlines as a constant pattern ("Bei uns nicht.", "Die KI liefert den Entwurf. Sie entscheiden."). One or two well-chosen ones per page can work; pairs usually work better than three
 - Half sentences like "… oder eben nicht"
-- Dashes (em or en) as the default connector. At most one per page, where it carries a real pause, e.g. after a list of examples ("A, B, C – das alles …"); everywhere else use a full stop, comma or colon
+- Dashes (em or en) as the default connector. In sales copy at most one per page, where it carries a real pause, e.g. after a list of examples ("A, B, C – das alles …"); everywhere else use a full stop, comma or colon. Texts written under any other skill than this one and `sales-page-copy` (reports, handover documents, interfaces) get none
 - Metaphors from the reader's own industry used carelessly, including hidden ones: a wrong term embarrasses the writer, and borrowed insider talk reads as pretending to belong. A deliberate, sparing comparison that places the offer in terms the reader knows well can be very strong, if every term is used correctly
 - Unexplained jargon
-- Kickers or eyebrows above headings
+- Filler kickers or eyebrows above headings: a label on every section by habit, or one that only repeats the heading. A kicker that tells the reader something the heading does not (which part of the page, which topic) stays
 - Empty yes-questions and salesy tone ("genickt?")
 - Invented numbers or testimonials, and promises of services that do not exist
 - Summary transitions that recap the previous section before the next point ("Nachdem wir … gesehen haben", "Damit ist klar …")
@@ -120,7 +120,7 @@ Check before every hand-off. Patterns, not project names.
 | Thing as subject | "Die Website bucht über das Buchungssystem" | "Ihre Kunden buchen …" |
 | Patronizing | "Was Ihr Betrieb braucht …" | Ask the problem, offer the solution |
 | Question without pain | "Pflegen Sie Ihre Website nach Feierabend?" | Name the pain openly |
-| Client wording adopted | Their example sentence as heading | Own wording in their direction |
+| Client's example copied | Their example sentence as heading | Own wording in their direction |
 | Invented backstory | "Ihre Website hat oft eine Agentur gebaut …" | Question or proven fact |
 | Wrong reader goal | "Geht es Ihnen nur um Google?" | More customers and bookings |
 | Constructed scene | A prospect books in the evening while the owner is off | Summary without a scene |
@@ -149,6 +149,6 @@ Check before every hand-off. Patterns, not project names.
 ## Output
 
 - Keep replies short, one point per reply.
-- When a text the client has already seen is revised, show every change visibly (old → new → reason, as a list or an overlay on the page), so wrong changes are caught at a glance.
-- Always output corrected texts complete and copy-ready, never only the changed sentence.
+- Approved texts come back as a change list (old → new → reason), not as a new text.
+- All other texts come back complete and copy-ready, never only the changed sentence. If the client has already seen the text, also show every change visibly (old → new → reason, as a list or an overlay on the page), so wrong changes are caught at a glance.
 - Provide created files as clickable links.

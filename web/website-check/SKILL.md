@@ -65,8 +65,8 @@ Fill the data sheet per `references/datenblatt.md` and score strictly per `refer
 - Every result starts with a judging word ("Zu langsam: …", "Korrekt: …") and states value **and** threshold ("58 Zeichen (höchstens 60)").
 - Lay term first, technical term in `fach` (`datenblatt.py ergaenzen` sets the standard ones).
 - Taste goes into "Unser Eindruck" without points; only studies read in full are cited.
-- Individual part is mandatory: ≥ 3 evidenced strengths, ≥ 2 chances beyond the checklist, competitors at Google, ≥ 3 before/after proposals with the customer's real text, exactly 3 top tasks (one per area, phrased as actions).
-- German copy per the `copy-rules` skill.
+- Individual part is mandatory: ≥ 3 evidenced strengths, ≥ 2 chances beyond the checklist, competitors at Google, ≥ 3 before/after proposals with the customer's real text, exactly 3 top tasks (chosen by effect on the target action, several from one area are allowed; phrased as actions).
+- German copy per the `copy-rules` skill, but without em or en dashes; quoted text of the customer stays verbatim.
 
 ## Step 4: Check, render, counter-check
 

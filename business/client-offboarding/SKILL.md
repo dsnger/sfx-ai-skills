@@ -39,7 +39,7 @@ Anything missing becomes a marked placeholder (`[NEED: …]`) or a question to t
 - **Follow-up service only when asked.** Maintenance or care offers are usually settled separately. Include them only if the user asks, then as an honest, equal choice without sales pressure.
 - **A clear close.** Contact person, until when questions are answered, and one friendly sentence. Thanks without exaggeration.
 - **Legal points as notes, not advice.** Data processing agreements, deletion of personal data, rights of use: name what applies and that it should be checked; don't phrase legal conclusions.
-- Language and copy follow the sender's tone; German texts follow `copy-rules` if available.
+- Language and copy follow the sender's tone; German texts follow `copy-rules` if available. No em or en dashes.
 
 ## Project handover: structure
 

@@ -119,7 +119,7 @@
      "name": "Darstellung auf allen Bildschirmen",
      "stufe": "ausbaufaehig",
      "ergebnis": "Teils überlappend: Auf dem Handy (390 px) überlappt die Telefonleiste das Menü. Alles bleibt erreichbar.",
-     "beleg": "Screenshots bei 320, 390, 1280, 1440 und 1920 px, 04.12.2026"
+     "beleg": "Screenshots bei 390 und 1440 px, seitliches Scrollen bei 320 px, 04.12.2026"
     },
     {
      "name": "Lesbarkeit des Fließtexts",
@@ -132,7 +132,7 @@
      "name": "Bildschärfe",
      "stufe": "gut",
      "ergebnis": "Scharf: Kein Bild wird mehr als 1,25-fach vergrößert angezeigt (scharf bis 1,25-fach).",
-     "beleg": "Messung bei 320 bis 1920 px, 04.12.2026"
+     "beleg": "Messung bei 390 und 1440 px, 04.12.2026"
     },
     {
      "name": "Absender sofort erkennbar",

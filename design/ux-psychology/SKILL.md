@@ -21,7 +21,7 @@ These principles work because they match real behavior. Used to deceive, they tu
 2. **Declining stays easy and neutral.** The way out is visible and worded plainly ("Nicht jetzt", "Ohne Upgrade weiter"). No shaming labels, no hidden close buttons.
 3. **Defaults serve the user, never the business at the user's expense.** Never preselect consent, newsletters, paid extras, data sharing or longer contracts.
 4. **No fake pressure.** No invented countdowns, scarcity or "only 2 left" without data behind it.
-5. **Brand palette, signature elements and content stay** as in other design work. Microcopy that a principle is about (button labels, decline labels, a progress line, a price reference, a confirmation message) may change. German copy follows `copy-rules` if available.
+5. **Brand palette, signature elements and content stay** as in other design work. Microcopy that a principle is about (button labels, decline labels, a progress line, a price reference, a confirmation message) may change. German copy follows `copy-rules` if available. No em or en dashes in copy.
 
 ## The 9 principles
 
@@ -88,7 +88,7 @@ At most one closing sentence: the biggest lever.
 
 Work in this order, keep layout and components, change only what a principle is about.
 
-1. **First view:** one message, one feeling, one primary action, the best material; everything else moves down.
+1. **First view:** one message, one feeling, one primary action where the task has one, the best material; everything else moves down.
 2. **Remove effort:** fewer competing elements and navigation items, defaults, fewer options, defer what can wait, result-naming buttons.
 3. **Set the starting line:** count real completed steps, show remaining steps.
 4. **Move value forward:** show the real part of the result before any gate.

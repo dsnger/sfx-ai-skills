@@ -79,7 +79,7 @@ At most one closing sentence: the biggest lever.
 
 ## Fix: steps
 
-Work as a separate CSS layer (plus minimal markup changes where unavoidable) on top of the original so it stays comparable. Order: alignment and spacing (3, 12) first because everything else sits on them, then type (5, 7, 8, 6), then color and icons (4, 10, 11, 1), then information order and action (9, 13, 14, 15, 16), then upgrades if agreed. Audit again and report before/after.
+Work in a copy so it stays comparable: change the tokens, components or variants of an existing design system; only without one add a separate CSS layer on top of the original. Markup changes only where unavoidable. Order: alignment and spacing (3, 12) first because everything else sits on them, then type (5, 7, 8, 6), then color and icons (4, 10, 11, 1), then information order and action (9, 13, 14, 15, 16), then upgrades if agreed. Audit again and report before/after.
 
 ## Output
 

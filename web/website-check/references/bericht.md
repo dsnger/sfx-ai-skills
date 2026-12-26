@@ -103,7 +103,7 @@ Nichts vorgeben, was der Kunde entscheidet: Wer eine Aufgabe umsetzt, kreuzt er 
 
 ## Sprache
 
-Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst, kein Fachwort ohne Erklärung, nicht schlechtreden, nicht loben ohne Beleg, keine Superlative. Siehe auch `belegregeln.md`, Abschnitt 6.
+Deutsche Kundentexte nach dem Skill `copy-rules`: Wirkung für den Kunden zuerst, kein Fachwort ohne Erklärung, nicht schlechtreden, nicht loben ohne Beleg, keine Superlative. Strenger als dort: keine Gedankenstriche, wörtliche Zitate bleiben unverändert. Siehe auch `belegregeln.md`, Abschnitt 6.
 
 ## Versand
 

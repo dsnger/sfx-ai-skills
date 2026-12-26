@@ -82,6 +82,7 @@ List the real use cases (website, avatar, documents, print, product, dark backgr
 
 - Keep replies short, one point per reply.
 - Provide created files as clickable links.
+- No em or en dashes in copy.
 - No invented research, test results or competitor names; mark them as to be done.
 
 ## Related

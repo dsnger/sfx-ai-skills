@@ -27,7 +27,7 @@ One author grading their own text misses what readers notice. This panel lets se
 
 ### Client reviewer (the strictest)
 
-> You review the way the client would. They are demanding and have already rejected versions as insufficient. Read checklist {path}, text rules {path} and their original messages {path} (tone and standard). Check {path}. Grade from their view. Every spot that would annoy them, worst first: quote, reason, finished replacement (things never as subject, no assumptions, no triads or punchlines, max 15 words, never their own words, never patronizing). Watch especially for language logic, references, unproven commitments, the common thread. An unproven benefit claim is a question for the client, not a spot to weaken. Would they buy the service themselves?
+> You review the way the client would. They are demanding and have already rejected versions as insufficient. Read checklist {path}, text rules {path} and their original messages {path} (tone and standard). Check {path}. Grade from their view. Every spot that would annoy them, worst first: quote, reason, finished replacement (things never as subject, no assumptions, no triads or punchlines, max 15 words, never their own example sentences, never patronizing). Watch especially for language logic, references, unproven commitments, the common thread. An unproven benefit claim is a question for the client, not a spot to weaken. Would they buy the service themselves?
 
 ### Brand and campaign reviewer
 
