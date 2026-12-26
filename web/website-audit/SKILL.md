@@ -1,6 +1,6 @@
 ---
 name: website-audit
-description: Use when auditing a live website (SEO, performance, content quality, Screaming-Frog-style checks) and/or producing a client-facing white-label report from the findings — e.g. "Website prüfen", "Website-Audit", "Bericht über die Seite eines Kunden", "Ausgangslage für Relaunch-Angebot", optionally with a keyword/competitor SEO annex.
+description: Use when auditing a live website (SEO, performance, content quality, Screaming-Frog-style checks) and/or producing a client-facing white-label report from the findings — e.g. "Website prüfen", "Website-Audit", "Bericht über die Seite eines Kunden", "Ausgangslage für Relaunch-Angebot", optionally with a keyword/competitor SEO annex. Not for the scored external check of the whole online presence (website-check), go-live checks (launch-check) or reports from existing results (website-report).
 ---
 
 # Website audit with client report

@@ -1,6 +1,6 @@
 ---
 name: ui-refinement
-description: Finds and fixes the detail-level UI and UX mistakes on product pages, landing pages and app screens (overlay contrast, imagery, alignment, color, type, labels, badges, trust signals, icon sets, dividers, spacing, redundant labels, primary action, click and hover behavior) and suggests UX upgrades like sticky actions and presets. Use this skill whenever a screen needs polish, feels cluttered or "almost right", a product or detail page is being designed or reviewed, or the user asks what is wrong with a UI, even if they don't say "refinement".
+description: Finds and fixes the detail-level UI and UX mistakes on product pages, landing pages and app screens (overlay contrast, imagery, alignment, color, type, labels, badges, trust signals, icon sets, dividers, spacing, redundant labels, primary action, click and hover behavior) and suggests UX upgrades like sticky actions and presets. Use this skill whenever a screen needs polish, feels cluttered or "almost right", a product or detail page is being designed or reviewed, or the user asks what is wrong with a UI, even if they don't say "refinement". For a complete review across all aspects use design-quality, which contains this skill.
 ---
 
 # UI Refinement

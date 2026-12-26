@@ -72,7 +72,7 @@ For presentations, the same chain applies per slide group: one statement per sli
 
 ## If the page is also designed
 
-Design serves the reader chain: structure and text first, then form. On criticism of a section, first check whether it sits in the right place and carries material, only then adjust visuals. Never two identically built sections in a row; a heading with one sentence is not a section. For the visual work use the design skills (`ui-principles`, `ui-refinement`, `layout-refinement`).
+Design serves the reader chain: structure and text first, then form. On criticism of a section, first check whether it sits in the right place and carries material, only then adjust visuals. Never two identically built sections in a row; a heading with one sentence is not a section. For the visual work use `design-quality`; for one aspect only, the matching single skill (`ui-principles`, `ui-refinement`, `layout-refinement`, `ux-psychology`).
 
 ## Practice notes
 

@@ -16,6 +16,7 @@ The report's quality, structure, layout and depth are fixed by this skill, not d
 - **Content from the data sheet:** measurements, results, texts, tasks — always in the fixed fields of `check-daten.json`.
 - **Sender/brand:** `absender_profil` (logo, colors, fonts, sender line, offer page). Nothing else is branded. Brand profiles never live in this skill: they sit in the sender's own data folder and are passed with `--daten <ordner>` (or `WEBSITE_CHECK_DATEN`). The skill ships only `absender/neutral.json` and the empty schema `absender/vorlage.json`.
 - **Branch terms:** `branchenprofil` (search terms, AI questions, directories, wording like "Ihr Betrieb", "Angebote", "anfragen"). Shipped: `profile/allgemein.json`; own branch profiles also live in the data folder.
+- **Scope:** `umfang` in the data sheet. Default is the full report; `"online"` leaves out all website areas, so the website steps, the page counts and the minimum of 3 before/after below do not apply (at least 2 instead). See `references/bericht.md`, "Nur Online-Präsenz".
 
 Everything else has exactly one source and is never edited per report: chapter order and one-page-per-topic layout (`scripts/render-bericht.mjs`, chapters are hard-coded), styles (`scripts/bericht-stil.css`), the 12 areas and their checks (`vorlagen/check-daten.vorlage.json`, `references/kriterienkatalog.md`), scoring (renderer). Never hand-edit the generated HTML/PDF, never write a report from scratch, never add CSS/HTML to the data sheet (the renderer refuses `css`, `html`, `kapitel`). A layout or rule change is a change to this skill (PR), so it applies to every future report.
 
@@ -43,10 +44,10 @@ Run all checks before any paid call. If one fails, **stop and tell the user exac
 
 ```bash
 python3 scripts/datenblatt.py neu <kundenordner> --profil allgemein --absender neutral [--daten <ordner>] \
-  --name "Beispiel GmbH" --website https://www.example.com --ort Musterstadt --angebote "Leistung A,Leistung B"
+  --name "Beispiel GmbH" --website https://www.example.com --ort Musterstadt --angebote "Leistung A,Leistung B" --kategorie "Malerbetrieb"
 ```
 
-Creates `check-daten.json` from `vorlagen/check-daten.vorlage.json` with the 12 areas, branch terms, search terms R1–R4, map query M1, AI questions K1–K5, directory list and protocol rows. Read the printed search terms and AI questions once — they go to Google and the AI services verbatim. Customer folders never go into this repository.
+Creates `check-daten.json` from `vorlagen/check-daten.vorlage.json` with the 12 areas, branch terms, search terms R1–R4, map query M1, AI questions K1–K5, directory list and protocol rows. Read the printed search terms and AI questions once — they go to Google and the AI services verbatim. Customer folders never go into this repository. `--kategorie` is the trade as customers search for it: mandatory with `allgemein`, because it goes into the search terms and the map query M1; a branch profile with its own `karte_suchbegriff` does not need it.
 
 - **Data folder** (`--daten <ordner>` or `WEBSITE_CHECK_DATEN`): the sender's own folder outside this repository with `absender/` and `profile/`. Profiles are looked up there first, then in the skill. Customer and sender data never go into this repository.
 - **Branch profiles** (`profile/`): the skill ships `allgemein`. New branch = copy `allgemein.json` into the data folder and fill searches, AI questions, directories, memberships, offer words for page selection (`angebot_woerter`), what "complete prices" and "core questions" mean. The catalog and procedure stay untouched.
@@ -54,7 +55,7 @@ Creates `check-daten.json` from `vorlagen/check-daten.vorlage.json` with the 12 
 
 ## Step 2: Measure (two calendar days)
 
-Follow `references/ablauf.md`. In short: detect the website's system first (`scripts/system.py`: CMS, site builder, shop, desktop editor, with evidence; via the German browser with `--js`/`--browser` if the domain is blocked here), OpenSEO project per customer (tracker paused right after saving), searches and map on day 1 and day 2, at least 3 AI runs ≥ 2 h apart with exported raw answers, site audit and Lighthouse via OpenSEO, the website scripts in `scripts/` (page selection, readability, layout at 320–1920 px, axe, keyboard, tel/mailto, motion), W3C validator, headers, robots.txt, sitemap, consent and CMS version via the German browser, profile, reviews, directories, social media. Look at every screenshot yourself, phone and desktop. Store every raw result under `<kundenordner>/belege/` or `ki/`.
+Follow `references/ablauf.md`. In short: detect the website's system first (`scripts/system.py`: CMS, site builder, shop, desktop editor, with evidence; via the German browser with `--js`/`--browser` if the domain is blocked here), OpenSEO project per customer (tracker paused right after saving), searches and map on day 1 and day 2, at least 3 AI runs ≥ 2 h apart with exported raw answers, site audit and Lighthouse via OpenSEO, the website scripts in `scripts/` (page selection, readability, layout at 390 and 1440 px plus sideways scrolling at 320 px, axe, keyboard, tel/mailto, motion), W3C validator, headers, robots.txt, sitemap, consent and CMS version via the German browser, profile, reviews, directories, social media. Look at every screenshot yourself, phone and desktop. Store every raw result under `<kundenordner>/belege/` or `ki/`.
 
 ## Step 3: Score and write
 
@@ -71,10 +72,10 @@ Fill the data sheet per `references/datenblatt.md` and score strictly per `refer
 
 ```bash
 python3 scripts/datenblatt.py ergaenzen <kundenordner>/check-daten.json
-python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json      # errors block rendering
+python3 scripts/datenblatt.py pruefen  <kundenordner>/check-daten.json [--daten <ordner>]  # errors block rendering
 node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>]  # HTML + PDF, scores, page check (refuses on errors)
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand   # final: warnings block too
-node scripts/render-bericht.mjs        <kundenordner>/check-daten.json --versand --kurz  # always also the short report (no method, evidence or protocol)
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>] --versand   # final: warnings block too
+node scripts/render-bericht.mjs        <kundenordner>/check-daten.json [--daten <ordner>] --versand --kurz  # always also the short report (no method, evidence or protocol)
 ```
 
 `pruefen` enforces the evidence rules (missing judging word or evidence, stage not matching points, flaws under green, values without thresholds, single-day rankings, AI cells without results, quotes without answer ID, consent without German IP, Lighthouse without "simulated", AAA criteria, quantities without base, blanket price advice, demo wording). The renderer prints total score, website score, cap, "new website" recommendation and per-area values; `formular.py` makes boxes clickable and warns when a chapter overflows a page — then shorten text.
@@ -83,7 +84,7 @@ Before sending: counter-check sentence by sentence against the evidence (ideally
 
 ## Step 5: Deliver
 
-PDF by e-mail to the requester only. The report belongs to the customer; an offer only on request. Optional 30-minute call (`references/bericht.md`).
+PDF by e-mail to the requester only. The report belongs to the customer; an offer only on request. A call on request; the report names no duration (`references/bericht.md`, "Versand").
 
 ## Design rules (renderer already follows them; keep it that way)
 

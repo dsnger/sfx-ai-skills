@@ -75,7 +75,7 @@ Gilt, wo ein Mangel auf einem Teil der Hauptseiten oder Absätze auftritt (Lesba
 
 ## Erster Eindruck (W)
 
-Punkte nur für Messbares. Messung: `scripts/layout.mjs` und `scripts/hauptseiten.mjs` bei 320, 390, 1280, 1440 und 1920 px.
+Punkte nur für Messbares. Messung: `scripts/layout.mjs` und `scripts/hauptseiten.mjs` bei 390 und 1440 px, seitliches Scrollen zusätzlich bei 320 px (`layout.mjs`). Im Beleg nur Breiten nennen, die gemessen wurden.
 
 | Prüfpunkt | Gut | Ausbaufähig | Dringend |
 | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Lindgaard u. a. 2006 erst nach Lesen des Volltexts. Handwerksregeln ohne Studie 
 | Prüfpunkt | Messung | Gut | Ausbaufähig | Dringend |
 | --- | --- | --- | --- | --- |
 | Marken-Suche ⛔ | Abfrage R4 (Name) | eigene Website Platz 1, Profil daneben | Website Platz 1, Profil fehlt | Website nicht auf Platz 1 |
-| Sichtbarkeit bei Angebots-Suchen | R1 bis R3 laut Profil, an zwei Tagen | bei mind. 2 Suchen unter den ersten 5 | bei mind. 1 Suche auf Seite 1 | bei keiner Suche auf Seite 1 |
+| Sichtbarkeit bei Angebots-Suchen | R1 bis R3 laut Profil, an zwei Tagen | Rangregel ergibt 2 (bei drei Suchen: alle unter den ersten 5) | Rangregel ergibt 1 oder 1,5 | Rangregel ergibt 0 oder 0,5 |
 
 Schwanken die Plätze, nennen wir beide mit Datum und werten den schlechteren.
 
@@ -239,7 +239,7 @@ Hinweis im Bericht, wo Online-Buchung oder Shop: „Seit 28.06.2025 gilt das Bar
 | Ladezeit auf dem Handy (LCP) | Lighthouse über OpenSEO, „mit simuliertem Mobilnetz“ nennen | bis 2,5 s | 2,5 bis 4 s | über 4 s |
 | Verrutschen beim Laden (CLS) | wie oben | bis 0,1 | 0,1 bis 0,25 | über 0,25 |
 | Sauberer Code | W3C-Prüfer, nur Strukturfehler, Zahl ohne Filter | bis 5 je Seite | 6 bis 30 | über 30 |
-| System aktuell | Version aus Quelltext gegen Hersteller (api.wordpress.org über Browser mit deutscher IP) | aktuell oder nicht erkennbar | eine Version zurück | Version mit bekannter Lücke |
+| System aktuell | Version aus Quelltext gegen Hersteller (api.wordpress.org über Browser mit deutscher IP) | aktuell (nicht erkennbar = `nicht_pruefbar`) | eine Version zurück | Version mit bekannter Lücke |
 | Benutzernamen öffentlich | WordPress `/wp-json/wp/v2/users`, sonst entfällt | nicht abrufbar | abrufbar | abrufbar und Name „admin“ |
 | Sicherheits-Header | Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options | alle 3 | 1 bis 2 | keine (höchstens ausbaufähig) |
 | Dienste vor der Einwilligung | Browser mit deutscher IP, 8 s ohne Klick, Netzwerk und Cookies | nichts an Dritte | Skript geladen, sendet nichts | Daten an Dritte vor Zustimmung (auch cookielose Pings, Consent Mode v2 Advanced, YouTube-/Kalender-iFrames). Immer „Nur ein Hinweis, keine Rechtsberatung.“ |

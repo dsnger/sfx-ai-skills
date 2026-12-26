@@ -1,6 +1,6 @@
 ---
 name: layout-refinement
-description: Audits and improves layouts of websites, landing pages, posters, presentations and print against 7 layout techniques (breaking the grid on purpose, balancing visual weight, near tangencies, viewing distance, series consistency, aligning answers to the same question, information at the decision point) with a score from 0 to 7. Use this skill whenever a layout feels off, busy, unbalanced or hard to scan, or a composition review is requested, even if the techniques are not mentioned.
+description: Audits and improves layouts of websites, landing pages, posters, presentations and print against 7 layout techniques (breaking the grid on purpose, balancing visual weight, near tangencies, viewing distance, series consistency, aligning answers to the same question, information at the decision point) with a score from 0 to 7. Use this skill whenever a layout feels off, busy, unbalanced or hard to scan, or a composition review is requested, even if the techniques are not mentioned. For a complete review across all aspects use design-quality, which contains this skill.
 ---
 
 # Layout Refinement

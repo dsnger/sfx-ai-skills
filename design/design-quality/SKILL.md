@@ -1,11 +1,13 @@
 ---
 name: design-quality
-description: 'Audits, refines, improves and fixes websites, landing pages, mockups, app screens, product pages, posters, presentations, print, forms, sign-up and onboarding flows, upgrade dialogs, paywalls and pricing, with scores: 7 principles of good UI, detail-level UI/UX mistakes, 7 layout techniques, 9 principles of how people perceive and decide, honestly and without dark patterns. Suggests UX upgrades (sticky actions, presets). Use whenever a page looks AI-generated or generic, a screen needs polish, feels cluttered or "almost right", a layout feels off, busy, unbalanced or hard to scan, a site feels cheap or untrustworthy, a flow converts poorly, users drop off, a product or detail page, form, onboarding, sign-up, upgrade or checkout is designed or reviewed, a UI check, design review, visual polish or composition review is requested, or someone asks what is wrong with a UI or about UX psychology, conversion, "premium feel" or "why don''t users finish this", even if no principle, technique or "refinement" is named.'
+description: 'Audits, refines, improves and fixes websites, landing pages, mockups, app screens, product pages, posters, presentations, print, forms, sign-up and onboarding flows, upgrade dialogs, paywalls and pricing in one run of four scored blocks: ui-principles, ui-refinement, layout-refinement and ux-psychology. It contains those four skills, so do not load them as well; for one aspect only, use the single skill. Use whenever a page looks AI-generated or generic, a screen needs polish, feels cluttered or "almost right", a layout feels off, busy, unbalanced or hard to scan, a site feels cheap or untrustworthy, a flow converts poorly, users drop off, a product or detail page, form, onboarding, sign-up, upgrade or checkout is designed or reviewed, a UI check, design review, visual polish or composition review is requested, or someone asks what is wrong with a UI or about UX psychology, conversion, "premium feel" or "why don''t users finish this", even if no principle, technique or "refinement" is named.'
 ---
 
 # Design Quality
 
 Run all four blocks one after another and finish each block completely before starting the next; in fix mode and with no mode given, follow "Flow" below.
+
+If the context was compacted during the run, read this file again before continuing: only its beginning is carried over, and the later blocks, the accessibility floor and the self-check are missing.
 
 ## Modes
 
@@ -75,7 +77,7 @@ Good and AI-generated interfaces often use the same components. The difference c
 | --- | --- | --- | --- | --- |
 | 1 | Focal point | One element draws the eye first, everything else is quieter | Badge, gradient headline, two equal buttons, stat bar and three feature cards all compete | Name the screen's purpose, make that the biggest and highest-contrast element, turn the rest down or remove it |
 | 2 | Spacing | Fixed scale in multiples of 4 or 8 px; proximity shows what belongs together | Same padding everywhere, nothing feels grouped | Gaps on 8, 16, 24, 32 (etc.), label close to its input, tighter inside a section than between sections |
-| 3 | Typography | Hierarchy through weight and color, not size | Ever bigger headings, many sizes on one card | One typeface, two at most. Titles only slightly larger but darker and heavier. Secondary text in a softer gray. Slightly tighter tracking on headings. Short line lengths |
+| 3 | Typography | Hierarchy through weight and color, not size alone | Ever bigger headings, many sizes on one card | One typeface, two at most. Titles only slightly larger but darker and heavier. Secondary text in a softer gray. Slightly tighter tracking on headings, never so tight that the letters of large, heavy titles run together. Short line lengths |
 | 4 | Color | Mostly neutrals, one accent only where it matters | Purple gradient on background, headline, buttons and badges | Remove gradients, grays slightly tinted toward the brand color, accent only on the primary button, focus state and links |
 | 5 | Content | Real, product-specific content | John Doe, round numbers, vague features | Real names, numbers, features, quotes (for demos: believable demo data; never invented proof) |
 | 6 | Details | Radius, shadows and icons consistent everywhere | Harsh edges, one heavy blur shadow, icons a few pixels off | Consistent radius, nested elements slightly smaller than their container, soft layered shadows, icons same size and stroke on the text baseline, shared edges |
@@ -123,8 +125,8 @@ Keep this order; components and layout structure stay the same. Work in the copy
 1. **Focus:** exactly one primary button where the task has one (a reading, monitoring or status screen may focus on information; add no invented button), everything else secondary (text link); hide competing elements such as stat bars, badges and kickers. A header button counts: while the primary button in the hero is visible, the header button stays secondary (outline or text link); it may become primary only once the hero button has scrolled out of view, or the two differ clearly at all times.
 2. **Spacing:** move every gap onto the scale, group related items more tightly.
 3. **Typography:** one typeface, headings heavier rather than bigger, gray for supporting text, labels in sentence case.
-4. **Color:** remove gradients, colored glows and halos; tinted neutrals; accent only on the primary button and links. The active menu item is marked quietly (text weight or text color), never in the style of the primary button. Text contrast at least 4.5:1.
-5. **Content:** replace placeholders with real (or believable demo) content. If real content is missing, ask the user instead of inventing it.
+4. **Color:** remove gradients, colored glows and halos; tinted neutrals; accent only on the primary button and links. The active menu item is marked quietly (text weight plus text color, two cues as in "Selected states"), never in the style of the primary button. Text contrast at least 4.5:1.
+5. **Content:** replace placeholders with real (or believable demo) content. If real content is missing, never invent it: mark the spot as a visible placeholder and treat it as an open decision (see "Flow").
 6. **Details:** align radii, smaller radii for nested elements, replace card borders with surfaces, soft layered shadows, align edges, fix rendering defects.
 7. **Motion:** menus grow from their trigger, notifications stack, all animations short with ease-out, movement animates only `transform` and `opacity` (color and shadow may transition on state changes; layout properties are not animated for movement), respect `prefers-reduced-motion`.
 
@@ -287,7 +289,7 @@ These principles work because they match real behavior. Used to deceive, they tu
 | # | Principle | Why it works | Typical mistake | Fix |
 | --- | --- | --- | --- | --- |
 | 1 | **First impression** | The first view is judged in a moment and colors the judgment of everything after it (halo effect) | First screen crowded with badges, several buttons, sliders, weak or generic imagery, unclear message | Decide the one feeling and one message the first view must carry, give it room and the best material, move everything else below |
-| 2 | **Low effort to understand** | What is easy to process feels better, calmer and more trustworthy (cognitive fluency); effort feels like risk | Competing elements, long navigation, several goals per section, dense text | One primary goal per section, clear order of importance, short predictable navigation, room around content. Every structural page is reachable through the menu, subpages through a dropdown of their parent page; a thin subpage is better merged into its parent; a page only listed in the sitemap is a defect. Remove before adding. For the visual execution use `ui-principles` and `layout-refinement` |
+| 2 | **Low effort to understand** | What is easy to process feels better, calmer and more trustworthy (cognitive fluency); effort feels like risk | Competing elements, long navigation, several goals per section, dense text | One primary goal per section, clear order of importance, short predictable navigation, room around content. Every structural page is reachable through the menu, subpages through a dropdown of their parent page; a thin subpage is better merged into its parent; a page only listed in the sitemap is a defect. Remove before adding. For the visual execution see the blocks `ui-principles` and `layout-refinement` |
 | 3 | **Peaks and a good ending** | People remember an experience by its best moments and by how it ended (peak-end rule) | Static controls without feedback, forms that end in a bare "Gesendet", flows that stop without a next step | Give every action quiet feedback (hover, focus, validation, saved state), and at a few key moments (first success, completion) a small deliberate positive moment in the brand's tone. Design the end of every flow on purpose: confirm what happened, what comes next, and give one useful next step |
 
 #### What people do (decisions)
@@ -422,9 +424,4 @@ Then add one line below the block reports, next to "Accessibility:": "Self-check
 
 - `ui-principles`: Motion: dedicated animation and transition skills, if installed.
 - `ui-principles`: For deeper, measurable checks: Impeccable (`detect`, `critique`, `audit`) or Hallmark (`sloplint`).
-- `ui-principles`: For composition and layout: the `layout-refinement` block.
-- `ui-refinement`: `ui-principles` for the big picture (focal point, spacing scale, color, motion).
-- `ui-refinement`: `layout-refinement` for composition (grid breaks, balance, near tangencies, decision points).
-- `layout-refinement`: For surface quality (focal point, spacing, typography, color, details, motion), use the `ui-principles` block; the two complement each other.
-- `ux-psychology`: Visual quality: `ui-principles`, `ui-refinement`, `layout-refinement`.
 - `ux-psychology`: Wording of buttons, prices, decline labels and confirmations: `copy-rules`.
