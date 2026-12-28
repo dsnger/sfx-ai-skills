@@ -172,7 +172,7 @@
     {
      "name": "Marken-Suche",
      "stufe": "gut",
-     "ergebnis": "Klar vorn: Ihre Website steht auf Platz 1, Ihr Profil rechts daneben (Abfrage R4, 03. und 04.12.2026).",
+     "ergebnis": "Klar vorn: Platz 1, Ihr Profil rechts daneben (Abfrage R4, 03. und 04.12.2026).",
      "beleg": "Abfrage R4, 04.12.2026"
     },
     {
@@ -183,8 +183,8 @@
      "detail": "Maler Musterstadt: Platz 3. Malerbetrieb Musterstadt: Platz 5. Fassadenanstrich Musterstadt: Platz 14, nicht gewertet."
     }
    ],
-   "bedeutung": "Wer in Musterstadt einen Maler sucht, findet Sie auf der ersten Seite.",
-   "empfehlung": "Eigene Seiten je Leistung anlegen (siehe nächste Seite)."
+   "bedeutung": "Wer in Musterstadt einen Maler sucht, findet Sie.",
+   "empfehlung": "Eigene Seiten je Leistung anlegen (siehe unten)."
   },
   {
    "id": "onpage",
@@ -195,7 +195,7 @@
     {
      "name": "Seitentitel Startseite",
      "stufe": "ausbaufaehig",
-     "ergebnis": "Unvollständig: „Malerbetrieb Mustermann – Startseite“, der Ort fehlt. 36 Zeichen (höchstens 60).",
+     "ergebnis": "Unvollständig: Der Ort fehlt. 36 Zeichen (höchstens 60).",
      "beleg": "Quelltext der Startseite"
     },
     {
@@ -264,7 +264,7 @@
    "empfehlung": "Je Hauptleistung eine Seite mit eigenem Titel, Bildern und Ablauf anlegen.",
    "vorschlag": {
     "vorher": "Malerbetrieb Mustermann – Startseite",
-    "nachher": "Malerbetrieb Mustermann in Musterstadt: Innenanstrich, Fassade, Tapezieren"
+    "nachher": "Malerarbeiten in Musterstadt | Malerbetrieb Mustermann"
    }
   },
   {

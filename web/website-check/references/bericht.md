@@ -26,7 +26,7 @@ Wer nur Seite 1 liest, kennt den Stand. Wer Seite 2 liest, weiß, was zu tun ist
 | 14. | Anhang: Belege je Prüfpunkt |
 | 15. | Anhang: Abfrageprotokoll, Studien |
 
-Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern.
+Läuft ein Kapitel über eine Seite, meldet `formular.py` „ACHTUNG: N Seiten statt M“. Dann Text kürzen, nicht die Gestaltung ändern. Am engsten ist Kapitel 5 mit 13 Prüfkriterien: Ergebnisse dort einzeilig halten (etwa 85 Zeichen), „Was das für Sie bedeutet“ und Empfehlung kurz.
 
 ## Langbericht und Kurzbericht
 

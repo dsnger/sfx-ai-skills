@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-library-settings
+expected_outcome: |
+  Einstellungsseite an das vorhandene Tailwind/shadcn-System angeglichen, Anpassungen über Tokens und Klassen statt Overrides.
+context:
+  scaffold_script: place-files.sh

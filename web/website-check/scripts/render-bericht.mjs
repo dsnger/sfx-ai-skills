@@ -106,7 +106,7 @@ const gefuellt = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]
 const nurOnline = d.umfang === 'online'
 const ersatzSchluessel = nurOnline ? 'online' : systemZugang === 'nicht' ? 'nicht_betreut' : systemZugang === 'mit_zugang' ? 'mit_zugang' : null
 const nb = ersatzSchluessel ? gefuellt(profil.angebot?.[ersatzSchluessel]) : {}
-if (ersatzSchluessel && !Object.keys(nb).length) console.warn(nurOnline ? 'WARNUNG: umfang online, aber angebot.online im Absender ist leer: Die Angebotstexte sprechen von der Website.' : `WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
+if (profil.angebot?.titel && ersatzSchluessel && !Object.keys(nb).length) console.warn(nurOnline ? 'WARNUNG: umfang online, aber angebot.online im Absender ist leer: Die Angebotstexte sprechen von der Website.' : `WARNUNG: System „${systemName || 'nicht sicher erkannt'}“ gilt als ${systemZugang}, aber angebot.${ersatzSchluessel} ist leer: Die Angebotstexte bleiben die Standardtexte.`)
 const angebot = !profil.angebot?.titel ? null // leere Vorlage = keine Angebotsseite
   : ersetzeSystem(Object.keys(nb).length
     ? { ...profil.angebot, ...nb, kurz: { ...(profil.angebot.kurz || {}), ...(nb.kurz || {}) }, hinweis_aufgaben: { ...(profil.angebot.hinweis_aufgaben || {}), ...(nb.hinweis_aufgaben || {}) } }
