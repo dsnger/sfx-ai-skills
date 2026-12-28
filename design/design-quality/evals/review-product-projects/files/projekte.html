@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekte</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--muted:#5b6475;--line:#dfe3ea;--accent:#3a5bd9;--ok:#1d7a4c;--warn:#b25e00;--bad:#b3261e}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1040px;margin:0 auto;padding:32px 20px}
+h1{font-size:24px;margin:0 0 16px}
+.bar{display:flex;gap:8px;margin-bottom:16px}
+.bar input,.bar select{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 16px}
+th{font-size:13px;color:var(--muted)}
+tbody tr{cursor:pointer}
+tr.selected{box-shadow:inset 4px 0 0 var(--accent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.icon{width:32px;height:32px;border:0;background:none;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Projekte</h1>
+<div class="bar">
+  <input id="suche" type="search" placeholder="Suchen...">
+  <select id="status"><option value="">Status</option><option value="ok">im Rahmen</option><option value="warn">kritisch</option><option value="bad">überschritten</option></select>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Projekt</th><th>Kunde</th><th>Budget</th><th>Stunden</th><th>Status</th><th></th></tr></thead>
+<tbody>
+<tr data-status="ok"><td>Website-Relaunch</td><td>Tischlerei Beispiel</td><td>12.400 €</td><td>86,5 von 140</td><td><span class="dot ok"></span></td><td><button class="icon"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 11l7-7 2 2-7 7H3z" fill="none" stroke="currentColor"/></svg></button></td></tr>
+<tr class="selected" data-status="warn"><td>Buchungssystem</td><td>Musterhotel</td><td>8.900 €</td><td>94 von 100</td><td><span class="dot warn"></span></td><td><button class="icon"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 11l7-7 2 2-7 7H3z" fill="none" stroke="currentColor"/></svg></button></td></tr>
+<tr data-status="bad"><td>Wartung 2026</td><td>Praxis Muster</td><td>950 €</td><td>13,25 von 11</td><td><span class="dot bad"></span></td><td><button class="icon"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 11l7-7 2 2-7 7H3z" fill="none" stroke="currentColor"/></svg></button></td></tr>
+<tr data-status="ok"><td>Fotoarchiv</td><td>Verein Beispiel</td><td>3.200 €</td><td>7 von 36</td><td><span class="dot ok"></span></td><td><button class="icon"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 11l7-7 2 2-7 7H3z" fill="none" stroke="currentColor"/></svg></button></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+<script>
+const zeilen=[...document.querySelectorAll('tbody tr')],suche=document.getElementById('suche'),status=document.getElementById('status')
+function filtern(){for(const z of zeilen)z.hidden=!(z.textContent.toLowerCase().includes(suche.value.toLowerCase())&&(!status.value||z.dataset.status===status.value))}
+suche.oninput=status.onchange=filtern
+for(const z of zeilen)z.onclick=()=>{zeilen.forEach(x=>x.classList.remove('selected'));z.classList.add('selected')}
+</script>
+</body>
+</html>

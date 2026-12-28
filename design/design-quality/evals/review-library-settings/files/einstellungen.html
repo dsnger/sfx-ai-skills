@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benachrichtigungen</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="theme.css">
+<script>
+tailwind.config={theme:{extend:{colors:{background:'var(--background)',foreground:'var(--foreground)',card:{DEFAULT:'var(--card)',foreground:'var(--card-foreground)'},muted:{DEFAULT:'var(--muted)',foreground:'var(--muted-foreground)'},primary:{DEFAULT:'var(--primary)',foreground:'var(--primary-foreground)'},secondary:{DEFAULT:'var(--secondary)',foreground:'var(--secondary-foreground)'},accent:{DEFAULT:'var(--accent)',foreground:'var(--accent-foreground)'},destructive:'var(--destructive)',border:'var(--border)',input:'var(--input)',ring:'var(--ring)'},borderRadius:{lg:'var(--radius)',md:'calc(var(--radius) - 2px)',sm:'calc(var(--radius) - 4px)'}}}}
+</script>
+<style>
+.box{background:#ffffff !important;border:1px solid #d9dde6;border-left:4px solid #4f46e5;border-radius:6px;padding:20px;margin-bottom:16px}
+.zeile{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.zeile small{color:#8a91a0}
+.knopf{background:#4f46e5 !important;color:#ffffff;border:0;border-radius:4px;padding:10px 18px}
+</style>
+</head>
+<body class="bg-background text-foreground">
+<main class="mx-auto max-w-2xl p-8">
+  <h1 style="font-size:26px;font-weight:700;margin-bottom:16px">Benachrichtigungen</h1>
+  <div class="box">
+    <div class="zeile">
+      <div><b>E-Mail</b><br><small>Neue Nachrichten – sofort per E-Mail</small></div>
+      <input type="checkbox" id="email" checked>
+    </div>
+    <div class="zeile">
+      <div><b>Push</b><br><small>Hinweise auf dem Handy</small></div>
+      <input type="checkbox" id="push">
+    </div>
+    <div class="zeile">
+      <div><b>Produkt-Neuigkeiten</b><br><small>Neue Funktionen – einmal im Monat</small></div>
+      <input type="checkbox" id="neu">
+    </div>
+    <div class="zeile">
+      <div><b>Marketing-Mails</b><br><small>Angebote und Aktionen</small></div>
+      <input type="checkbox" id="marketing" checked>
+    </div>
+  </div>
+  <div class="box">
+    <b>Ruhezeiten</b>
+    <div class="zeile"><input type="time" value="22:00"><input type="time" value="07:00"></div>
+  </div>
+  <button class="knopf">Speichern</button>
+</main>
+</body>
+</html>
